@@ -2,6 +2,7 @@ package com.jcdevelopment.hotsdraftadviser.composables.videostream
 
 import android.graphics.Bitmap
 import android.util.Log
+import android.widget.ImageButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
+import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -175,11 +178,11 @@ fun VideoStreamComposable(
                 Lifecycle.Event.ON_RESUME -> {
                     // Player ggf. wieder starten, wenn er playWhenReady hat
                     if (playerInstance?.playWhenReady == true &&
-                        playerInstance?.isPlaying == false &&
-                        playerInstance?.playbackState != Player.STATE_ENDED &&
-                        playerInstance?.playbackState != Player.STATE_IDLE // Nicht starten, wenn er gestoppt wurde
+                        !playerInstance.isPlaying &&
+                        playerInstance.playbackState != Player.STATE_ENDED &&
+                        playerInstance.playbackState != Player.STATE_IDLE // Nicht starten, wenn er gestoppt wurde
                     ) {
-                        playerInstance?.play()
+                        playerInstance.play()
                     }
                     // Das eigentliche Starten der Frame-Verarbeitung wird nun vom LaunchedEffect unten gehandhabt
                 }
@@ -284,6 +287,29 @@ fun VideoStreamComposable(
                             modifier = Modifier.fillMaxSize()
                         )
                     }
+                    if (!playerInstance.isPlaying) {
+                        Icon(
+                            imageVector = Icons.Default.PlayCircleOutline, "Star Receiving Stream",
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clickable(
+                                onClick = {
+                                    if (playerInstance.isPlaying) {
+                                        Log.d(
+                                            "VideoStreamingScreen",
+                                            "Stop Streaming button clicked."
+                                        )
+                                        stopStreaming() // Stoppt Player, LaunchedEffect stoppt Frame Processing
+                                    } else {
+                                        Log.d(
+                                            "VideoStreamingScreen",
+                                            "Start Streaming button clicked."
+                                        )
+                                        startStreaming() // Startet Player, LaunchedEffect startet Frame Processing wenn Bedingungen erfüllt
+                                    }
+                                }
+                            ))
+                    }
                 } else {
                     Text("Player wird initialisiert...")
                 }
@@ -305,28 +331,12 @@ fun VideoStreamComposable(
                         )
                         .weight(0.4f),
                 )
-                Button(
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        if (playerInstance?.isPlaying == true) {
-                            Log.d("VideoStreamingScreen", "Stop Streaming button clicked.")
-                            stopStreaming() // Stoppt Player, LaunchedEffect stoppt Frame Processing
-                        } else {
-                            Log.d("VideoStreamingScreen", "Start Streaming button clicked.")
-                            startStreaming() // Startet Player, LaunchedEffect startet Frame Processing wenn Bedingungen erfüllt
-                        }
-                    },
-                    enabled = playerInstance != null
-                ) {
-                    Text(
-                        text = if (playerInstance?.isPlaying == true) "Stop" else "Start",
-                        textAlign = TextAlign.Center
-                    )
-                }
                 Spacer(modifier = Modifier.weight(0.05f))
                 Button(
                     modifier = Modifier.weight(1f),
-                    onClick = { toggleStreaming() }) {
+                    onClick = {
+                        toggleStreaming()
+                    }) {
                     Text(
                         text = "Manual Mode",
                         textAlign = TextAlign.Center

@@ -1,8 +1,12 @@
 [
   {
     "ChampName": "Abathur",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["support"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "support"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -411,6 +415,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 35
       }
     ],
     "WeakAgainst": [
@@ -893,6 +901,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "GoodTeamWith": [
@@ -1431,6 +1443,10 @@
       {
         "ChampName": "Garrosh",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 84
       }
     ],
     "MapScore": [
@@ -1566,8 +1582,12 @@
   },
   {
     "ChampName": "Alarak",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -2208,6 +2228,10 @@
       {
         "ChampName": "Illidan",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 69
       }
     ],
     "WeakAgainst": [
@@ -2678,6 +2702,10 @@
       {
         "ChampName": "SgtHammer",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 66
       }
     ],
     "GoodTeamWith": [
@@ -3152,6 +3180,10 @@
       {
         "ChampName": "guldan",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "MapScore": [
@@ -3287,8 +3319,12 @@
   },
   {
     "ChampName": "Alexstrasza",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -3449,6 +3485,10 @@
       {
         "ChampName": "Azmodan",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 37
       }
     ],
     "WeakAgainst": [
@@ -3807,6 +3847,10 @@
       {
         "ChampName": "Anduin",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 75
       }
     ],
     "GoodTeamWith": [
@@ -4073,6 +4117,10 @@
       {
         "ChampName": "Ana",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "MapScore": [
@@ -4208,8 +4256,12 @@
   },
   {
     "ChampName": "Ana",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -4630,6 +4682,10 @@
       {
         "ChampName": "Raynor",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "WeakAgainst": [
@@ -4952,6 +5008,10 @@
       {
         "ChampName": "Anduin",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 42
       }
     ],
     "GoodTeamWith": [
@@ -5354,6 +5414,10 @@
       {
         "ChampName": "Alexstrasza",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "MapScore": [
@@ -5489,8 +5553,12 @@
   },
   {
     "ChampName": "Anduin",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -5695,6 +5763,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "WeakAgainst": [
@@ -6013,6 +6085,10 @@
       {
         "ChampName": "Lunara",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 19
       }
     ],
     "GoodTeamWith": [
@@ -6275,6 +6351,10 @@
       {
         "ChampName": "Whitemane",
         "ScoreValue": 21
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 90
       }
     ],
     "MapScore": [
@@ -6410,8 +6490,12 @@
   },
   {
     "ChampName": "Anubarak",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -6972,6 +7056,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "WeakAgainst": [
@@ -7374,6 +7462,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 38
       }
     ],
     "GoodTeamWith": [
@@ -7864,6 +7956,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 93
       }
     ],
     "MapScore": [
@@ -7999,8 +8095,12 @@
   },
   {
     "ChampName": "Artanis",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -8597,6 +8697,10 @@
       {
         "ChampName": "Medivh",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 49
       }
     ],
     "WeakAgainst": [
@@ -9051,6 +9155,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "GoodTeamWith": [
@@ -9485,6 +9593,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 79
       }
     ],
     "MapScore": [
@@ -9620,8 +9732,12 @@
   },
   {
     "ChampName": "Arthas",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -10130,6 +10246,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 73
       }
     ],
     "WeakAgainst": [
@@ -10604,6 +10724,10 @@
       {
         "ChampName": "Sonya",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 24
       }
     ],
     "GoodTeamWith": [
@@ -11150,6 +11274,10 @@
       {
         "ChampName": "Medivh",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "MapScore": [
@@ -11285,8 +11413,12 @@
   },
   {
     "ChampName": "Auriel",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -11595,6 +11727,10 @@
       {
         "ChampName": "Thrall",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 20
       }
     ],
     "WeakAgainst": [
@@ -11917,6 +12053,10 @@
       {
         "ChampName": "Artanis",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "GoodTeamWith": [
@@ -12295,6 +12435,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 89
       }
     ],
     "MapScore": [
@@ -12430,8 +12574,12 @@
   },
   {
     "ChampName": "Azmodan",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -12836,6 +12984,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 41
       }
     ],
     "WeakAgainst": [
@@ -13366,6 +13518,10 @@
       {
         "ChampName": "Alexstrasza",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 63
       }
     ],
     "GoodTeamWith": [
@@ -13692,6 +13848,10 @@
       {
         "ChampName": "Jaina",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 89
       }
     ],
     "MapScore": [
@@ -13827,8 +13987,12 @@
   },
   {
     "ChampName": "Blaze",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -14105,6 +14269,10 @@
       {
         "ChampName": "Sylvanas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "WeakAgainst": [
@@ -14463,6 +14631,10 @@
       {
         "ChampName": "Whitemane",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 21
       }
     ],
     "GoodTeamWith": [
@@ -14729,6 +14901,10 @@
       {
         "ChampName": "Xul",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 92
       }
     ],
     "MapScore": [
@@ -14864,8 +15040,12 @@
   },
   {
     "ChampName": "Brightwing",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -15462,6 +15642,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "WeakAgainst": [
@@ -15852,6 +16036,10 @@
       {
         "ChampName": "Sylvanas",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 19
       }
     ],
     "GoodTeamWith": [
@@ -16326,6 +16514,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 27
       }
     ],
     "MapScore": [
@@ -16461,8 +16653,12 @@
   },
   {
     "ChampName": "Cassia",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -16899,6 +17095,10 @@
       {
         "ChampName": "Rexxar",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "WeakAgainst": [
@@ -17317,6 +17517,10 @@
       {
         "ChampName": "Azmodan",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 79
       }
     ],
     "GoodTeamWith": [
@@ -17635,6 +17839,10 @@
       {
         "ChampName": "LtMorales",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 53
       }
     ],
     "MapScore": [
@@ -17770,8 +17978,12 @@
   },
   {
     "ChampName": "Chen",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -18260,6 +18472,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 22
       }
     ],
     "WeakAgainst": [
@@ -18710,6 +18926,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 53
       }
     ],
     "GoodTeamWith": [
@@ -19040,6 +19260,10 @@
       {
         "ChampName": "Lunara",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 91
       }
     ],
     "MapScore": [
@@ -19175,8 +19399,13 @@
   },
   {
     "ChampName": "Chogall",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank", "ranged"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank",
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -19601,6 +19830,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 48
       }
     ],
     "WeakAgainst": [
@@ -20079,6 +20312,10 @@
       {
         "ChampName": "Nazeebo",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "GoodTeamWith": [
@@ -20449,6 +20686,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 39
       }
     ],
     "MapScore": [
@@ -20584,8 +20825,12 @@
   },
   {
     "ChampName": "Deathwing",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -21122,6 +21367,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 72
       }
     ],
     "WeakAgainst": [
@@ -21508,6 +21757,10 @@
       {
         "ChampName": "lucio",
         "ScoreValue": 12
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 20
       }
     ],
     "GoodTeamWith": [
@@ -22022,6 +22275,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 65
       }
     ],
     "MapScore": [
@@ -22157,8 +22414,12 @@
   },
   {
     "ChampName": "Chromie",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -22627,6 +22888,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 70
       }
     ],
     "WeakAgainst": [
@@ -23093,6 +23358,10 @@
       {
         "ChampName": "Azmodan",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 19
       }
     ],
     "GoodTeamWith": [
@@ -23475,6 +23744,10 @@
       {
         "ChampName": "Kelthuzad",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 69
       }
     ],
     "MapScore": [
@@ -23610,8 +23883,12 @@
   },
   {
     "ChampName": "DVA",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -24024,6 +24301,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 43
       }
     ],
     "WeakAgainst": [
@@ -24422,6 +24703,10 @@
       {
         "ChampName": "Diablo",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 17
       }
     ],
     "GoodTeamWith": [
@@ -24704,6 +24989,10 @@
       {
         "ChampName": "Stitches",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 82
       }
     ],
     "MapScore": [
@@ -24839,8 +25128,12 @@
   },
   {
     "ChampName": "Deckard",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -25081,6 +25374,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 7
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 43
       }
     ],
     "WeakAgainst": [
@@ -25355,6 +25652,10 @@
       {
         "ChampName": "Garrosh",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 42
       }
     ],
     "GoodTeamWith": [
@@ -25737,6 +26038,10 @@
       {
         "ChampName": "Nazeebo",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "MapScore": [
@@ -25872,8 +26177,12 @@
   },
   {
     "ChampName": "Dehaka",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -26310,6 +26619,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 62
       }
     ],
     "WeakAgainst": [
@@ -26756,6 +27069,10 @@
       {
         "ChampName": "Garrosh",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 18
       }
     ],
     "GoodTeamWith": [
@@ -27130,6 +27447,10 @@
       {
         "ChampName": "Kelthuzad",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 25
       }
     ],
     "MapScore": [
@@ -27265,8 +27586,12 @@
   },
   {
     "ChampName": "Diablo",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -27827,6 +28152,10 @@
       {
         "ChampName": "DVA",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 46
       }
     ],
     "WeakAgainst": [
@@ -28289,6 +28618,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "GoodTeamWith": [
@@ -28859,6 +29192,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 41
       }
     ],
     "MapScore": [
@@ -28994,8 +29331,12 @@
   },
   {
     "ChampName": "ETC",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -29456,6 +29797,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 27
       }
     ],
     "WeakAgainst": [
@@ -29930,6 +30275,10 @@
       {
         "ChampName": "Hanzo",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 35
       }
     ],
     "GoodTeamWith": [
@@ -30468,6 +30817,10 @@
       {
         "ChampName": "Garrosh",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 42
       }
     ],
     "MapScore": [
@@ -30603,8 +30956,12 @@
   },
   {
     "ChampName": "Falstad",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -31085,6 +31442,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "WeakAgainst": [
@@ -31495,6 +31856,10 @@
       {
         "ChampName": "Rexxar",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "GoodTeamWith": [
@@ -31845,6 +32210,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 15
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "MapScore": [
@@ -31980,8 +32349,12 @@
   },
   {
     "ChampName": "Fenix",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -32338,6 +32711,10 @@
       {
         "ChampName": "Sylvanas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 56
       }
     ],
     "WeakAgainst": [
@@ -32740,6 +33117,10 @@
       {
         "ChampName": "Thrall",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "GoodTeamWith": [
@@ -33034,6 +33415,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 88
       }
     ],
     "MapScore": [
@@ -33169,8 +33554,13 @@
   },
   {
     "ChampName": "Chogall",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["tank", "ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "tank",
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -33595,6 +33985,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 48
       }
     ],
     "WeakAgainst": [
@@ -34073,6 +34467,10 @@
       {
         "ChampName": "Nazeebo",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "GoodTeamWith": [
@@ -34443,6 +34841,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 39
       }
     ],
     "MapScore": [
@@ -34578,8 +34980,12 @@
   },
   {
     "ChampName": "Mei",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -35152,6 +35558,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 20
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 63
       }
     ],
     "WeakAgainst": [
@@ -35626,6 +36036,10 @@
       {
         "ChampName": "Muradin",
         "ScoreValue": 25
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "GoodTeamWith": [
@@ -35948,6 +36362,10 @@
       {
         "ChampName": "Medivh",
         "ScoreValue": 28
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "MapScore": [
@@ -36083,8 +36501,12 @@
   },
   {
     "ChampName": "Garrosh",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -36505,6 +36927,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 64
       }
     ],
     "WeakAgainst": [
@@ -36923,6 +37349,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "GoodTeamWith": [
@@ -37381,6 +37811,10 @@
       {
         "ChampName": "Abathur",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 32
       }
     ],
     "MapScore": [
@@ -37516,8 +37950,12 @@
   },
   {
     "ChampName": "Gazlowe",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -37890,6 +38328,10 @@
       {
         "ChampName": "Varian",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 32
       }
     ],
     "WeakAgainst": [
@@ -38356,6 +38798,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 78
       }
     ],
     "GoodTeamWith": [
@@ -38726,6 +39172,10 @@
       {
         "ChampName": "Butcher",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "MapScore": [
@@ -38861,8 +39311,12 @@
   },
   {
     "ChampName": "Genji",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -39351,6 +39805,10 @@
       {
         "ChampName": "Sonya",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 25
       }
     ],
     "WeakAgainst": [
@@ -39793,6 +40251,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 26
       }
     ],
     "GoodTeamWith": [
@@ -40159,6 +40621,10 @@
       {
         "ChampName": "Lunara",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 33
       }
     ],
     "MapScore": [
@@ -40294,8 +40760,12 @@
   },
   {
     "ChampName": "Greymane",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -40800,6 +41270,10 @@
       {
         "ChampName": "Dehaka",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 38
       }
     ],
     "WeakAgainst": [
@@ -41282,6 +41756,10 @@
       {
         "ChampName": "Zuljin",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "GoodTeamWith": [
@@ -41728,6 +42206,10 @@
       {
         "ChampName": "Li-Ming",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 83
       }
     ],
     "MapScore": [
@@ -41863,8 +42345,12 @@
   },
   {
     "ChampName": "Guldan",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -42293,6 +42779,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 27
       }
     ],
     "WeakAgainst": [
@@ -42703,6 +43193,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 57
       }
     ],
     "GoodTeamWith": [
@@ -42973,6 +43467,10 @@
       {
         "ChampName": "Alarak",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 73
       }
     ],
     "MapScore": [
@@ -43108,8 +43606,12 @@
   },
   {
     "ChampName": "Hanzo",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -43454,6 +43956,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 24
       }
     ],
     "WeakAgainst": [
@@ -43816,6 +44322,10 @@
       {
         "ChampName": "DVA",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 37
       }
     ],
     "GoodTeamWith": [
@@ -43994,6 +44504,10 @@
       {
         "ChampName": "DVA",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 29
       }
     ],
     "MapScore": [
@@ -44126,1583 +44640,1604 @@
         "ScoreValue": 0
       }
     ]
-  },{
-  "ChampName": "Hogger",
-  "ChampRole": ["warrior"],
-  "ChampRoleAlt": ["bruiser"],
-  "StrongAgainst": [
-    {
-      "ChampName": "Deathwing",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Qhira",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Maiev",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Illidan",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Butcher",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Xul",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Thrall",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Samuro",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "ETC",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Nova",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Kharazim",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Raynor",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Artanis",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "LtMorales",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Sylvanas",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Sonya",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "SgtHammer",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Fenix",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Dehaka",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Chen",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Tyrael",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Anubarak",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Falstad",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Azmodan",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Yrel",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Zarya",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Kerrigan",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Anduin",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Malfurion",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Tyrande",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Genji",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Kelthuzad",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Whitemane",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Garrosh",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Chromie",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Malganis",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Stukov",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Murky",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Medivh",
-      "ScoreValue": 29
-    },
-    {
-      "ChampName": "Chogall",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Hanzo",
-      "ScoreValue": 28
-    },
-    {
-      "ChampName": "Abathur",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Leoric",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "DVA",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Rexxar",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Malthael",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Nazeebo",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Blaze",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "LostVikings",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Auriel",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Ana",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "guldan",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Butcher",
-      "ScoreValue": 86
-    },
-    {
-      "ChampName": "ETC",
-      "ScoreValue": 86
-    },
-    {
-      "ChampName": "Raynor",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Maiev",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Xul",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Artanis",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Sonya",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Thrall",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Illidan",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Samuro",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Kharazim",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Fenix",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "LtMorales",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Yrel",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 48
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Dehaka",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Anduin",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Falstad",
-      "ScoreValue": 42
-    },
-    {
-      "ChampName": "Sylvanas",
-      "ScoreValue": 39
-    },
-    {
-      "ChampName": "Tyrael",
-      "ScoreValue": 39
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 39
-    },
-    {
-      "ChampName": "Anubarak",
-      "ScoreValue": 37
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 36
-    },
-    {
-      "ChampName": "SgtHammer",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Tyrande",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Whitemane",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Kelthuzad",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Azmodan",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Nova",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Genji",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Kerrigan",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Chogall",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Chen",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Malganis",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Garrosh",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Auriel",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 34
-    }
-  ],
-  "WeakAgainst": [
-    {
-      "ChampName": "Malthael",
-      "ScoreValue": 88
-    },
-    {
-      "ChampName": "Leoric",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 80
-    },
-    {
-      "ChampName": "Nazeebo",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Rexxar",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 36
-    },
-    {
-      "ChampName": "Raynor",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Alexstrasza",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Chogall",
-      "ScoreValue": 33
-    },
-    {
-      "ChampName": "Sonya",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Stukov",
-      "ScoreValue": 31
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 31
-    },
-    {
-      "ChampName": "Hanzo",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Sylvanas",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Anubarak",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Kharazim",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "ETC",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Tyrande",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Chromie",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Chen",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Kelthuzad",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "LostVikings",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Tyrael",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Murky",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Azmodan",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Garrosh",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Artanis",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Thrall",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Malfurion",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Nova",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Orphea",
-      "ScoreValue": 23
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Falstad",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "LtMorales",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "guldan",
-      "ScoreValue": 67
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Probius",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Genji",
-      "ScoreValue": 66
-    },
-    {
-      "ChampName": "Fenix",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Yrel",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "SgtHammer",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Zarya",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Kerrigan",
-      "ScoreValue": 18
-    },
-    {
-      "ChampName": "Xul",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Butcher",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 78
-    },
-    {
-      "ChampName": "Abathur",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Auriel",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Ragnaros",
-      "ScoreValue": 8
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Illidan",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Malthael",
-      "ScoreValue": 78
-    },
-    {
-      "ChampName": "Leoric",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Nazeebo",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 89
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 28
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 27
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "LostVikings",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Orphea",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Alexstrasza",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Stukov",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 6
-    },
-    {
-      "ChampName": "Rexxar",
-      "ScoreValue": 3
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 2
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 2
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 1
-    }
-  ],
-  "GoodTeamWith": [
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 6
-    },
-    {
-      "ChampName": "Malfurion",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Alexstrasza",
-      "ScoreValue": 6
-    },
-    {
-      "ChampName": "Azmodan",
-      "ScoreValue": 15
-    },
-    {
-      "ChampName": "Nazeebo",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Maiev",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Whitemane",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Abathur",
-      "ScoreValue": 75
-    },
-    {
-      "ChampName": "Kerrigan",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Orphea",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "SgtHammer",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Sonya",
-      "ScoreValue": 85
-    },
-    {
-      "ChampName": "Ragnaros",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Butcher",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Leoric",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Sylvanas",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Kharazim",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "LtMorales",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Murky",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Raynor",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Deckard",
-      "ScoreValue": 67
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 66
-    },
-    {
-      "ChampName": "Illidan",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Junkrat",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Chromie",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Tyrande",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Malthael",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 25
-    },
-    {
-      "ChampName": "Xul",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Samuro",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Kelthuzad",
-      "ScoreValue": 23
-    },
-    {
-      "ChampName": "Mephisto",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Nova",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Medivh",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Ana",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 22
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 64
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 51
-    },
-    {
-      "ChampName": "Falstad",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 24
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Thrall",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "LostVikings",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 38
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 23
-    },
-    {
-      "ChampName": "guldan",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Rexxar",
-      "ScoreValue": 42
-    },
-    {
-      "ChampName": "Fenix",
-      "ScoreValue": 41
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 41
-    },
-    {
-      "ChampName": "Chogall",
-      "ScoreValue": 11
-    },
-    {
-      "ChampName": "Chen",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Zarya",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Artanis",
-      "ScoreValue": 28
-    },
-    {
-      "ChampName": "ETC",
-      "ScoreValue": 22
-    },
-    {
-      "ChampName": "Anubarak",
-      "ScoreValue": 27
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Dehaka",
-      "ScoreValue": 54
-    },
-    {
-      "ChampName": "Anduin",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 78
-    },
-    {
-      "ChampName": "Probius",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Auriel",
-      "ScoreValue": 50
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Hanzo",
-      "ScoreValue": 78
-    },
-    {
-      "ChampName": "Yrel",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 10
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 67
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Orphea",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Alexstrasza",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Maiev",
-      "ScoreValue": 69
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Whitemane",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Abathur",
-      "ScoreValue": 76
-    },
-    {
-      "ChampName": "Kelthuzad",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Deckard",
-      "ScoreValue": 65
-    },
-    {
-      "ChampName": "Sylvanas",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Malfurion",
-      "ScoreValue": 53
-    },
-    {
-      "ChampName": "Azmodan",
-      "ScoreValue": 52
-    },
-    {
-      "ChampName": "Mephisto",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Gazlowe",
-      "ScoreValue": 35
-    },
-    {
-      "ChampName": "Kerrigan",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Medivh",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Varian",
-      "ScoreValue": 44
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Murky",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Sonya",
-      "ScoreValue": 70
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "guldan",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Butcher",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Alarak",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "Ana",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Anduin",
-      "ScoreValue": 40
-    },
-    {
-      "ChampName": "SgtHammer",
-      "ScoreValue": 56
-    },
-    {
-      "ChampName": "Ragnaros",
-      "ScoreValue": 12
-    },
-    {
-      "ChampName": "Malthael",
-      "ScoreValue": 21
-    },
-    {
-      "ChampName": "Junkrat",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Tassadar",
-      "ScoreValue": 20
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 30
-    },
-    {
-      "ChampName": "Zagara",
-      "ScoreValue": 8
-    },
-    {
-      "ChampName": "LostVikings",
-      "ScoreValue": 5
-    },
-    {
-      "ChampName": "Kharazim",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "LtMorales",
-      "ScoreValue": 14
-    },
-    {
-      "ChampName": "Lunara",
-      "ScoreValue": 8
-    },
-    {
-      "ChampName": "Chromie",
-      "ScoreValue": 37
-    },
-    {
-      "ChampName": "Imperius",
-      "ScoreValue": 32
-    },
-    {
-      "ChampName": "Tychus",
-      "ScoreValue": 43
-    },
-    {
-      "ChampName": "Nazeebo",
-      "ScoreValue": 55
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Fenix",
-      "ScoreValue": 9
-    },
-    {
-      "ChampName": "Leoric",
-      "ScoreValue": 6
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 6
-    }
-  ],
-  "MapScore": [
-    {
-      "MapName": "Infernal Shrines",
-      "ScoreValue": 89
-    },
-    {
-      "MapName": "Braxis Holdout",
-      "ScoreValue": 55
-    },
-    {
-      "MapName": "Tomb of the Spider Queen",
-      "ScoreValue": 50
-    },
-    {
-      "MapName": "Garden of Terror",
-      "ScoreValue": 78
-    },
-    {
-      "MapName": "Haunted Mines",
-      "ScoreValue": 75
-    },
-    {
-      "MapName": "Dragonshire",
-      "ScoreValue": 79
-    },
-    {
-      "MapName": "Towers of Doom",
-      "ScoreValue": 58
-    },
-    {
-      "MapName": "Battlefield of Eternity",
-      "ScoreValue": 59
-    },
-    {
-      "MapName": "Black Hearts Bay",
-      "ScoreValue": 85
-    },
-    {
-      "MapName": "Sky Temple",
-      "ScoreValue": 79
-    },
-    {
-      "MapName": "Alterac Pass",
-      "ScoreValue": 89
-    },
-    {
-      "MapName": "Cursed Hollow",
-      "ScoreValue": 85
-    },
-    {
-      "MapName": "Hanamura",
-      "ScoreValue": 35
-    },
-    {
-      "MapName": "Lost Caverns",
-      "ScoreValue": 55
-    },
-    {
-      "MapName": "Warhead Junction",
-      "ScoreValue": 40
-    },
-    {
-      "MapName": "Volskaya Foundry",
-      "ScoreValue": 65
-    },
-    {
-      "MapName": "Infernal Shrines",
-      "ScoreValue": 80
-    },
-    {
-      "MapName": "Tomb of the Spider Queen",
-      "ScoreValue": 55
-    },
-    {
-      "MapName": "Alterac Pass",
-      "ScoreValue": 89
-    },
-    {
-      "MapName": "Braxis Holdout",
-      "ScoreValue": 45
-    },
-    {
-      "MapName": "Battlefield of Eternity",
-      "ScoreValue": 50
-    },
-    {
-      "MapName": "Garden of Terror",
-      "ScoreValue": 75
-    },
-    {
-      "MapName": "Hanamura",
-      "ScoreValue": 35
-    },
-    {
-      "MapName": "Towers of Doom",
-      "ScoreValue": 45
-    },
-    {
-      "MapName": "Dragonshire",
-      "ScoreValue": 76
-    },
-    {
-      "MapName": "Sky Temple",
-      "ScoreValue": 75
-    },
-    {
-      "MapName": "Black Hearts Bay",
-      "ScoreValue": 81
-    },
-    {
-      "MapName": "Cursed Hollow",
-      "ScoreValue": 75
-    },
-    {
-      "MapName": "Volskaya Foundry",
-      "ScoreValue": 38
-    },
-    {
-      "MapName": "Haunted Mines",
-      "ScoreValue": 67
-    },
-    {
-      "MapName": "Lost Caverns",
-      "ScoreValue": 15
-    },
-    {
-      "MapName": "Warhead Junction",
-      "ScoreValue": 45
-    }
-  ]
-},
+  },
+  {
+    "ChampName": "Hogger",
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
+    "StrongAgainst": [
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Qhira",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Malganis",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 29
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 28
+      },
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "DVA",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Blaze",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "guldan",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 86
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 86
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 48
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Malganis",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
+      }
+    ],
+    "WeakAgainst": [
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 88
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 80
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 33
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 23
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "guldan",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Probius",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 18
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 8
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 89
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 28
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 27
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 6
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 3
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 2
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 2
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
+      }
+    ],
+    "GoodTeamWith": [
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 6
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 6
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 85
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Deckard",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Junkrat",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 23
+      },
+      {
+        "ChampName": "Mephisto",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 22
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 64
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 51
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 24
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 23
+      },
+      {
+        "ChampName": "guldan",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 41
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 41
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 11
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 28
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 22
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 27
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 54
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Probius",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 10
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 69
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Deckard",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Mephisto",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 44
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "guldan",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 12
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Junkrat",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 30
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 8
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 5
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 14
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 8
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 9
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 6
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 67
+      }
+    ],
+    "MapScore": [
+      {
+        "MapName": "Infernal Shrines",
+        "ScoreValue": 89
+      },
+      {
+        "MapName": "Braxis Holdout",
+        "ScoreValue": 55
+      },
+      {
+        "MapName": "Tomb of the Spider Queen",
+        "ScoreValue": 50
+      },
+      {
+        "MapName": "Garden of Terror",
+        "ScoreValue": 78
+      },
+      {
+        "MapName": "Haunted Mines",
+        "ScoreValue": 75
+      },
+      {
+        "MapName": "Dragonshire",
+        "ScoreValue": 79
+      },
+      {
+        "MapName": "Towers of Doom",
+        "ScoreValue": 58
+      },
+      {
+        "MapName": "Battlefield of Eternity",
+        "ScoreValue": 59
+      },
+      {
+        "MapName": "Black Hearts Bay",
+        "ScoreValue": 85
+      },
+      {
+        "MapName": "Sky Temple",
+        "ScoreValue": 79
+      },
+      {
+        "MapName": "Alterac Pass",
+        "ScoreValue": 89
+      },
+      {
+        "MapName": "Cursed Hollow",
+        "ScoreValue": 85
+      },
+      {
+        "MapName": "Hanamura",
+        "ScoreValue": 35
+      },
+      {
+        "MapName": "Lost Caverns",
+        "ScoreValue": 55
+      },
+      {
+        "MapName": "Warhead Junction",
+        "ScoreValue": 40
+      },
+      {
+        "MapName": "Volskaya Foundry",
+        "ScoreValue": 65
+      },
+      {
+        "MapName": "Infernal Shrines",
+        "ScoreValue": 80
+      },
+      {
+        "MapName": "Tomb of the Spider Queen",
+        "ScoreValue": 55
+      },
+      {
+        "MapName": "Alterac Pass",
+        "ScoreValue": 89
+      },
+      {
+        "MapName": "Braxis Holdout",
+        "ScoreValue": 45
+      },
+      {
+        "MapName": "Battlefield of Eternity",
+        "ScoreValue": 50
+      },
+      {
+        "MapName": "Garden of Terror",
+        "ScoreValue": 75
+      },
+      {
+        "MapName": "Hanamura",
+        "ScoreValue": 35
+      },
+      {
+        "MapName": "Towers of Doom",
+        "ScoreValue": 45
+      },
+      {
+        "MapName": "Dragonshire",
+        "ScoreValue": 76
+      },
+      {
+        "MapName": "Sky Temple",
+        "ScoreValue": 75
+      },
+      {
+        "MapName": "Black Hearts Bay",
+        "ScoreValue": 81
+      },
+      {
+        "MapName": "Cursed Hollow",
+        "ScoreValue": 75
+      },
+      {
+        "MapName": "Volskaya Foundry",
+        "ScoreValue": 38
+      },
+      {
+        "MapName": "Haunted Mines",
+        "ScoreValue": 67
+      },
+      {
+        "MapName": "Lost Caverns",
+        "ScoreValue": 15
+      },
+      {
+        "MapName": "Warhead Junction",
+        "ScoreValue": 45
+      }
+    ]
+  },
   {
     "ChampName": "Illidan",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -46323,6 +46858,10 @@
       {
         "ChampName": "Lucio",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "WeakAgainst": [
@@ -46837,6 +47376,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 20
       }
     ],
     "GoodTeamWith": [
@@ -47227,6 +47770,10 @@
       {
         "ChampName": "Whitemane",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 30
       }
     ],
     "MapScore": [
@@ -47362,8 +47909,12 @@
   },
   {
     "ChampName": "Imperius",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -47696,6 +48247,10 @@
       {
         "ChampName": "Ragnaros",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 51
       }
     ],
     "WeakAgainst": [
@@ -47978,6 +48533,10 @@
       {
         "ChampName": "Greymane",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 75
       }
     ],
     "GoodTeamWith": [
@@ -48248,6 +48807,10 @@
       {
         "ChampName": "Whitemane",
         "ScoreValue": 21
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 91
       }
     ],
     "MapScore": [
@@ -48383,8 +48946,12 @@
   },
   {
     "ChampName": "Jaina",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -48849,6 +49416,10 @@
       {
         "ChampName": "Johanna",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 79
       }
     ],
     "WeakAgainst": [
@@ -49367,6 +49938,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 32
       }
     ],
     "GoodTeamWith": [
@@ -49905,6 +50480,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 56
       }
     ],
     "MapScore": [
@@ -50040,8 +50619,12 @@
   },
   {
     "ChampName": "Johanna",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -50582,6 +51165,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "WeakAgainst": [
@@ -50968,6 +51555,10 @@
       {
         "ChampName": "Lucio",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 59
       }
     ],
     "GoodTeamWith": [
@@ -51482,6 +52073,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 51
       }
     ],
     "MapScore": [
@@ -51617,8 +52212,12 @@
   },
   {
     "ChampName": "Junkrat",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -51947,6 +52546,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 8
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 41
       }
     ],
     "WeakAgainst": [
@@ -52197,6 +52800,10 @@
       {
         "ChampName": "Zarya",
         "ScoreValue": 10
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 39
       }
     ],
     "GoodTeamWith": [
@@ -52395,6 +53002,10 @@
       {
         "ChampName": "Garrosh",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 88
       }
     ],
     "MapScore": [
@@ -52530,8 +53141,12 @@
   },
   {
     "ChampName": "Kaelthas",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -53036,6 +53651,10 @@
       {
         "ChampName": "Johanna",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 19
       }
     ],
     "WeakAgainst": [
@@ -53614,6 +54233,10 @@
       {
         "ChampName": "Zuljin",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 84
       }
     ],
     "GoodTeamWith": [
@@ -54072,6 +54695,10 @@
       {
         "ChampName": "Diablo",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "MapScore": [
@@ -54207,8 +54834,12 @@
   },
   {
     "ChampName": "Kelthuzad",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -54553,6 +55184,10 @@
       {
         "ChampName": "LtMorales",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 56
       }
     ],
     "WeakAgainst": [
@@ -55091,6 +55726,10 @@
       {
         "ChampName": "Chen",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 70
       }
     ],
     "GoodTeamWith": [
@@ -55497,6 +56136,10 @@
       {
         "ChampName": "Chromie",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 59
       }
     ],
     "MapScore": [
@@ -55632,8 +56275,12 @@
   },
   {
     "ChampName": "Kerrigan",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -56130,6 +56777,10 @@
       {
         "ChampName": "Kharazim",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "WeakAgainst": [
@@ -56588,6 +57239,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 69
       }
     ],
     "GoodTeamWith": [
@@ -57098,6 +57753,10 @@
       {
         "ChampName": "Diablo",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 53
       }
     ],
     "MapScore": [
@@ -57233,8 +57892,12 @@
   },
   {
     "ChampName": "Kharazim",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -57659,6 +58322,10 @@
       {
         "ChampName": "Leoric",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 57
       }
     ],
     "WeakAgainst": [
@@ -58025,6 +58692,10 @@
       {
         "ChampName": "Li-Ming",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 15
       }
     ],
     "GoodTeamWith": [
@@ -58447,6 +59118,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 48
       }
     ],
     "MapScore": [
@@ -58582,8 +59257,12 @@
   },
   {
     "ChampName": "Leoric",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -59144,6 +59823,10 @@
       {
         "ChampName": "Nova",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "WeakAgainst": [
@@ -59634,6 +60317,10 @@
       {
         "ChampName": "Nazeebo",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 21
       }
     ],
     "GoodTeamWith": [
@@ -60108,6 +60795,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 70
       }
     ],
     "MapScore": [
@@ -60243,8 +60934,12 @@
   },
   {
     "ChampName": "Lili",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -60669,6 +61364,10 @@
       {
         "ChampName": "Arthas",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 22
       }
     ],
     "WeakAgainst": [
@@ -61079,12 +61778,17 @@
       {
         "ChampName": "Sonya",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 30
       }
     ],
-    "GoodTeamWith": [  {
-      "ChampName": "Hogger",
-      "ScoreValue": 25
-    },
+    "GoodTeamWith": [
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 25
+      },
       {
         "ChampName": "Deathwing",
         "ScoreValue": 12
@@ -61468,6 +62172,10 @@
       {
         "ChampName": "Fenix",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 53
       }
     ],
     "MapScore": [
@@ -61603,8 +62311,12 @@
   },
   {
     "ChampName": "Li-Ming",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -62133,6 +62845,10 @@
       {
         "ChampName": "Kharazim",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 75
       }
     ],
     "WeakAgainst": [
@@ -62643,6 +63359,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 43
       }
     ],
     "GoodTeamWith": [
@@ -63093,6 +63813,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 31
       }
     ],
     "MapScore": [
@@ -63228,8 +63952,12 @@
   },
   {
     "ChampName": "LtMorales",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -63578,6 +64306,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 15
       }
     ],
     "WeakAgainst": [
@@ -64108,6 +64840,10 @@
       {
         "ChampName": "Kelthuzad",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 55
       }
     ],
     "GoodTeamWith": [
@@ -64578,6 +65314,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 50
       }
     ],
     "MapScore": [
@@ -64713,8 +65453,12 @@
   },
   {
     "ChampName": "Lucio",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -65103,6 +65847,10 @@
       {
         "ChampName": "Johanna",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 57
       }
     ],
     "WeakAgainst": [
@@ -65425,6 +66173,10 @@
       {
         "ChampName": "Nova",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 44
       }
     ],
     "GoodTeamWith": [
@@ -65895,6 +66647,10 @@
       {
         "ChampName": "Ana",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 39
       }
     ],
     "MapScore": [
@@ -66030,8 +66786,12 @@
   },
   {
     "ChampName": "Lunara",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -66652,6 +67412,10 @@
       {
         "ChampName": "Anduin",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "WeakAgainst": [
@@ -67138,6 +67902,10 @@
       {
         "ChampName": "Malganis",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "GoodTeamWith": [
@@ -67560,6 +68328,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "MapScore": [
@@ -67695,8 +68467,12 @@
   },
   {
     "ChampName": "Maiev",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -68081,6 +68857,10 @@
       {
         "ChampName": "Jaina",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 54
       }
     ],
     "WeakAgainst": [
@@ -68487,6 +69267,10 @@
       {
         "ChampName": "guldan",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 72
       }
     ],
     "GoodTeamWith": [
@@ -68997,6 +69781,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 44
       }
     ],
     "MapScore": [
@@ -69132,8 +69920,12 @@
   },
   {
     "ChampName": "Malganis",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -69366,6 +70158,10 @@
       {
         "ChampName": "Lunara",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "WeakAgainst": [
@@ -69672,6 +70468,10 @@
       {
         "ChampName": "Falstad",
         "ScoreValue": 15
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "GoodTeamWith": [
@@ -69914,6 +70714,10 @@
       {
         "ChampName": "Fenix",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "MapScore": [
@@ -70049,8 +70853,12 @@
   },
   {
     "ChampName": "Malfurion",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -70411,6 +71219,10 @@
       {
         "ChampName": "Zeratul",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "WeakAgainst": [
@@ -70877,6 +71689,10 @@
       {
         "ChampName": "LtMorales",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 19
       }
     ],
     "GoodTeamWith": [
@@ -71387,6 +72203,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 55
       }
     ],
     "MapScore": [
@@ -71522,8 +72342,12 @@
   },
   {
     "ChampName": "Malthael",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -71980,6 +72804,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 74
       }
     ],
     "WeakAgainst": [
@@ -72454,6 +73282,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 38
       }
     ],
     "GoodTeamWith": [
@@ -72796,6 +73628,10 @@
       {
         "ChampName": "Li-Ming",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 39
       }
     ],
     "MapScore": [
@@ -72931,8 +73767,12 @@
   },
   {
     "ChampName": "Medivh",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -73297,6 +74137,10 @@
       {
         "ChampName": "LtMorales",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "WeakAgainst": [
@@ -73703,6 +74547,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "GoodTeamWith": [
@@ -74165,6 +75013,10 @@
       {
         "ChampName": "Chromie",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 77
       }
     ],
     "MapScore": [
@@ -74300,8 +75152,12 @@
   },
   {
     "ChampName": "Mephisto",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -74506,6 +75362,10 @@
       {
         "ChampName": "Jaina",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 75
       }
     ],
     "WeakAgainst": [
@@ -74856,6 +75716,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 18
       }
     ],
     "GoodTeamWith": [
@@ -75190,6 +76054,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 32
       }
     ],
     "MapScore": [
@@ -75325,8 +76193,12 @@
   },
   {
     "ChampName": "Muradin",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -75859,6 +76731,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "WeakAgainst": [
@@ -76197,6 +77073,10 @@
       {
         "ChampName": "Valla",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 84
       }
     ],
     "GoodTeamWith": [
@@ -76611,6 +77491,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 37
       }
     ],
     "MapScore": [
@@ -76746,8 +77630,12 @@
   },
   {
     "ChampName": "Murky",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -77220,6 +78108,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "WeakAgainst": [
@@ -77774,6 +78666,10 @@
       {
         "ChampName": "Varian",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 44
       }
     ],
     "GoodTeamWith": [
@@ -78240,6 +79136,10 @@
       {
         "ChampName": "Fenix",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 48
       }
     ],
     "MapScore": [
@@ -78375,8 +79275,12 @@
   },
   {
     "ChampName": "Nazeebo",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -78857,6 +79761,10 @@
       {
         "ChampName": "Leoric",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 46
       }
     ],
     "WeakAgainst": [
@@ -79351,6 +80259,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 20
       }
     ],
     "GoodTeamWith": [
@@ -79797,6 +80709,10 @@
       {
         "ChampName": "Ana",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 35
       }
     ],
     "MapScore": [
@@ -79932,8 +80848,12 @@
   },
   {
     "ChampName": "Nova",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -80494,6 +81414,10 @@
       {
         "ChampName": "Lucio",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 48
       }
     ],
     "WeakAgainst": [
@@ -80988,6 +81912,10 @@
       {
         "ChampName": "Zuljin",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 32
       }
     ],
     "GoodTeamWith": [
@@ -81362,6 +82290,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 15
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 67
       }
     ],
     "MapScore": [
@@ -81497,8 +82429,12 @@
   },
   {
     "ChampName": "Orphea",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -81891,6 +82827,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "WeakAgainst": [
@@ -82297,6 +83237,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 38
       }
     ],
     "GoodTeamWith": [
@@ -82647,6 +83591,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 62
       }
     ],
     "MapScore": [
@@ -82779,291 +83727,312 @@
         "ScoreValue": 0
       }
     ]
-  },{
-  "ChampName": "Qhira",
-  "ChampRole": ["assassin"],
-  "ChampRoleAlt": ["bruiser"],
-  "StrongAgainst": [
-    {
-      "ChampName": "Hogger",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Deathwing",
-      "ScoreValue": 49
-    },
-    {
-      "ChampName": "Genji",
-      "ScoreValue": 150
-    },
-    {
-      "ChampName": "Tracer",
-      "ScoreValue": 140
-    },
-    {
-      "ChampName": "Illidan",
-      "ScoreValue": 136
-    },
-    {
-      "ChampName": "Zeratul",
-      "ScoreValue": 130
-    },
-    {
-      "ChampName": "Maiev",
-      "ScoreValue": 120
-    },
-    {
-      "ChampName": "Valeera",
-      "ScoreValue": 116
-    },
-    {
-      "ChampName": "Murky",
-      "ScoreValue": 110
-    },
-    {
-      "ChampName": "Hanzo",
-      "ScoreValue": 104
-    },
-    {
-      "ChampName": "Nova",
-      "ScoreValue": 100
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 96
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 90
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 84
-    },
-    {
-      "ChampName": "Chromie",
-      "ScoreValue": 80
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 76
-    },
-    {
-      "ChampName": "Valla",
-      "ScoreValue": 70
-    }
-  ],
-  "WeakAgainst": [
-    {
-      "ChampName": "Hogger",
-      "ScoreValue": 62
-    },
-    {
-      "ChampName": "Deathwing",
-      "ScoreValue": 34
-    },
-    {
-      "ChampName": "Johanna",
-      "ScoreValue": 160
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 150
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 144
-    },
-    {
-      "ChampName": "Garrosh",
-      "ScoreValue": 140
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 136
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 130
-    },
-    {
-      "ChampName": "Mei",
-      "ScoreValue": 124
-    },
-    {
-      "ChampName": "Yrel",
-      "ScoreValue": 120
-    },
-    {
-      "ChampName": "Tyrael",
-      "ScoreValue": 116
-    },
-    {
-      "ChampName": "Cassia",
-      "ScoreValue": 110
-    },
-    {
-      "ChampName": "Lili",
-      "ScoreValue": 104
-    },
-    {
-      "ChampName": "Brightwing",
-      "ScoreValue": 100
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 96
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 90
-    },
-    {
-      "ChampName": "Lucio",
-      "ScoreValue": 84
-    }
-  ],
-  "GoodTeamWith": [
-    {
-      "ChampName": "Hogger",
-      "ScoreValue": 45
-    },
-    {
-      "ChampName": "Deathwing",
-      "ScoreValue": 60
-    },
-    {
-      "ChampName": "Uther",
-      "ScoreValue": 170
-    },
-    {
-      "ChampName": "Anduin",
-      "ScoreValue": 160
-    },
-    {
-      "ChampName": "Johanna",
-      "ScoreValue": 156
-    },
-    {
-      "ChampName": "ETC",
-      "ScoreValue": 150
-    },
-    {
-      "ChampName": "Muradin",
-      "ScoreValue": 144
-    },
-    {
-      "ChampName": "Rehgar",
-      "ScoreValue": 140
-    },
-    {
-      "ChampName": "Arthas",
-      "ScoreValue": 136
-    },
-    {
-      "ChampName": "Garrosh",
-      "ScoreValue": 130
-    },
-    {
-      "ChampName": "Diablo",
-      "ScoreValue": 124
-    },
-    {
-      "ChampName": "Stitches",
-      "ScoreValue": 120
-    },
-    {
-      "ChampName": "Jaina",
-      "ScoreValue": 116
-    },
-    {
-      "ChampName": "Kaelthas",
-      "ScoreValue": 110
-    },
-    {
-      "ChampName": "Li-Ming",
-      "ScoreValue": 104
-    },
-    {
-      "ChampName": "Zuljin",
-      "ScoreValue": 100
-    },
-    {
-      "ChampName": "Greymane",
-      "ScoreValue": 96
-    }
-  ],
-  "MapScore": [
-    {
-      "MapName": "Braxis Holdout",
-      "ScoreValue": 166
-    },
-    {
-      "MapName": "Towers of Doom",
-      "ScoreValue": 155
-    },
-    {
-      "MapName": "Battlefield of Eternity",
-      "ScoreValue": 140
-    },
-    {
-      "MapName": "Infernal Shrines",
-      "ScoreValue": 123
-    },
-    {
-      "MapName": "Tomb of the Spider Queen",
-      "ScoreValue": 110
-    },
-    {
-      "MapName": "Dragonshire",
-      "ScoreValue": 98
-    },
-    {
-      "MapName": "Cursed Hollow",
-      "ScoreValue": 88
-    },
-    {
-      "MapName": "Sky Temple",
-      "ScoreValue": 87
-    },
-    {
-      "MapName": "Volskaya Foundry",
-      "ScoreValue": 67
-    },
-    {
-      "MapName": "Alterac Pass",
-      "ScoreValue": 66
-    },
-    {
-      "MapName": "Garden of Terror",
-      "ScoreValue": 78
-    },
-    {
-      "MapName": "Black Hearts Bay",
-      "ScoreValue": 67
-    },
-    {
-      "MapName": "Warhead Junction",
-      "ScoreValue": 70
-    },
-    {
-      "MapName": "Haunted Mines",
-      "ScoreValue": 60
-    },
-    {
-      "MapName": "Hanamura",
-      "ScoreValue": 50
-    },
-    {
-      "MapName": "Lost Caverns",
-      "ScoreValue": 70
-    }
-  ]
-},
+  },
+  {
+    "ChampName": "Qhira",
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
+    "StrongAgainst": [
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 49
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 150
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 140
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 136
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 130
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 120
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 116
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 110
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 104
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 100
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 96
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 90
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 84
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 80
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 37
+      }
+    ],
+    "WeakAgainst": [
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 62
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Johanna",
+        "ScoreValue": 160
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 150
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 144
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 140
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 136
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 130
+      },
+      {
+        "ChampName": "Mei",
+        "ScoreValue": 124
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 120
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 116
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 110
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 104
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 100
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 96
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 90
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 84
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 18
+      }
+    ],
+    "GoodTeamWith": [
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 170
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 160
+      },
+      {
+        "ChampName": "Johanna",
+        "ScoreValue": 156
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 150
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 144
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 140
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 136
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 130
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 124
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 120
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 116
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 110
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 104
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 100
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 96
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 85
+      }
+    ],
+    "MapScore": [
+      {
+        "MapName": "Braxis Holdout",
+        "ScoreValue": 166
+      },
+      {
+        "MapName": "Towers of Doom",
+        "ScoreValue": 155
+      },
+      {
+        "MapName": "Battlefield of Eternity",
+        "ScoreValue": 140
+      },
+      {
+        "MapName": "Infernal Shrines",
+        "ScoreValue": 123
+      },
+      {
+        "MapName": "Tomb of the Spider Queen",
+        "ScoreValue": 110
+      },
+      {
+        "MapName": "Dragonshire",
+        "ScoreValue": 98
+      },
+      {
+        "MapName": "Cursed Hollow",
+        "ScoreValue": 88
+      },
+      {
+        "MapName": "Sky Temple",
+        "ScoreValue": 87
+      },
+      {
+        "MapName": "Volskaya Foundry",
+        "ScoreValue": 67
+      },
+      {
+        "MapName": "Alterac Pass",
+        "ScoreValue": 66
+      },
+      {
+        "MapName": "Garden of Terror",
+        "ScoreValue": 78
+      },
+      {
+        "MapName": "Black Hearts Bay",
+        "ScoreValue": 67
+      },
+      {
+        "MapName": "Warhead Junction",
+        "ScoreValue": 70
+      },
+      {
+        "MapName": "Haunted Mines",
+        "ScoreValue": 60
+      },
+      {
+        "MapName": "Hanamura",
+        "ScoreValue": 50
+      },
+      {
+        "MapName": "Lost Caverns",
+        "ScoreValue": 70
+      }
+    ]
+  },
   {
     "ChampName": "Probius",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -83352,6 +84321,10 @@
       {
         "ChampName": "Valeera",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 68
       }
     ],
     "WeakAgainst": [
@@ -83658,6 +84631,10 @@
       {
         "ChampName": "Junkrat",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 51
       }
     ],
     "GoodTeamWith": [
@@ -83928,6 +84905,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 8
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 88
       }
     ],
     "MapScore": [
@@ -84063,8 +85044,12 @@
   },
   {
     "ChampName": "Ragnaros",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -84345,6 +85330,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "WeakAgainst": [
@@ -84811,6 +85800,10 @@
       {
         "ChampName": "Stitches",
         "ScoreValue": 8
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "GoodTeamWith": [
@@ -85113,6 +86106,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 82
       }
     ],
     "MapScore": [
@@ -85248,8 +86245,12 @@
   },
   {
     "ChampName": "Raynor",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -85738,6 +86739,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 66
       }
     ],
     "WeakAgainst": [
@@ -86192,6 +87197,10 @@
       {
         "ChampName": "Ana",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 49
       }
     ],
     "GoodTeamWith": [
@@ -86598,6 +87607,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 49
       }
     ],
     "MapScore": [
@@ -86733,8 +87746,12 @@
   },
   {
     "ChampName": "Rehgar",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -87051,6 +88068,10 @@
       {
         "ChampName": "Valeera",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 64
       }
     ],
     "WeakAgainst": [
@@ -87433,6 +88454,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 24
       }
     ],
     "GoodTeamWith": [
@@ -87863,6 +88888,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "MapScore": [
@@ -87998,8 +89027,12 @@
   },
   {
     "ChampName": "Rexxar",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -88504,6 +89537,10 @@
       {
         "ChampName": "Valeera",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 59
       }
     ],
     "WeakAgainst": [
@@ -89030,6 +90067,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 66
       }
     ],
     "GoodTeamWith": [
@@ -89412,6 +90453,10 @@
       {
         "ChampName": "Valla",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 30
       }
     ],
     "MapScore": [
@@ -89547,8 +90592,12 @@
   },
   {
     "ChampName": "Samuro",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -89969,6 +91018,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 33
       }
     ],
     "WeakAgainst": [
@@ -90471,6 +91524,10 @@
       {
         "ChampName": "Hanzo",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 21
       }
     ],
     "GoodTeamWith": [
@@ -90753,6 +91810,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 94
       }
     ],
     "MapScore": [
@@ -90888,8 +91949,12 @@
   },
   {
     "ChampName": "SgtHammer",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -91274,6 +92339,10 @@
       {
         "ChampName": "Alarak",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 77
       }
     ],
     "WeakAgainst": [
@@ -91808,6 +92877,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 63
       }
     ],
     "GoodTeamWith": [
@@ -92214,6 +93287,10 @@
       {
         "ChampName": "Alarak",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 46
       }
     ],
     "MapScore": [
@@ -92349,8 +93426,12 @@
   },
   {
     "ChampName": "Sonya",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -92855,6 +93936,10 @@
       {
         "ChampName": "Arthas",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "WeakAgainst": [
@@ -93341,6 +94426,10 @@
       {
         "ChampName": "Genji",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 55
       }
     ],
     "GoodTeamWith": [
@@ -93771,6 +94860,10 @@
       {
         "ChampName": "Thrall",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 79
       }
     ],
     "MapScore": [
@@ -93906,8 +94999,12 @@
   },
   {
     "ChampName": "Stitches",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -94344,6 +95441,10 @@
       {
         "ChampName": "Nova",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 15
       }
     ],
     "WeakAgainst": [
@@ -94778,6 +95879,10 @@
       {
         "ChampName": "Sonya",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 16
       }
     ],
     "GoodTeamWith": [
@@ -95244,6 +96349,10 @@
       {
         "ChampName": "Abathur",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 79
       }
     ],
     "MapScore": [
@@ -95379,8 +96488,12 @@
   },
   {
     "ChampName": "Stukov",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -95753,6 +96866,10 @@
       {
         "ChampName": "Lunara",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 84
       }
     ],
     "WeakAgainst": [
@@ -96091,6 +97208,10 @@
       {
         "ChampName": "Illidan",
         "ScoreValue": 8
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 73
       }
     ],
     "GoodTeamWith": [
@@ -96401,6 +97522,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 27
       }
     ],
     "MapScore": [
@@ -96536,8 +97661,12 @@
   },
   {
     "ChampName": "Sylvanas",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -96986,6 +98115,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 84
       }
     ],
     "WeakAgainst": [
@@ -97480,6 +98613,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 33
       }
     ],
     "GoodTeamWith": [
@@ -97910,6 +99047,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 64
       }
     ],
     "MapScore": [
@@ -98045,8 +99186,12 @@
   },
   {
     "ChampName": "Tassadar",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -98387,6 +99532,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 23
       }
     ],
     "WeakAgainst": [
@@ -98837,6 +99986,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "GoodTeamWith": [
@@ -99311,6 +100464,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 60
       }
     ],
     "MapScore": [
@@ -99446,8 +100603,12 @@
   },
   {
     "ChampName": "Butcher",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -100032,6 +101193,10 @@
       {
         "ChampName": "Arthas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 66
       }
     ],
     "WeakAgainst": [
@@ -100570,6 +101735,10 @@
       {
         "ChampName": "Rexxar",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 30
       }
     ],
     "GoodTeamWith": [
@@ -101164,6 +102333,10 @@
       {
         "ChampName": "Zeratul",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 77
       }
     ],
     "MapScore": [
@@ -101299,8 +102472,12 @@
   },
   {
     "ChampName": "LostVikings",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["support"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "support"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -101849,6 +103026,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 61
       }
     ],
     "WeakAgainst": [
@@ -102363,6 +103544,10 @@
       {
         "ChampName": "Abathur",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "GoodTeamWith": [
@@ -102769,6 +103954,10 @@
       {
         "ChampName": "Li-Ming",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 88
       }
     ],
     "MapScore": [
@@ -102904,8 +104093,12 @@
   },
   {
     "ChampName": "Thrall",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -103422,6 +104615,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 58
       }
     ],
     "WeakAgainst": [
@@ -103884,6 +105081,10 @@
       {
         "ChampName": "Malthael",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 43
       }
     ],
     "GoodTeamWith": [
@@ -104330,6 +105531,10 @@
       {
         "ChampName": "Alarak",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 44
       }
     ],
     "MapScore": [
@@ -104465,8 +105670,12 @@
   },
   {
     "ChampName": "Tracer",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -105127,6 +106336,10 @@
       {
         "ChampName": "SgtHammer",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 56
       }
     ],
     "WeakAgainst": [
@@ -105629,6 +106842,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 0
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 20
       }
     ],
     "GoodTeamWith": [
@@ -106083,6 +107300,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 57
       }
     ],
     "MapScore": [
@@ -106218,8 +107439,12 @@
   },
   {
     "ChampName": "Tychus",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -106792,6 +108017,10 @@
       {
         "ChampName": "Tracer",
         "ScoreValue": 0
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 66
       }
     ],
     "WeakAgainst": [
@@ -107266,6 +108495,10 @@
       {
         "ChampName": "Muradin",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "GoodTeamWith": [
@@ -107588,6 +108821,10 @@
       {
         "ChampName": "Medivh",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 85
       }
     ],
     "MapScore": [
@@ -107723,8 +108960,12 @@
   },
   {
     "ChampName": "Tyrael",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["tank"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "tank"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -108153,6 +109394,10 @@
       {
         "ChampName": "Murky",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 17
       }
     ],
     "WeakAgainst": [
@@ -108499,6 +109744,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 28
       }
     ],
     "GoodTeamWith": [
@@ -108945,6 +110194,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 51
       }
     ],
     "MapScore": [
@@ -109080,8 +110333,12 @@
   },
   {
     "ChampName": "Tyrande",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -109462,6 +110719,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 21
       }
     ],
     "WeakAgainst": [
@@ -109868,6 +111129,10 @@
       {
         "ChampName": "LostVikings",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 36
       }
     ],
     "GoodTeamWith": [
@@ -110338,6 +111603,10 @@
       {
         "ChampName": "Maiev",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "MapScore": [
@@ -110473,8 +111742,12 @@
   },
   {
     "ChampName": "Uther",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -110871,6 +112144,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 17
       }
     ],
     "WeakAgainst": [
@@ -111253,6 +112530,10 @@
       {
         "ChampName": "Tyrande",
         "ScoreValue": 5
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 63
       }
     ],
     "GoodTeamWith": [
@@ -111755,6 +113036,10 @@
       {
         "ChampName": "Whitemane",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 30
       }
     ],
     "MapScore": [
@@ -111890,8 +113175,12 @@
   },
   {
     "ChampName": "Valeera",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -112576,6 +113865,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 64
       }
     ],
     "WeakAgainst": [
@@ -113098,6 +114391,10 @@
       {
         "ChampName": "Rexxar",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 43
       }
     ],
     "GoodTeamWith": [
@@ -113564,6 +114861,10 @@
       {
         "ChampName": "Kelthuzad",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 63
       }
     ],
     "MapScore": [
@@ -113699,8 +115000,12 @@
   },
   {
     "ChampName": "Valla",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -114137,6 +115442,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 59
       }
     ],
     "WeakAgainst": [
@@ -114643,6 +115952,10 @@
       {
         "ChampName": "Sonya",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 45
       }
     ],
     "GoodTeamWith": [
@@ -115049,6 +116362,10 @@
       {
         "ChampName": "Zagara",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 53
       }
     ],
     "MapScore": [
@@ -115184,8 +116501,14 @@
   },
   {
     "ChampName": "Varian",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser", "tank", "melee"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser",
+      "tank",
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -115770,6 +117093,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 36
       }
     ],
     "WeakAgainst": [
@@ -116160,6 +117487,10 @@
       {
         "ChampName": "Gazlowe",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 83
       }
     ],
     "GoodTeamWith": [
@@ -116646,6 +117977,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 71
       }
     ],
     "MapScore": [
@@ -116781,8 +118116,12 @@
   },
   {
     "ChampName": "Whitemane",
-    "ChampRole": ["support"],
-    "ChampRoleAlt": ["heal"],
+    "ChampRole": [
+      "support"
+    ],
+    "ChampRoleAlt": [
+      "heal"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -116967,6 +118306,10 @@
       {
         "ChampName": "Blaze",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 54
       }
     ],
     "WeakAgainst": [
@@ -117305,6 +118648,10 @@
       {
         "ChampName": "Nova",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 50
       }
     ],
     "GoodTeamWith": [
@@ -117559,6 +118906,10 @@
       {
         "ChampName": "Chogall",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 87
       }
     ],
     "MapScore": [
@@ -117694,8 +119045,12 @@
   },
   {
     "ChampName": "Xul",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -118132,6 +119487,10 @@
       {
         "ChampName": "Valla",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 83
       }
     ],
     "WeakAgainst": [
@@ -118570,6 +119929,10 @@
       {
         "ChampName": "Auriel",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 75
       }
     ],
     "GoodTeamWith": [
@@ -119044,6 +120407,10 @@
       {
         "ChampName": "Diablo",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 47
       }
     ],
     "MapScore": [
@@ -119179,8 +120546,12 @@
   },
   {
     "ChampName": "Yrel",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["bruiser"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "bruiser"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -119521,6 +120892,10 @@
       {
         "ChampName": "Tychus",
         "ScoreValue": 1
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 49
       }
     ],
     "WeakAgainst": [
@@ -119887,6 +121262,10 @@
       {
         "ChampName": "Zuljin",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 55
       }
     ],
     "GoodTeamWith": [
@@ -120173,6 +121552,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 76
       }
     ],
     "MapScore": [
@@ -120308,8 +121691,12 @@
   },
   {
     "ChampName": "Zagara",
-    "ChampRole": ["specialist"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "specialist"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -120742,6 +122129,10 @@
       {
         "ChampName": "Anubarak",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 34
       }
     ],
     "WeakAgainst": [
@@ -121228,6 +122619,10 @@
       {
         "ChampName": "Ragnaros",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 22
       }
     ],
     "GoodTeamWith": [
@@ -121546,6 +122941,10 @@
       {
         "ChampName": "Valla",
         "ScoreValue": 4
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 82
       }
     ],
     "MapScore": [
@@ -121681,8 +123080,12 @@
   },
   {
     "ChampName": "Zarya",
-    "ChampRole": ["warrior"],
-    "ChampRoleAlt": ["support"],
+    "ChampRole": [
+      "warrior"
+    ],
+    "ChampRoleAlt": [
+      "support"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -122047,6 +123450,10 @@
       {
         "ChampName": "Samuro",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 81
       }
     ],
     "WeakAgainst": [
@@ -122369,6 +123776,10 @@
       {
         "ChampName": "Chen",
         "ScoreValue": 12
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 21
       }
     ],
     "GoodTeamWith": [
@@ -122875,6 +124286,10 @@
       {
         "ChampName": "Valla",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 87
       }
     ],
     "MapScore": [
@@ -123010,8 +124425,12 @@
   },
   {
     "ChampName": "Zeratul",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["melee"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "melee"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -123528,6 +124947,10 @@
       {
         "ChampName": "Cassia",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 36
       }
     ],
     "WeakAgainst": [
@@ -124054,6 +125477,10 @@
       {
         "ChampName": "Malfurion",
         "ScoreValue": 3
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 46
       }
     ],
     "GoodTeamWith": [
@@ -124504,6 +125931,10 @@
       {
         "ChampName": "Li-Ming",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 90
       }
     ],
     "MapScore": [
@@ -124639,8 +126070,12 @@
   },
   {
     "ChampName": "Zuljin",
-    "ChampRole": ["assassin"],
-    "ChampRoleAlt": ["ranged"],
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
     "StrongAgainst": [
       {
         "ChampName": "Hogger",
@@ -125057,6 +126492,10 @@
       {
         "ChampName": "Kaelthas",
         "ScoreValue": 2
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 52
       }
     ],
     "WeakAgainst": [
@@ -125487,6 +126926,10 @@
       {
         "ChampName": "Thrall",
         "ScoreValue": 6
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 29
       }
     ],
     "GoodTeamWith": [
@@ -125749,6 +127192,10 @@
       {
         "ChampName": "Mephisto",
         "ScoreValue": 9
+      },
+      {
+        "ChampName": "Xalatath",
+        "ScoreValue": 59
       }
     ],
     "MapScore": [
@@ -125879,6 +127326,1167 @@
       {
         "MapName": "Warhead Junction",
         "ScoreValue": 0
+      }
+    ]
+  },
+  {
+    "ChampName": "Xalatath",
+    "ChampRole": [
+      "assassin"
+    ],
+    "ChampRoleAlt": [
+      "ranged"
+    ],
+    "StrongAgainst": [
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 84
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 47
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 71
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 82
+      },
+      {
+        "ChampName": "Blaze",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 59
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 84
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 73
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 24
+      },
+      {
+        "ChampName": "DVA",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Deckard",
+        "ScoreValue": 24
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 77
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Mei",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 27
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 69
+      },
+      {
+        "ChampName": "Guldan",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Johanna",
+        "ScoreValue": 71
+      },
+      {
+        "ChampName": "Junkrat",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 18
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 41
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 47
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 48
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 22
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Malganis",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 68
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 82
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 22
+      },
+      {
+        "ChampName": "Mephisto",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 15
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 82
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Qhira",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Probius",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 80
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 57
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 83
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 44
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 77
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 69
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 81
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 58
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 41
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 57
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 28
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 19
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 49
+      }
+    ],
+    "WeakAgainst": [
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Blaze",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 51
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 27
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 16
+      },
+      {
+        "ChampName": "DVA",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Deckard",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 64
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 81
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 75
+      },
+      {
+        "ChampName": "Mei",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 47
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 58
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 16
+      },
+      {
+        "ChampName": "Guldan",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 29
+      },
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 18
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Johanna",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Junkrat",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 68
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 70
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 51
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 32
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 49
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 71
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 68
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Malganis",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 72
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 41
+      },
+      {
+        "ChampName": "Mephisto",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 20
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 73
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 73
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Qhira",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Probius",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 19
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 59
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 21
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 19
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 46
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 56
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 46
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 82
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 57
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 51
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 66
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 73
+      }
+    ],
+    "GoodTeamWith": [
+      {
+        "ChampName": "Abathur",
+        "ScoreValue": 49
+      },
+      {
+        "ChampName": "Alarak",
+        "ScoreValue": 48
+      },
+      {
+        "ChampName": "Alexstrasza",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Ana",
+        "ScoreValue": 90
+      },
+      {
+        "ChampName": "Anduin",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Anubarak",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Artanis",
+        "ScoreValue": 62
+      },
+      {
+        "ChampName": "Arthas",
+        "ScoreValue": 47
+      },
+      {
+        "ChampName": "Auriel",
+        "ScoreValue": 89
+      },
+      {
+        "ChampName": "Azmodan",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Blaze",
+        "ScoreValue": 59
+      },
+      {
+        "ChampName": "Brightwing",
+        "ScoreValue": 60
+      },
+      {
+        "ChampName": "Cassia",
+        "ScoreValue": 37
+      },
+      {
+        "ChampName": "Chen",
+        "ScoreValue": 36
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Deathwing",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Chromie",
+        "ScoreValue": 64
+      },
+      {
+        "ChampName": "DVA",
+        "ScoreValue": 42
+      },
+      {
+        "ChampName": "Deckard",
+        "ScoreValue": 87
+      },
+      {
+        "ChampName": "Dehaka",
+        "ScoreValue": 68
+      },
+      {
+        "ChampName": "Diablo",
+        "ScoreValue": 94
+      },
+      {
+        "ChampName": "ETC",
+        "ScoreValue": 80
+      },
+      {
+        "ChampName": "Falstad",
+        "ScoreValue": 28
+      },
+      {
+        "ChampName": "Fenix",
+        "ScoreValue": 51
+      },
+      {
+        "ChampName": "Chogall",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Mei",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Garrosh",
+        "ScoreValue": 26
+      },
+      {
+        "ChampName": "Gazlowe",
+        "ScoreValue": 61
+      },
+      {
+        "ChampName": "Genji",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Greymane",
+        "ScoreValue": 84
+      },
+      {
+        "ChampName": "Guldan",
+        "ScoreValue": 54
+      },
+      {
+        "ChampName": "Hanzo",
+        "ScoreValue": 94
+      },
+      {
+        "ChampName": "Hogger",
+        "ScoreValue": 31
+      },
+      {
+        "ChampName": "Illidan",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Imperius",
+        "ScoreValue": 35
+      },
+      {
+        "ChampName": "Jaina",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Johanna",
+        "ScoreValue": 82
+      },
+      {
+        "ChampName": "Junkrat",
+        "ScoreValue": 63
+      },
+      {
+        "ChampName": "Kaelthas",
+        "ScoreValue": 83
+      },
+      {
+        "ChampName": "Kelthuzad",
+        "ScoreValue": 34
+      },
+      {
+        "ChampName": "Kerrigan",
+        "ScoreValue": 68
+      },
+      {
+        "ChampName": "Kharazim",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Leoric",
+        "ScoreValue": 87
+      },
+      {
+        "ChampName": "Lili",
+        "ScoreValue": 91
+      },
+      {
+        "ChampName": "Li-Ming",
+        "ScoreValue": 55
+      },
+      {
+        "ChampName": "LtMorales",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Lucio",
+        "ScoreValue": 81
+      },
+      {
+        "ChampName": "Lunara",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Maiev",
+        "ScoreValue": 87
+      },
+      {
+        "ChampName": "Malganis",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Malfurion",
+        "ScoreValue": 52
+      },
+      {
+        "ChampName": "Malthael",
+        "ScoreValue": 59
+      },
+      {
+        "ChampName": "Medivh",
+        "ScoreValue": 79
+      },
+      {
+        "ChampName": "Mephisto",
+        "ScoreValue": 45
+      },
+      {
+        "ChampName": "Muradin",
+        "ScoreValue": 25
+      },
+      {
+        "ChampName": "Murky",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Nazeebo",
+        "ScoreValue": 44
+      },
+      {
+        "ChampName": "Nova",
+        "ScoreValue": 63
+      },
+      {
+        "ChampName": "Orphea",
+        "ScoreValue": 58
+      },
+      {
+        "ChampName": "Qhira",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Probius",
+        "ScoreValue": 67
+      },
+      {
+        "ChampName": "Ragnaros",
+        "ScoreValue": 54
+      },
+      {
+        "ChampName": "Raynor",
+        "ScoreValue": 57
+      },
+      {
+        "ChampName": "Rehgar",
+        "ScoreValue": 77
+      },
+      {
+        "ChampName": "Rexxar",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Samuro",
+        "ScoreValue": 54
+      },
+      {
+        "ChampName": "SgtHammer",
+        "ScoreValue": 38
+      },
+      {
+        "ChampName": "Sonya",
+        "ScoreValue": 40
+      },
+      {
+        "ChampName": "Stitches",
+        "ScoreValue": 73
+      },
+      {
+        "ChampName": "Stukov",
+        "ScoreValue": 43
+      },
+      {
+        "ChampName": "Sylvanas",
+        "ScoreValue": 76
+      },
+      {
+        "ChampName": "Tassadar",
+        "ScoreValue": 57
+      },
+      {
+        "ChampName": "Butcher",
+        "ScoreValue": 27
+      },
+      {
+        "ChampName": "LostVikings",
+        "ScoreValue": 48
+      },
+      {
+        "ChampName": "Thrall",
+        "ScoreValue": 93
+      },
+      {
+        "ChampName": "Tracer",
+        "ScoreValue": 39
+      },
+      {
+        "ChampName": "Tychus",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Tyrael",
+        "ScoreValue": 29
+      },
+      {
+        "ChampName": "Tyrande",
+        "ScoreValue": 94
+      },
+      {
+        "ChampName": "Uther",
+        "ScoreValue": 53
+      },
+      {
+        "ChampName": "Valeera",
+        "ScoreValue": 47
+      },
+      {
+        "ChampName": "Valla",
+        "ScoreValue": 90
+      },
+      {
+        "ChampName": "Varian",
+        "ScoreValue": 50
+      },
+      {
+        "ChampName": "Whitemane",
+        "ScoreValue": 86
+      },
+      {
+        "ChampName": "Xul",
+        "ScoreValue": 78
+      },
+      {
+        "ChampName": "Yrel",
+        "ScoreValue": 33
+      },
+      {
+        "ChampName": "Zagara",
+        "ScoreValue": 86
+      },
+      {
+        "ChampName": "Zarya",
+        "ScoreValue": 65
+      },
+      {
+        "ChampName": "Zeratul",
+        "ScoreValue": 74
+      },
+      {
+        "ChampName": "Zuljin",
+        "ScoreValue": 60
+      }
+    ],
+    "MapScore": [
+      {
+        "MapName": "Cursed Hollow",
+        "ScoreValue": 85
+      },
+      {
+        "MapName": "Warhead Junction",
+        "ScoreValue": 78
+      },
+      {
+        "MapName": "Sky Temple",
+        "ScoreValue": 74
+      },
+      {
+        "MapName": "Garden of Terror",
+        "ScoreValue": 72
+      },
+      {
+        "MapName": "Towers of Doom",
+        "ScoreValue": 70
+      },
+      {
+        "MapName": "Black Hearts Bay",
+        "ScoreValue": 65
+      },
+      {
+        "MapName": "Alterac Pass",
+        "ScoreValue": 62
+      },
+      {
+        "MapName": "Infernal Shrines",
+        "ScoreValue": 60
+      },
+      {
+        "MapName": "Battlefield of Eternity",
+        "ScoreValue": 55
+      },
+      {
+        "MapName": "Volskaya Foundry",
+        "ScoreValue": 52
+      },
+      {
+        "MapName": "Dragonshire",
+        "ScoreValue": 48
+      },
+      {
+        "MapName": "Haunted Mines",
+        "ScoreValue": 35
+      },
+      {
+        "MapName": "Hanamura",
+        "ScoreValue": 30
+      },
+      {
+        "MapName": "Braxis Holdout",
+        "ScoreValue": 28
+      },
+      {
+        "MapName": "Tomb of the Spider Queen",
+        "ScoreValue": 25
+      },
+      {
+        "MapName": "Lost Caverns",
+        "ScoreValue": 15
       }
     ]
   }

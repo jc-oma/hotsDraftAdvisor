@@ -301,6 +301,7 @@ object Utilitys {
             "Varian" -> return R.drawable.card_portrait_varian
             "Whitemane" -> return R.drawable.card_portrait_whitemane
             "Xul" -> return R.drawable.card_portrait_xul
+            "Xalatath" -> return R.drawable.card_portrait_xalatath
             "Yrel" -> return R.drawable.card_portrait_yrel
             "Zagara" -> return R.drawable.card_portrait_zagara
             "Zeratul" -> return R.drawable.card_portrait_zeratul
@@ -399,6 +400,7 @@ object Utilitys {
             "Valla" -> return R.drawable.round_portrait_valla
             "Varian" -> return R.drawable.round_portrait_varian
             "Whitemane" -> return R.drawable.round_portrait_whitemane
+            "Xalatath" -> return R.drawable.round_portrait_xalatath
             "Xul" -> return R.drawable.round_portrait_xul
             "Yrel" -> return R.drawable.round_portrait_yrel
             "Zagara" -> return R.drawable.round_portrait_zagara
@@ -498,6 +500,7 @@ object Utilitys {
             "Valla" -> return R.drawable.pick_slot_valla
             "Varian" -> return R.drawable.pick_slot_varian
             "Whitemane" -> return R.drawable.pick_slot_whitemane
+            "Xalatath" -> return R.drawable.pick_slot_xalatath
             "Xul" -> return R.drawable.pick_slot_xul
             "Yrel" -> return R.drawable.pick_slot_yrel
             "Zagara" -> return R.drawable.pick_slot_zagara
@@ -599,6 +602,7 @@ object Utilitys {
             "Varian" -> return R.drawable.banned_varian
             "Whitemane" -> return R.drawable.banned_whitemane
             "Xul" -> return R.drawable.banned_xul
+            "Xalatath" -> return R.drawable.banned_xalatath
             "Yrel" -> return R.drawable.banned_yrel
             "Zagara" -> return R.drawable.banned_zagara
             "Zeratul" -> return R.drawable.banned_zeratul
