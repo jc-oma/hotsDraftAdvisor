@@ -14,7 +14,7 @@ android {
     defaultConfig {
         applicationId = "com.jcdevelopment.hotsdraftadviser"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 31
         versionName = "1.1.1"
         vectorDrawables.useSupportLibrary = true
