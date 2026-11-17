@@ -871,6 +871,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                     setUniqueCahmpsInChampScores()
                     getSortedUniqueMaps()
                     setTranslatedMaps()
+                    //Wichtig - bei neuen Helden alles anpassen
                     _allChampsData.value = _allChampsData.value.map { champ ->
                         champ.copy(
                             difficulty = Utilitys.mapDifficultyForChamp(champ.ChampName)!!,

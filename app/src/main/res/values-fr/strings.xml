@@ -167,4 +167,5 @@
     <string name="loading_state_champs">Chargement des champions ou aucun champion trouvé…</string>
 
     <string name="draft_me_indicator">MOI</string>
+    <string name="champ_name_Xalatath">Xalatath</string>
 </resources>

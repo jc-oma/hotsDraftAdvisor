@@ -91,6 +91,7 @@ object Utilitys {
             "Valla" -> return Difficulty.MEDIUM
             "Varian" -> return Difficulty.MEDIUM
             "Whitemane" -> return Difficulty.EXTREME
+            "Xalatath" -> return Difficulty.MEDIUM
             "Xul" -> return Difficulty.MEDIUM
             "Yrel" -> return Difficulty.HARD
             "Zagara" -> return Difficulty.MEDIUM
@@ -701,6 +702,7 @@ object Utilitys {
             "Valla" -> return R.string.champ_name_Valla
             "Varian" -> return R.string.champ_name_Varian
             "Whitemane" -> return R.string.champ_name_Whitemane
+            "Xalatath" -> return R.string.champ_name_Xalatath
             "Xul" -> return R.string.champ_name_Xul
             "Yrel" -> return R.string.champ_name_Yrel
             "Zagara" -> return R.string.champ_name_Zagara
@@ -800,6 +802,7 @@ object Utilitys {
             "Valla" -> return GameOrigin.DIABLO
             "Varian" -> return GameOrigin.WARCRAFT
             "Whitemane" -> return GameOrigin.WARCRAFT
+            "Xalatath" -> return GameOrigin.WARCRAFT
             "Xul" -> return GameOrigin.DIABLO
             "Yrel" -> return GameOrigin.WARCRAFT
             "Zagara" -> return GameOrigin.STARCRAFT

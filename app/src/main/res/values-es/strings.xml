@@ -168,4 +168,5 @@
     <string name="loading_state_champs">Cargando campeones o no se encontraron campeones…</string>
 
     <string name="draft_me_indicator">YO</string>
+    <string name="champ_name_Xalatath">Xalatath</string>
 </resources>
