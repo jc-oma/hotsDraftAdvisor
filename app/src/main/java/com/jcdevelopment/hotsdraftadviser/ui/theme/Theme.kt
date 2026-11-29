@@ -8,28 +8,33 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = PrimaryCyan,
+    onPrimary = Color.Black,
+    secondary = SecondaryPurple,
+    onSecondary = Color.White,
+    tertiary = TertiaryGold,
+    onTertiary = Color.Black,
+    background = NeutralDark,
+    onBackground = NeutralLight,
+    surface = NeutralSurface,
+    onSurface = NeutralLight
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = PrimaryCyan,
     onPrimary = Color.White,
+    secondary = SecondaryPurple,
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiary = TertiaryGold,
+    onTertiary = Color.Black,
+    background = Color(0xFFF8FAFC),
+    onBackground = NeutralDark,
+    surface = Color.White,
+    onSurface = NeutralDark
 )
 
 @Composable

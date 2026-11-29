@@ -1,0 +1,1374 @@
+package com.jcdevelopment.hotsdraftadviser.composables.stitches
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.jcdevelopment.hotsdraftadviser.MainActivityViewModel
+import com.jcdevelopment.hotsdraftadviser.R
+import com.jcdevelopment.hotsdraftadviser.RoleEnum
+import com.jcdevelopment.hotsdraftadviser.SortState
+import com.jcdevelopment.hotsdraftadviser.TeamSide
+import com.jcdevelopment.hotsdraftadviser.Utilitys
+import com.jcdevelopment.hotsdraftadviser.composables.segmentedButton.StitchesSegmentedButtonToOrderChamplistComposable
+import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
+import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
+
+fun getShortChampName(fullName: String): String {
+    return when (fullName.lowercase()) {
+        "the lost vikings", "lostvikings" -> "Vikings"
+        "lieutenant morales", "lt. morales", "ltmorales" -> "Morales"
+        "kelthuzad", "kel'thuzad" -> "Kel'Thuzad"
+        "sgthammer", "sergeant hammer" -> "Hammer"
+        "alexstrasza" -> "Alex"
+        else -> if (fullName.length > 9) fullName.take(8) + "…" else fullName
+    }
+}
+
+@Composable
+fun StitchesDraftingAssistantScreen(
+    viewModel: MainActivityViewModel? = null,
+    onBackClick: () -> Unit = {},
+    onResetClick: () -> Unit = {}
+) {
+    val choosenMap by (viewModel?.choosenMap?.collectAsState() ?: remember { mutableStateOf("") })
+
+    AnimatedContent(
+        targetState = choosenMap.isEmpty(),
+        transitionSpec = {
+            fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
+                    fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
+        },
+        label = "MapTransition"
+    ) { isMapEmpty ->
+        if (isMapEmpty) {
+            StitchesMapSelectionScreen(viewModel = viewModel)
+        } else {
+            StitchesDraftingAssistantMainContent(
+                viewModel = viewModel,
+                choosenMap = choosenMap,
+                onBackClick = onBackClick,
+                onResetClick = onResetClick
+            )
+        }
+    }
+}
+
+@Composable
+fun StitchesMapSelectionScreen(
+    viewModel: MainActivityViewModel? = null
+) {
+    val maps by (viewModel?.filteredMaps?.collectAsState(emptyList()) ?: remember { mutableStateOf(emptyList()) })
+    val searchQuery by (viewModel?.filterMapsString?.collectAsState() ?: remember { mutableStateOf("") })
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0B0E14))
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "SELECT BATTLEGROUND",
+            color = PrimaryCyan,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 12.dp)
+        )
+
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { viewModel?.updateMapsSearchQuery(it) },
+            placeholder = { Text("Search for a map...", color = Color.Gray) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(10.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = PrimaryCyan,
+                unfocusedBorderColor = Color(0xFF1E2633),
+                focusedContainerColor = Color(0xFF141A23),
+                unfocusedContainerColor = Color(0xFF141A23),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            singleLine = true
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(maps) { mapName ->
+                StitchesMapTile(
+                    mapName = mapName,
+                    onClick = {
+                        viewModel?.setChosenMapByName(mapName)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesMapTile(
+    mapName: String,
+    onClick: () -> Unit
+) {
+    val drawableRes = Utilitys.mapMapNameToDrawable(mapName)
+    val stringRes = Utilitys.mapMapNameToStringResource(mapName)
+
+    Box(
+        modifier = Modifier
+            .height(110.dp)
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+            .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        Image(
+            painter = painterResource(id = drawableRes),
+            contentDescription = mapName,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+            colorFilter = ColorFilter.tint(
+                Color.Black.copy(alpha = 0.4f),
+                blendMode = BlendMode.Darken
+            )
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))
+                    )
+                )
+                .padding(8.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(id = stringRes),
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+fun rememberDraftStats(
+    ownPicks: List<ChampData>,
+    theirPicks: List<ChampData>
+): Triple<Int, Int, Int> {
+    return remember(ownPicks, theirPicks) {
+        var synergySum = 0
+        for (i in ownPicks.indices) {
+            for (j in i + 1 until ownPicks.size) {
+                val champA = ownPicks[i]
+                val champB = ownPicks[j]
+                val synergyEntry = champA.GoodTeamWith.find { it.ChampName == champB.ChampName }
+                if (synergyEntry != null) {
+                    synergySum += synergyEntry.ScoreValue
+                } else {
+                    val reverseEntry = champB.GoodTeamWith.find { it.ChampName == champA.ChampName }
+                    if (reverseEntry != null) {
+                        synergySum += reverseEntry.ScoreValue
+                    }
+                }
+            }
+        }
+        val synergyPercent = if (ownPicks.size < 2) {
+            if (ownPicks.size == 1) 50 else 0
+        } else {
+            (synergySum * 100 / 300).coerceIn(0, 100)
+        }
+
+        var counterSum = 0
+        for (own in ownPicks) {
+            for (enemy in theirPicks) {
+                val strongAgainst = own.StrongAgainst.find { it.ChampName == enemy.ChampName }
+                if (strongAgainst != null) {
+                    counterSum += strongAgainst.ScoreValue
+                }
+                val weakAgainst = own.WeakAgainst.find { it.ChampName == enemy.ChampName }
+                if (weakAgainst != null) {
+                    counterSum -= weakAgainst.ScoreValue
+                }
+            }
+        }
+        val counterPercent = if (ownPicks.isEmpty() || theirPicks.isEmpty()) {
+            50
+        } else {
+            (50 + (counterSum / 5)).coerceIn(0, 100)
+        }
+
+        val ownTotalScore = ownPicks.sumOf { it.scoreOwn }
+        val theirTotalScore = theirPicks.sumOf { it.scoreTheir }
+        val totalScoreSum = ownTotalScore + theirTotalScore
+        val advantagePercent = if (totalScoreSum > 0) {
+            (ownTotalScore * 100) / totalScoreSum
+        } else {
+            50
+        }
+
+        Triple(synergyPercent, counterPercent, advantagePercent)
+    }
+}
+
+@Composable
+fun rememberRecommendationDetails(
+    champ: ChampData,
+    ownPicks: List<ChampData>,
+    theirPicks: List<ChampData>,
+    sortState: SortState
+): Triple<String?, String?, Boolean> {
+    return remember(champ, ownPicks, theirPicks, sortState) {
+        val isBanMode = sortState == SortState.THEIRPOINTS
+
+        val partners = mutableListOf<String>()
+        val threats = mutableListOf<String>()
+
+        if (!isBanMode) {
+            for (own in ownPicks) {
+                if (own.ChampName == champ.ChampName) continue
+                val entry = champ.GoodTeamWith.find { it.ChampName == own.ChampName }
+                    ?: own.GoodTeamWith.find { it.ChampName == own.ChampName }
+                if (entry != null && entry.ScoreValue > 50) {
+                    partners.add(getShortChampName(own.localName))
+                }
+            }
+            for (enemy in theirPicks) {
+                val entry = champ.StrongAgainst.find { it.ChampName == enemy.ChampName }
+                if (entry != null && entry.ScoreValue > 50) {
+                    threats.add(getShortChampName(enemy.localName))
+                }
+            }
+        } else {
+            for (enemy in theirPicks) {
+                if (enemy.ChampName == champ.ChampName) continue
+                val entry = champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
+                    ?: enemy.GoodTeamWith.find { it.ChampName == enemy.ChampName }
+                if (entry != null && entry.ScoreValue > 50) {
+                    partners.add(getShortChampName(enemy.localName))
+                }
+            }
+            for (own in ownPicks) {
+                val entry = champ.StrongAgainst.find { it.ChampName == own.ChampName }
+                if (entry != null && entry.ScoreValue > 50) {
+                    threats.add(getShortChampName(own.localName))
+                }
+            }
+        }
+
+        val synergyText = if (partners.isNotEmpty()) {
+            if (isBanMode) "Enemy Synergy with ${partners.joinToString(", ")}" else "Synergy with ${partners.joinToString(", ")}"
+        } else {
+            null
+        }
+
+        val counterText = if (threats.isNotEmpty()) {
+            if (isBanMode) "Threat to your ${threats.joinToString(", ")}" else "Counters ${threats.joinToString(", ")}"
+        } else {
+            null
+        }
+
+        Triple(synergyText, counterText, isBanMode)
+    }
+}
+
+@Composable
+fun StitchesLinearScoreIndicator(
+    score: Int,
+    modifier: Modifier = Modifier
+) {
+    val clampedScore = score.coerceIn(0, 100)
+    val scoreColor = when {
+        clampedScore >= 70 -> PrimaryCyan
+        clampedScore >= 50 -> Color(0xFFFFD700)
+        else -> Color(0xFFE57373)
+    }
+
+    Column(
+        modifier = modifier.width(100.dp),
+        horizontalAlignment = Alignment.End
+    ) {
+        Row(
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.End
+        ) {
+            Text(
+                text = "$clampedScore",
+                color = scoreColor,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.width(2.dp))
+            Text(
+                text = "/100",
+                color = Color.Gray,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 2.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        LinearProgressIndicator(
+            progress = { clampedScore / 100f },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(6.dp)
+                .clip(RoundedCornerShape(3.dp)),
+            color = scoreColor,
+            trackColor = Color(0xFF1E2633),
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StitchesSearchAndFilterRowForChampsSmall(
+    searchQueryOwnTChamps: String,
+    roleFilter: List<RoleEnum>,
+    favFilter: Boolean,
+    setRoleFilter: (RoleEnum?) -> Unit,
+    updateChampSearchQuery: (String) -> Unit,
+    toggleFavFilter: () -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        OutlinedTextField(
+            value = searchQueryOwnTChamps,
+            onValueChange = updateChampSearchQuery,
+            placeholder = { Text("Search for a champion...", color = Color.Gray, fontSize = 13.sp) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(10.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = PrimaryCyan,
+                unfocusedBorderColor = Color(0xFF1E2633),
+                focusedContainerColor = Color(0xFF141A23),
+                unfocusedContainerColor = Color(0xFF141A23),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            singleLine = true,
+            trailingIcon = {
+                if (searchQueryOwnTChamps.isNotEmpty()) {
+                    IconButton(onClick = { updateChampSearchQuery("") }) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Clear search",
+                            tint = Color.Gray,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val roles = listOf(
+                Triple(RoleEnum.tank, R.drawable.tank, "Tank"),
+                Triple(RoleEnum.ranged, R.drawable.icon_ranged, "Ranged"),
+                Triple(RoleEnum.melee, R.drawable.icon_melee, "Melee"),
+                Triple(RoleEnum.heal, R.drawable.icon_heiler, "Heal"),
+                Triple(RoleEnum.bruiser, R.drawable.icon_bruiser, "Bruiser"),
+                Triple(RoleEnum.support, R.drawable.support, "Support")
+            )
+
+            roles.forEach { (role, iconRes, desc) ->
+                val selected = roleFilter.contains(role)
+                FilterChip(
+                    selected = selected,
+                    onClick = { setRoleFilter(role) },
+                    label = {},
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(id = iconRes),
+                            contentDescription = desc,
+                            modifier = Modifier.size(16.dp),
+                            tint = if (selected) Color.Black else Color.LightGray
+                        )
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        containerColor = Color(0xFF141A23),
+                        selectedContainerColor = PrimaryCyan,
+                        selectedLabelColor = Color.Black
+                    ),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(36.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    border = FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = selected,
+                        borderColor = Color(0xFF1E2633),
+                        selectedBorderColor = PrimaryCyan
+                    )
+                )
+            }
+
+            val favSelected = favFilter
+            FilterChip(
+                selected = favSelected,
+                onClick = toggleFavFilter,
+                label = {},
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Filled.Favorite,
+                        contentDescription = "Favorite",
+                        modifier = Modifier.size(16.dp),
+                        tint = if (favSelected) Color.White else Color.LightGray
+                    )
+                },
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = Color(0xFF141A23),
+                    selectedContainerColor = Color(0xFFA333FF),
+                    selectedLabelColor = Color.White
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(36.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = favSelected,
+                    borderColor = Color(0xFF1E2633),
+                    selectedBorderColor = Color(0xFFA333FF)
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun StitchesDraftingAssistantMainContent(
+    viewModel: MainActivityViewModel? = null,
+    choosenMap: String,
+    onBackClick: () -> Unit,
+    onResetClick: () -> Unit
+) {
+    val ownPicks by (viewModel?.pickedOwnTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val choosableChamps by (viewModel?.distinctChosableChampList?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val sortState by (viewModel?.sortState?.collectAsState(SortState.OWNPOINTS) ?: remember { mutableStateOf(SortState.OWNPOINTS) })
+
+    val searchQueryOwnTChamps by (viewModel?.filterOwnChampString?.collectAsState() ?: remember { mutableStateOf("") })
+    val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val favFilter by (viewModel?.favFilter?.collectAsState(false) ?: remember { mutableStateOf(false) })
+
+    val topPick = choosableChamps.firstOrNull()
+    val alternativePicks = choosableChamps.drop(1).take(2)
+
+    val (synergyScore, counterScore, advantageScore) = rememberDraftStats(ownPicks, theirPicks)
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0B0E14))
+            .padding(16.dp)
+    ) {
+        // Top Header Bar
+        StitchesTopHeaderBar(
+            onBackClick = onBackClick,
+            onRefreshClick = onResetClick
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Map Card (Clickable to change map)
+        StitchesMapCard(
+            mapName = choosenMap,
+            onMapClick = {
+                viewModel?.clearChoosenMap()
+            }
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Team Selection Row (5 slots each, clickable to remove)
+        StitchesTeamSelectionRow(
+            ownTeamPicks = ownPicks,
+            enemyTeamPicks = theirPicks,
+            onRemoveOwnPick = { index ->
+                viewModel?.removePick(index, TeamSide.OWN)
+            },
+            onRemoveEnemyPick = { index ->
+                viewModel?.removePick(index, TeamSide.THEIR)
+            }
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Stats Summary Bar (Dynamic calculation from output.json data)
+        StitchesStatsSummaryBar(
+            synergyText = "$synergyScore%",
+            counterText = "${if (counterScore >= 50) "+" else ""}${counterScore - 50}%",
+            advantageText = "$advantageScore%"
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // AI Tactical Picks & Segmented Button Section
+        StitchesAiTacticalPicksSection(
+            sortState = sortState,
+            setSortState = { viewModel?.setSortState(it) }
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Stitches Search and Filter Row for Champions
+        StitchesSearchAndFilterRowForChampsSmall(
+            searchQueryOwnTChamps = searchQueryOwnTChamps,
+            roleFilter = roleFilter,
+            favFilter = favFilter,
+            setRoleFilter = { role -> viewModel?.setRoleFilter(role) },
+            updateChampSearchQuery = { query -> viewModel?.updateChampSearchQuery(query) },
+            toggleFavFilter = { viewModel?.toggleFavFilter() }
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Scrollable recommendations & alternatives
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                if (topPick != null) {
+                    StitchesTopRecommendationCard(
+                        champ = topPick,
+                        choosenMap = choosenMap,
+                        ownPicks = ownPicks,
+                        theirPicks = theirPicks,
+                        sortState = sortState,
+                        onLockInOwn = {
+                            val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                        },
+                        onLockInEnemy = {
+                            val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                        },
+                        onToggleFavorite = {
+                            viewModel?.toggleFavoriteStatus(topPick.ChampName)
+                        }
+                    )
+                }
+            }
+
+            if (alternativePicks.isNotEmpty()) {
+                item {
+                    Text(
+                        text = "ALTERNATIVE TACTICAL OPTIONS",
+                        color = Color.Gray,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(vertical = 4.dp)
+                    )
+                }
+                items(alternativePicks) { champ ->
+                    StitchesAlternativeOptionItem(
+                        champ = champ,
+                        onSelectOwn = {
+                            val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                        },
+                        onSelectEnemy = {
+                            val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                        },
+                        onToggleFavorite = {
+                            viewModel?.toggleFavoriteStatus(champ.ChampName)
+                        }
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Bottom Navigation Bar
+        StitchesBottomNavBar()
+    }
+}
+
+@Composable
+fun StitchesTopHeaderBar(
+    onBackClick: () -> Unit,
+    onRefreshClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBackClick) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Drafting Assistant",
+                color = PrimaryCyan,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "NEXUS",
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(end = 8.dp)
+            )
+            IconButton(onClick = onRefreshClick) {
+                Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color.White)
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
+    val drawableRes = Utilitys.mapMapNameToDrawable(mapName)
+    val stringRes = Utilitys.mapMapNameToStringResource(mapName)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(72.dp)
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+            .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onMapClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(id = drawableRes),
+            contentDescription = mapName,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+            colorFilter = ColorFilter.tint(
+                Color.Black.copy(alpha = 0.5f),
+                blendMode = BlendMode.Darken
+            )
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .background(PrimaryCyan.copy(alpha = 0.2f), shape = RoundedCornerShape(8.dp))
+                        .padding(8.dp)
+                ) {
+                    Icon(Icons.Default.List, contentDescription = "Map", tint = PrimaryCyan)
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(
+                        text = "CURRENT MAP (TAP TO CHANGE)",
+                        color = PrimaryCyan,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = stringResource(id = stringRes).uppercase(),
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            Surface(
+                color = Color(0xFF1E2633),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    text = "CHANGE",
+                    color = PrimaryCyan,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesTeamSelectionRow(
+    ownTeamPicks: List<ChampData>,
+    enemyTeamPicks: List<ChampData>,
+    onRemoveOwnPick: (Int) -> Unit,
+    onRemoveEnemyPick: (Int) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        // Your Team Card
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+                .border(1.dp, PrimaryCyan.copy(alpha = 0.4f), shape = RoundedCornerShape(12.dp))
+                .padding(8.dp)
+        ) {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "YOUR TEAM",
+                        color = PrimaryCyan,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "${ownTeamPicks.size}/5 Selected",
+                        color = Color.Gray,
+                        fontSize = 10.sp
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    for (i in 0 until 5) {
+                        val pick = ownTeamPicks.getOrNull(i)
+                        Box(modifier = Modifier.weight(1f)) {
+                            StitchesTeamSlotItem(
+                                champ = pick,
+                                isOwn = true,
+                                onClick = {
+                                    if (pick != null) {
+                                        onRemoveOwnPick(i)
+                                    }
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Enemy Team Card
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+                .border(1.dp, Color(0xFFA333FF).copy(alpha = 0.4f), shape = RoundedCornerShape(12.dp))
+                .padding(8.dp)
+        ) {
+            Column {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "${enemyTeamPicks.size}/5 Selected",
+                        color = Color.Gray,
+                        fontSize = 10.sp
+                    )
+                    Text(
+                        text = "ENEMY TEAM",
+                        color = Color(0xFFA333FF),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    for (i in 0 until 5) {
+                        val pick = enemyTeamPicks.getOrNull(i)
+                        Box(modifier = Modifier.weight(1f)) {
+                            StitchesTeamSlotItem(
+                                champ = pick,
+                                isOwn = false,
+                                onClick = {
+                                    if (pick != null) {
+                                        onRemoveEnemyPick(i)
+                                    }
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesTeamSlotItem(champ: ChampData?, isOwn: Boolean, onClick: () -> Unit) {
+    val borderColor = if (isOwn) PrimaryCyan else Color(0xFFA333FF)
+    Box(
+        modifier = Modifier
+            .height(42.dp)
+            .fillMaxWidth()
+            .background(Color(0xFF1E2633), shape = RoundedCornerShape(6.dp))
+            .border(1.dp, if (champ != null) borderColor else Color.DarkGray, shape = RoundedCornerShape(6.dp))
+            .clickable(enabled = champ != null, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        if (champ != null) {
+            val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+            if (imgRes != null) {
+                Image(
+                    painter = painterResource(id = imgRes),
+                    contentDescription = champ.localName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(6.dp))
+                )
+            } else {
+                Text(text = getShortChampName(champ.localName), color = Color.White, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        } else {
+            Text(text = "+", color = Color.Gray, fontSize = 14.sp)
+        }
+    }
+}
+
+@Composable
+fun StitchesStatsSummaryBar(
+    synergyText: String,
+    counterText: String,
+    advantageText: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(10.dp))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        StitchesStatItem(label = "SYNERGY:", value = synergyText, valueColor = PrimaryCyan)
+        StitchesStatItem(label = "COUNTER:", value = counterText, valueColor = Color(0xFF4CAF50))
+        StitchesStatItem(label = "ADVANTAGE:", value = advantageText, valueColor = Color(0xFFA333FF))
+    }
+}
+
+@Composable
+fun StitchesStatItem(label: String, value: String, valueColor: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(text = label, color = Color.Gray, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(text = value, color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+fun StitchesAiTacticalPicksSection(
+    sortState: SortState,
+    setSortState: (SortState) -> Unit
+) {
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Default.CheckCircle, contentDescription = "AI", tint = PrimaryCyan, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = "AI TACTICAL PICKS",
+                color = Color.White,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        StitchesSegmentedButtonToOrderChamplistComposable(
+            setSortState = setSortState,
+            sortState = sortState,
+            onButtonClick = {}
+        )
+    }
+}
+
+@Composable
+fun StitchesTopRecommendationCard(
+    champ: ChampData,
+    choosenMap: String,
+    ownPicks: List<ChampData>,
+    theirPicks: List<ChampData>,
+    sortState: SortState,
+    onLockInOwn: () -> Unit,
+    onLockInEnemy: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+    val (synergyText, counterText, isBanMode) = rememberRecommendationDetails(champ, ownPicks, theirPicks, sortState)
+
+    // Calculate dynamic score based on Map relevance, synergy, and counter
+    val mapScoreEntry = champ.MapScore.find { it.MapName.equals(choosenMap, ignoreCase = true) }
+    val mapScoreVal = mapScoreEntry?.ScoreValue ?: 60
+    val dynamicScore = ((mapScoreVal * 0.4f) + (champ.scoreOwn.coerceAtMost(100) * 0.3f) + (50 * 0.3f)).toInt().coerceIn(1, 100)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(16.dp))
+            .border(
+                1.5f.dp,
+                if (isBanMode) Color(0xFFA333FF).copy(alpha = 0.8f) else PrimaryCyan.copy(alpha = 0.6f),
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(16.dp)
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Portrait with Tier tag & Favorite Button
+                    Box(
+                        modifier = Modifier
+                            .size(72.dp)
+                            .background(Color.Black, shape = RoundedCornerShape(12.dp))
+                            .border(1.dp, if (isBanMode) Color(0xFFA333FF) else PrimaryCyan, shape = RoundedCornerShape(12.dp))
+                    ) {
+                        if (imgRes != null) {
+                            Image(
+                                painter = painterResource(id = imgRes),
+                                contentDescription = champ.localName,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(RoundedCornerShape(12.dp))
+                            )
+                        }
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = getShortChampName(champ.localName).uppercase(),
+                                color = Color.White,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            Surface(
+                                color = Color(0xFFFFD700),
+                                shape = RoundedCornerShape(4.dp)
+                            ) {
+                                Text(
+                                    text = if (isBanMode) "BAN PRIORITY" else "S-TIER",
+                                    color = Color.Black,
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 1.dp)
+                                )
+                            }
+                            IconButton(
+                                onClick = onToggleFavorite,
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Favorite,
+                                    contentDescription = "Favorite",
+                                    tint = if (champ.isAFavoriteChamp) Color.Red else Color.Gray,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = champ.origin?.name ?: "Nexus Hero",
+                            color = Color.Gray,
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = if (isBanMode) "High Threat" else champ.ChampRoleAlt.joinToString(", ") { it.name.replaceFirstChar { c -> c.uppercase() } },
+                            color = if (isBanMode) Color(0xFFA333FF) else PrimaryCyan,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                StitchesLinearScoreIndicator(
+                    score = dynamicScore
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Synergy info box (shown only if synergy > 50)
+            if (synergyText != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(if (isBanMode) Color(0xFF2A1B3D) else Color(0xFF1E2633), shape = RoundedCornerShape(8.dp))
+                        .border(1.dp, if (isBanMode) Color(0xFFA333FF).copy(alpha = 0.6f) else Color(0xFF2A3648), shape = RoundedCornerShape(8.dp))
+                        .padding(10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (isBanMode) Icons.Default.Lock else Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            tint = if (isBanMode) Color(0xFFA333FF) else PrimaryCyan,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isBanMode) "[BAN REASON] $synergyText" else synergyText,
+                            color = Color.LightGray,
+                            fontSize = 12.sp
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            // Counter info box (shown only if counter > 50)
+            if (counterText != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(if (isBanMode) Color(0xFF2A1B3D) else Color(0xFF1E2633), shape = RoundedCornerShape(8.dp))
+                        .border(1.dp, if (isBanMode) Color(0xFFA333FF).copy(alpha = 0.6f) else Color(0xFF2A3648), shape = RoundedCornerShape(8.dp))
+                        .padding(10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            if (isBanMode) Icons.Default.Lock else Icons.Default.CheckCircle,
+                            contentDescription = null,
+                            tint = Color(0xFFA333FF),
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isBanMode) "[BAN PRIORITY] $counterText" else counterText,
+                            color = Color.LightGray,
+                            fontSize = 12.sp
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "Win Rate: 54.2%",
+                    color = Color.Gray,
+                    fontSize = 11.sp,
+                    maxLines = 1
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Button(
+                        onClick = onLockInOwn,
+                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        modifier = Modifier.height(28.dp)
+                    ) {
+                        Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.Black, modifier = Modifier.size(12.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "PICK",
+                            color = Color.Black,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp
+                        )
+                    }
+                    Button(
+                        onClick = onLockInEnemy,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF)),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        modifier = Modifier.height(28.dp)
+                    ) {
+                        Icon(Icons.Default.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = "ENEMY",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesAlternativeOptionItem(
+    champ: ChampData,
+    onSelectOwn: () -> Unit,
+    onSelectEnemy: () -> Unit,
+    onToggleFavorite: () -> Unit
+) {
+    val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+            .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+            .padding(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .background(Color.Black, shape = RoundedCornerShape(12.dp))
+                ) {
+                    if (imgRes != null) {
+                        Image(
+                            painter = painterResource(id = imgRes),
+                            contentDescription = champ.localName,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(8.dp))
+                        )
+                    }
+                }
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = getShortChampName(champ.localName).uppercase(),
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        Surface(
+                            color = Color(0xFFA333FF),
+                            shape = RoundedCornerShape(3.dp)
+                        ) {
+                            Text(
+                                text = "A-TIER",
+                                color = Color.White,
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
+                            )
+                        }
+                        IconButton(
+                            onClick = onToggleFavorite,
+                            modifier = Modifier.size(20.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Favorite,
+                                contentDescription = "Favorite",
+                                tint = if (champ.isAFavoriteChamp) Color.Red else Color.Gray,
+                                modifier = Modifier.size(12.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "Strong point-click disruption",
+                        color = Color.Gray,
+                        fontSize = 10.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = "${champ.scoreOwn.coerceAtMost(99)}",
+                        color = Color.White,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "MATCH",
+                        color = Color.Gray,
+                        fontSize = 8.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Button(
+                    onClick = onSelectOwn,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2633)),
+                    shape = RoundedCornerShape(6.dp),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                    modifier = Modifier.height(26.dp)
+                ) {
+                    Text(
+                        text = "SELECT",
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Button(
+                    onClick = onSelectEnemy,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF).copy(alpha = 0.3f)),
+                    shape = RoundedCornerShape(6.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                    modifier = Modifier.height(26.dp)
+                ) {
+                    Text(
+                        text = "ENEMY",
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun StitchesBottomNavBar() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+            .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.SpaceAround,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        StitchesNavItem(icon = Icons.Default.Home, label = "HOME", selected = false)
+        StitchesNavItem(icon = Icons.Default.List, label = "DRAFT", selected = true)
+        StitchesNavItem(icon = Icons.Default.BarChart, label = "STATS", selected = false)
+        StitchesNavItem(icon = Icons.Default.Settings, label = "SETTINGS", selected = false)
+    }
+}
+
+@Composable
+fun StitchesNavItem(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, selected: Boolean) {
+    val tint = if (selected) PrimaryCyan else Color.Gray
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.clickable {}
+    ) {
+        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(22.dp))
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = label,
+            color = tint,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF0B0E14)
+@Composable
+private fun StitchesDraftingAssistantScreenPreview() {
+    StitchesDraftingAssistantScreen()
+}

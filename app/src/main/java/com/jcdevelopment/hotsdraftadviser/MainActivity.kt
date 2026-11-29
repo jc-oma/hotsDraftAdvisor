@@ -82,6 +82,7 @@ import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAuriel
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataSgtHammer
 import com.jcdevelopment.hotsdraftadviser.ui.theme.HotsDraftAdviserTheme
 import com.jcdevelopment.hotsdraftadviser.composables.pickedChamps.videoStreamPiicking.AvailableChampListVideoStreamComposable
+import com.jcdevelopment.hotsdraftadviser.composables.stitches.StitchesDraftingAssistantScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.ExperimentalSerializationApi
 
@@ -134,7 +135,7 @@ class MainActivity : ComponentActivity() {
                         //FloatingActionButtonMenu()
                     }
                 ) { innerPadding ->
-                    MainActivityComposable(viewModel = viewModel, isTablet)
+                    StitchesDraftingAssistantScreen(viewModel = viewModel)
                 }
             }
         }
