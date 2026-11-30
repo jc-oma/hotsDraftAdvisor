@@ -82,15 +82,15 @@ fun getShortRoleName(role: String): String {
     }
 }
 
-fun getWinRateLevelRes(winRateStr: String): Int {
+fun getWinRateBlocks(winRateStr: String): String {
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
     return when {
-        wr >= 57.1f -> R.string.stitches_wr_dominant
-        wr >= 53.5f -> R.string.stitches_wr_strong
-        wr >= 49.9f -> R.string.stitches_wr_average
-        wr >= 46.3f -> R.string.stitches_wr_below_avg
-        else -> R.string.stitches_wr_low
+        wr >= 57.1f -> "■■■■■"
+        wr >= 53.5f -> "■■■■□"
+        wr >= 49.9f -> "■■■□□"
+        wr >= 46.3f -> "■■□□□"
+        else -> "■□□□□"
     }
 }
 
@@ -404,7 +404,7 @@ fun rememberRecommendationDetails(
                 val entry = champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                     ?: champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                 if (entry != null && entry.ScoreValue > 50) {
-                    partners.add(getShortChampName(enemy.localName))
+                    threats.add(getShortChampName(enemy.localName))
                 }
             }
             for (own in ownPicks) {
@@ -1243,7 +1243,7 @@ fun StitchesTopRecommendationCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = stringResource(id = R.string.stitches_win_rate) + stringResource(id = getWinRateLevelRes(champ.current_winrate)),
+                    text = stringResource(id = R.string.stitches_win_rate) + getWinRateBlocks(champ.current_winrate),
                     color = Color.Gray,
                     fontSize = 11.sp,
                     maxLines = 1
@@ -1387,7 +1387,7 @@ fun StitchesAlternativeOptionItem(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = stringResource(id = R.string.stitches_win_rate) + stringResource(id = getWinRateLevelRes(champ.current_winrate)),
+                        text = stringResource(id = R.string.stitches_win_rate) + getWinRateBlocks(champ.current_winrate),
                         color = Color.Gray,
                         fontSize = 10.sp,
                         maxLines = 1,

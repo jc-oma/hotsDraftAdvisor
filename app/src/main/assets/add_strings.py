@@ -28,7 +28,7 @@ translations = {
         "stitches_wr_low": "Low"
     },
     "values-de": {
-        "stitches_select_battleground": "KAMPFFELD AUSWÄHLEN",
+        "stitches_select_battleground": "MAP AUSWÄHLEN",
         "stitches_search_map": "Nach Karte suchen...",
         "stitches_search_champ": "Nach einem Champion suchen...",
         "stitches_change": "ÄNDERN",
