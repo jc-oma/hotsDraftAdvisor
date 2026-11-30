@@ -167,8 +167,8 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
 
     <string name="draft_me_indicator">ICH</string>
     <string name="champ_name_Xalatath">Xalatath</string>
-    <string name="stitches_select_battleground">KAMPFFELD AUSWÄHLEN</string>
-    <string name="stitches_search_map">Nach Karte suchen...</string>
+    <string name="stitches_select_battleground">MAP AUSWÄHLEN</string>
+    <string name="stitches_search_map">Nach Karte suchen…</string>
     <string name="stitches_change">ÄNDERN</string>
     <string name="stitches_current_map">AKTUELLE KARTE (ZUM ÄNDERN TIPPEN)</string>
     <string name="stitches_your_team">DEIN TEAM</string>

@@ -21,6 +21,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.TrendingDown
+import androidx.compose.material.icons.automirrored.filled.TrendingFlat
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
@@ -82,16 +85,28 @@ fun getShortRoleName(role: String): String {
     }
 }
 
-fun getWinRateBlocks(winRateStr: String): String {
+@Composable
+fun StitchesWinRateArrowIndicator(
+    winRateStr: String,
+    modifier: Modifier = Modifier
+) {
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
-    return when {
-        wr >= 57.1f -> "■■■■■"
-        wr >= 53.5f -> "■■■■□"
-        wr >= 49.9f -> "■■■□□"
-        wr >= 46.3f -> "■■□□□"
-        else -> "■□□□□"
+
+    val (icon, color) = when {
+        wr >= 57.1f -> Pair(Icons.AutoMirrored.Filled.TrendingUp, Color(0xFF81C784))
+        wr >= 53.5f -> Pair(Icons.AutoMirrored.Filled.TrendingUp, Color(0xFF00E5FF))
+        wr >= 49.9f -> Pair(Icons.AutoMirrored.Filled.TrendingFlat, Color(0xFFFFD700))
+        wr >= 46.3f -> Pair(Icons.AutoMirrored.Filled.TrendingDown, Color(0xFFFF8A65))
+        else -> Pair(Icons.AutoMirrored.Filled.TrendingDown, Color(0xFFE57373))
     }
+
+    Icon(
+        imageVector = icon,
+        contentDescription = "Win Rate Trend",
+        tint = color,
+        modifier = modifier.size(18.dp)
+    )
 }
 
 fun mapRoleNameToDrawable(roleName: String): Int? {
@@ -1242,12 +1257,20 @@ fun StitchesTopRecommendationCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = stringResource(id = R.string.stitches_win_rate) + getWinRateBlocks(champ.current_winrate),
-                    color = Color.Gray,
-                    fontSize = 11.sp,
-                    maxLines = 1
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.stitches_win_rate),
+                        color = Color.Gray,
+                        fontSize = 11.sp,
+                        maxLines = 1
+                    )
+                    StitchesWinRateArrowIndicator(
+                        winRateStr = champ.current_winrate
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Button(
                         onClick = onLockInOwn,
@@ -1386,13 +1409,20 @@ fun StitchesAlternativeOptionItem(
                         }
                     }
                     Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(id = R.string.stitches_win_rate) + getWinRateBlocks(champ.current_winrate),
-                        color = Color.Gray,
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.stitches_win_rate),
+                            color = Color.Gray,
+                            fontSize = 10.sp,
+                            maxLines = 1
+                        )
+                        StitchesWinRateArrowIndicator(
+                            winRateStr = champ.current_winrate
+                        )
+                    }
 
                     // ICV Alternative Roles Row for Alternatives
                     StitchesIcvRolesRow(champ = champ)
