@@ -7,12 +7,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -56,6 +56,7 @@ import com.jcdevelopment.hotsdraftadviser.TeamSide
 import com.jcdevelopment.hotsdraftadviser.Utilitys
 import com.jcdevelopment.hotsdraftadviser.composables.segmentedButton.StitchesSegmentedButtonToOrderChamplistComposable
 import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
+import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampRoleICVData
 import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
 
 fun getShortChampName(fullName: String): String {
@@ -66,6 +67,79 @@ fun getShortChampName(fullName: String): String {
         "sgthammer", "sergeant hammer" -> "Hammer"
         "alexstrasza" -> "Alex"
         else -> if (fullName.length > 9) fullName.take(8) + "…" else fullName
+    }
+}
+
+fun getHighestTier(icvList: List<ChampRoleICVData>): String {
+    if (icvList.isEmpty()) return "B"
+    val tierRank = mapOf("S" to 5, "A" to 4, "B" to 3, "C" to 2, "D" to 1)
+    val best = icvList.maxByOrNull { tierRank[it.Tier.uppercase()] ?: 0 }
+    return best?.Tier?.uppercase() ?: "B"
+}
+
+fun mapRoleNameToDrawable(roleName: String): Int? {
+    return when (roleName.lowercase().trim()) {
+        "tank" -> R.drawable.tank
+        "ranged assassin", "ranged" -> R.drawable.icon_ranged
+        "melee assassin", "melee" -> R.drawable.icon_melee
+        "healer", "heal" -> R.drawable.icon_heiler
+        "offlaner", "bruiser" -> R.drawable.icon_bruiser
+        "support" -> R.drawable.support
+        else -> null
+    }
+}
+
+@Composable
+fun StitchesIcvRolesRow(champ: ChampData) {
+    val icvRoles = champ.ChampRoleICV
+
+    if (icvRoles.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(4.dp))
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            icvRoles.forEach { icv ->
+                val tierColor = when (icv.Tier.uppercase()) {
+                    "S" -> Color(0xFFFFD700)
+                    "A" -> Color(0xFFA333FF)
+                    "B" -> PrimaryCyan
+                    "C" -> Color(0xFF4CAF50)
+                    "D" -> Color(0xFFE57373)
+                    else -> PrimaryCyan
+                }
+                val textColor = if (icv.Tier.uppercase() == "S") Color.Black else Color.White
+                val iconRes = mapRoleNameToDrawable(icv.Role)
+
+                Surface(
+                    color = tierColor.copy(alpha = 0.2f),
+                    shape = RoundedCornerShape(4.dp),
+                    border = BorderStroke(1.dp, tierColor)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (iconRes != null) {
+                            Icon(
+                                painter = painterResource(id = iconRes),
+                                contentDescription = icv.Role,
+                                tint = tierColor,
+                                modifier = Modifier.size(12.dp)
+                            )
+                        }
+                        Text(
+                            text = "${icv.Role} (${icv.Tier})",
+                            color = textColor,
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -286,7 +360,7 @@ fun rememberRecommendationDetails(
             for (own in ownPicks) {
                 if (own.ChampName == champ.ChampName) continue
                 val entry = champ.GoodTeamWith.find { it.ChampName == own.ChampName }
-                    ?: own.GoodTeamWith.find { it.ChampName == own.ChampName }
+                    ?: champ.GoodTeamWith.find { it.ChampName == champ.ChampName }
                 if (entry != null && entry.ScoreValue > 50) {
                     partners.add(getShortChampName(own.localName))
                 }
@@ -301,7 +375,7 @@ fun rememberRecommendationDetails(
             for (enemy in theirPicks) {
                 if (enemy.ChampName == champ.ChampName) continue
                 val entry = champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
-                    ?: enemy.GoodTeamWith.find { it.ChampName == enemy.ChampName }
+                    ?: champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                 if (entry != null && entry.ScoreValue > 50) {
                     partners.add(getShortChampName(enemy.localName))
                 }
@@ -976,6 +1050,9 @@ fun StitchesTopRecommendationCard(
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
     val (synergyText, counterText, isBanMode) = rememberRecommendationDetails(champ, ownPicks, theirPicks, sortState)
 
+    // Calculate highest tier from ChampRoleICV
+    val highestTier = getHighestTier(champ.ChampRoleICV)
+
     // Calculate dynamic score based on Map relevance, synergy, and counter
     val mapScoreEntry = champ.MapScore.find { it.MapName.equals(choosenMap, ignoreCase = true) }
     val mapScoreVal = mapScoreEntry?.ScoreValue ?: 60
@@ -1038,15 +1115,19 @@ fun StitchesTopRecommendationCard(
                                 modifier = Modifier.weight(1f, fill = false)
                             )
                             Surface(
-                                color = Color(0xFFFFD700),
+                                color = when (highestTier) {
+                                    "S" -> Color(0xFFFFD700)
+                                    "A" -> Color(0xFFA333FF)
+                                    else -> Color(0xFF5AC8FA)
+                                },
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = if (isBanMode) "BAN PRIORITY" else "S-TIER",
-                                    color = Color.Black,
+                                    text = if (isBanMode) "BAN PRIORITY" else "$highestTier-TIER",
+                                    color = if (highestTier == "S") Color.Black else Color.White,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 1.dp)
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
                                 )
                             }
                             IconButton(
@@ -1069,15 +1150,9 @@ fun StitchesTopRecommendationCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = if (isBanMode) "High Threat" else champ.ChampRoleAlt.joinToString(", ") { it.name.replaceFirstChar { c -> c.uppercase() } },
-                            color = if (isBanMode) Color(0xFFA333FF) else PrimaryCyan,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+
+                        // ICV Alternative Roles Row
+                        StitchesIcvRolesRow(champ = champ)
                     }
                 }
                 StitchesLinearScoreIndicator(
@@ -1147,7 +1222,7 @@ fun StitchesTopRecommendationCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Win Rate: 54.2%",
+                    text = "Win Rate: ${champ.current_winrate}",
                     color = Color.Gray,
                     fontSize = 11.sp,
                     maxLines = 1
@@ -1199,6 +1274,8 @@ fun StitchesAlternativeOptionItem(
     onToggleFavorite: () -> Unit
 ) {
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+    val highestTier = getHighestTier(champ.ChampRoleICV)
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -1219,7 +1296,7 @@ fun StitchesAlternativeOptionItem(
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .background(Color.Black, shape = RoundedCornerShape(12.dp))
+                        .background(Color.Black, shape = RoundedCornerShape(8.dp))
                 ) {
                     if (imgRes != null) {
                         Image(
@@ -1250,12 +1327,16 @@ fun StitchesAlternativeOptionItem(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         Surface(
-                            color = Color(0xFFA333FF),
+                            color = when (highestTier) {
+                                "S" -> Color(0xFFFFD700)
+                                "A" -> Color(0xFFA333FF)
+                                else -> Color(0xFF5AC8FA)
+                            },
                             shape = RoundedCornerShape(3.dp)
                         ) {
                             Text(
-                                text = "A-TIER",
-                                color = Color.White,
+                                text = "$highestTier-TIER",
+                                color = if (highestTier == "S") Color.Black else Color.White,
                                 fontSize = 8.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
@@ -1275,12 +1356,15 @@ fun StitchesAlternativeOptionItem(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Strong point-click disruption",
+                        text = "Win Rate: ${champ.current_winrate}",
                         color = Color.Gray,
                         fontSize = 10.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+
+                    // ICV Alternative Roles Row for Alternatives
+                    StitchesIcvRolesRow(champ = champ)
                 }
             }
 

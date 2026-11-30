@@ -1578,7 +1578,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Support",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "47.54%"
   },
   {
     "ChampName": "Alarak",
@@ -3315,7 +3322,14 @@
         "MapName": "Garden of Terror",
         "ScoreValue": 3
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "51.28%"
   },
   {
     "ChampName": "Alexstrasza",
@@ -4252,7 +4266,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "53.03%"
   },
   {
     "ChampName": "Ana",
@@ -5549,7 +5570,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "45.35%"
   },
   {
     "ChampName": "Anduin",
@@ -6486,7 +6514,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 19
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "45.89%"
   },
   {
     "ChampName": "Anubarak",
@@ -8091,7 +8126,14 @@
         "MapName": "Infernal Shrines",
         "ScoreValue": 15
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "47.97%"
   },
   {
     "ChampName": "Artanis",
@@ -9728,7 +9770,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "49.77%"
   },
   {
     "ChampName": "Arthas",
@@ -11409,7 +11458,18 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "A"
+      },
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "49.08%"
   },
   {
     "ChampName": "Auriel",
@@ -12570,7 +12630,14 @@
         "MapName": "Sky Temple",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "53.94%"
   },
   {
     "ChampName": "Azmodan",
@@ -13983,7 +14050,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "52.65%"
   },
   {
     "ChampName": "Blaze",
@@ -15036,7 +15110,18 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "S"
+      },
+      {
+        "Role": "Tank",
+        "Tier": "D"
+      }
+    ],
+    "current_winrate": "49.42%"
   },
   {
     "ChampName": "Brightwing",
@@ -16649,7 +16734,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "48.71%"
   },
   {
     "ChampName": "Cassia",
@@ -17974,7 +18066,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "50.63%"
   },
   {
     "ChampName": "Chen",
@@ -19395,7 +19494,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "45.49%"
   },
   {
     "ChampName": "Chogall",
@@ -20821,7 +20927,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.0%"
   },
   {
     "ChampName": "Deathwing",
@@ -22410,7 +22523,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 45
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "51.46%"
   },
   {
     "ChampName": "Chromie",
@@ -23879,7 +23999,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "53.69%"
   },
   {
     "ChampName": "DVA",
@@ -25124,7 +25251,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "53.96%"
   },
   {
     "ChampName": "Deckard",
@@ -26173,7 +26307,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "47.79%"
   },
   {
     "ChampName": "Dehaka",
@@ -27582,7 +27723,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "48.92%"
   },
   {
     "ChampName": "Diablo",
@@ -29327,7 +29475,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "44.70%"
   },
   {
     "ChampName": "ETC",
@@ -30952,7 +31107,18 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "B"
+      },
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.40%"
   },
   {
     "ChampName": "Falstad",
@@ -32345,7 +32511,14 @@
         "MapName": "Infernal Shrines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "49.96%"
   },
   {
     "ChampName": "Fenix",
@@ -33550,7 +33723,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "54.12%"
   },
   {
     "ChampName": "Chogall",
@@ -34976,7 +35156,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.0%"
   },
   {
     "ChampName": "Mei",
@@ -36497,7 +36684,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 40
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "46.04%"
   },
   {
     "ChampName": "Garrosh",
@@ -37946,7 +38140,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "47.71%"
   },
   {
     "ChampName": "Gazlowe",
@@ -39307,7 +39508,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "51.89%"
   },
   {
     "ChampName": "Genji",
@@ -40756,7 +40964,14 @@
         "MapName": "Tomb of the Spider Queen",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "46.46%"
   },
   {
     "ChampName": "Greymane",
@@ -42341,7 +42556,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "48.51%"
   },
   {
     "ChampName": "Guldan",
@@ -43602,7 +43824,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "45.13%"
   },
   {
     "ChampName": "Hanzo",
@@ -44639,7 +44868,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "47.47%"
   },
   {
     "ChampName": "Hogger",
@@ -46228,7 +46464,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 45
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "51.81%"
   },
   {
     "ChampName": "Illidan",
@@ -47905,7 +48148,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "54.14%"
   },
   {
     "ChampName": "Imperius",
@@ -48942,7 +49192,18 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 6
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "B"
+      },
+      {
+        "Role": "Offlaner",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "46.30%"
   },
   {
     "ChampName": "Jaina",
@@ -50615,7 +50876,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "47.75%"
   },
   {
     "ChampName": "Johanna",
@@ -52208,7 +52476,18 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "S"
+      },
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.90%"
   },
   {
     "ChampName": "Junkrat",
@@ -53137,7 +53416,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.85%"
   },
   {
     "ChampName": "Kaelthas",
@@ -54830,7 +55116,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 21
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "45.48%"
   },
   {
     "ChampName": "Kelthuzad",
@@ -56271,7 +56564,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "51.09%"
   },
   {
     "ChampName": "Kerrigan",
@@ -57888,7 +58188,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "57.03%"
   },
   {
     "ChampName": "Kharazim",
@@ -59253,7 +59560,14 @@
         "MapName": "Tomb of the Spider Queen",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "50.82%"
   },
   {
     "ChampName": "Leoric",
@@ -60930,7 +61244,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.26%"
   },
   {
     "ChampName": "Lili",
@@ -62307,7 +62628,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "51.60%"
   },
   {
     "ChampName": "Li-Ming",
@@ -63948,7 +64276,14 @@
         "MapName": "Garden of Terror",
         "ScoreValue": 15
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "49.76%"
   },
   {
     "ChampName": "LtMorales",
@@ -65449,7 +65784,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "48.00%"
   },
   {
     "ChampName": "Lucio",
@@ -66782,7 +67124,14 @@
         "MapName": "Garden of Terror",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "45.51%"
   },
   {
     "ChampName": "Lunara",
@@ -68463,7 +68812,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "50.11%"
   },
   {
     "ChampName": "Maiev",
@@ -69916,7 +70272,14 @@
         "MapName": "Black Hearts Bay",
         "ScoreValue": 5
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "48.03%"
   },
   {
     "ChampName": "Malganis",
@@ -70849,7 +71212,14 @@
         "MapName": "Towers of Doom",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "54.69%"
   },
   {
     "ChampName": "Malfurion",
@@ -72338,7 +72708,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "44.51%"
   },
   {
     "ChampName": "Malthael",
@@ -73763,7 +74140,14 @@
         "MapName": "Hanamura",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "60.58%"
   },
   {
     "ChampName": "Medivh",
@@ -75148,7 +75532,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Support",
+        "Tier": "D"
+      }
+    ],
+    "current_winrate": "43.27%"
   },
   {
     "ChampName": "Mephisto",
@@ -76189,7 +76580,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "53.57%"
   },
   {
     "ChampName": "Muradin",
@@ -77626,7 +78024,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "49.56%"
   },
   {
     "ChampName": "Murky",
@@ -79271,7 +79676,14 @@
         "MapName": "Battlefield of Eternity",
         "ScoreValue": 2
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "D"
+      }
+    ],
+    "current_winrate": "47.10%"
   },
   {
     "ChampName": "Nazeebo",
@@ -80844,7 +81256,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "50.53%"
   },
   {
     "ChampName": "Nova",
@@ -82425,7 +82844,14 @@
         "MapName": "Infernal Shrines",
         "ScoreValue": 7
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "D"
+      }
+    ],
+    "current_winrate": "44.36%"
   },
   {
     "ChampName": "Orphea",
@@ -83726,7 +84152,14 @@
         "MapName": "Sky Temple",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "52.39%"
   },
   {
     "ChampName": "Qhira",
@@ -84023,7 +84456,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 70
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "50.55%"
   },
   {
     "ChampName": "Probius",
@@ -85040,7 +85480,14 @@
         "MapName": "Hanamura",
         "ScoreValue": 3
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "D"
+      }
+    ],
+    "current_winrate": "53.57%"
   },
   {
     "ChampName": "Ragnaros",
@@ -86241,7 +86688,14 @@
         "MapName": "Volskaya Foundry",
         "ScoreValue": 6
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "52.58%"
   },
   {
     "ChampName": "Raynor",
@@ -87742,7 +88196,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "48.94%"
   },
   {
     "ChampName": "Rehgar",
@@ -89023,7 +89484,14 @@
         "MapName": "Towers of Doom",
         "ScoreValue": 15
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "53.81%"
   },
   {
     "ChampName": "Rexxar",
@@ -90588,7 +91056,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "48.23%"
   },
   {
     "ChampName": "Samuro",
@@ -91945,7 +92420,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "56.72%"
   },
   {
     "ChampName": "SgtHammer",
@@ -93422,7 +93904,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "55.44%"
   },
   {
     "ChampName": "Sonya",
@@ -94995,7 +95484,14 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "48.93%"
   },
   {
     "ChampName": "Stitches",
@@ -96484,7 +96980,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "49.19%"
   },
   {
     "ChampName": "Stukov",
@@ -97657,7 +98160,14 @@
         "MapName": "Tomb of the Spider Queen",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.39%"
   },
   {
     "ChampName": "Sylvanas",
@@ -99182,7 +99692,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 21
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "50.35%"
   },
   {
     "ChampName": "Tassadar",
@@ -100599,7 +101116,14 @@
         "MapName": "Sky Temple",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "49.51%"
   },
   {
     "ChampName": "Butcher",
@@ -102468,7 +102992,14 @@
         "MapName": "Black Hearts Bay",
         "ScoreValue": 5
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "44.41%"
   },
   {
     "ChampName": "LostVikings",
@@ -104089,7 +104620,14 @@
         "MapName": "Braxis Holdout",
         "ScoreValue": 11
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "53.33%"
   },
   {
     "ChampName": "Thrall",
@@ -105666,7 +106204,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "50.87%"
   },
   {
     "ChampName": "Tracer",
@@ -107435,7 +107980,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "56.09%"
   },
   {
     "ChampName": "Tychus",
@@ -108956,7 +109508,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "51.18%"
   },
   {
     "ChampName": "Tyrael",
@@ -110329,7 +110888,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "54.71%"
   },
   {
     "ChampName": "Tyrande",
@@ -111738,7 +112304,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "54.34%"
   },
   {
     "ChampName": "Uther",
@@ -113171,7 +113744,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "54.58%"
   },
   {
     "ChampName": "Valeera",
@@ -114996,7 +115576,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "48.13%"
   },
   {
     "ChampName": "Valla",
@@ -116497,7 +117084,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "A"
+      }
+    ],
+    "current_winrate": "49.81%"
   },
   {
     "ChampName": "Varian",
@@ -118112,7 +118706,22 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 9
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Tank",
+        "Tier": "B"
+      },
+      {
+        "Role": "Offlaner",
+        "Tier": "C"
+      },
+      {
+        "Role": "Melee Assassin",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "49.64%"
   },
   {
     "ChampName": "Whitemane",
@@ -119041,7 +119650,14 @@
         "MapName": "Cursed Hollow",
         "ScoreValue": 5
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Healer",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "52.66%"
   },
   {
     "ChampName": "Xul",
@@ -120542,7 +121158,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "53.74%"
   },
   {
     "ChampName": "Yrel",
@@ -121687,7 +122310,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Offlaner",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "52.48%"
   },
   {
     "ChampName": "Zagara",
@@ -123076,7 +123706,14 @@
         "MapName": "Hanamura",
         "ScoreValue": 2
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "47.24%"
   },
   {
     "ChampName": "Zarya",
@@ -124421,7 +125058,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Support",
+        "Tier": "C"
+      }
+    ],
+    "current_winrate": "42.76%"
   },
   {
     "ChampName": "Zeratul",
@@ -126066,7 +126710,14 @@
         "MapName": "Haunted Mines",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Melee Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "50.92%"
   },
   {
     "ChampName": "Zuljin",
@@ -127327,7 +127978,14 @@
         "MapName": "Warhead Junction",
         "ScoreValue": 0
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "B"
+      }
+    ],
+    "current_winrate": "48.86%"
   },
   {
     "ChampName": "Xalatath",
@@ -128488,6 +129146,13 @@
         "MapName": "Lost Caverns",
         "ScoreValue": 15
       }
-    ]
+    ],
+    "ChampRoleICV": [
+      {
+        "Role": "Ranged Assassin",
+        "Tier": "S"
+      }
+    ],
+    "current_winrate": "48.24%"
   }
 ]

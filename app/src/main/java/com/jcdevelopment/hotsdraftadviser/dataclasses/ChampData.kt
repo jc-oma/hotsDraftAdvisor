@@ -8,6 +8,12 @@ import kotlinx.serialization.Serializable
 import java.util.concurrent.atomic.AtomicInteger
 
 @Serializable
+data class ChampRoleICVData(
+    val Role: String,
+    val Tier: String
+)
+
+@Serializable
 data class ChampData(
     var key: Int = 0,
     val ChampName: String,
@@ -17,6 +23,8 @@ data class ChampData(
     val WeakAgainst: List<WeakAgainstData>,
     val GoodTeamWith: List<GoodTeamWith>,
     val MapScore: List<MapScoreData>,
+    val ChampRoleICV: List<ChampRoleICVData> = emptyList(),
+    val current_winrate: String = "50.0%",
     val mapFloat: Float = 0f,
     val fitTeam: Int = 0,
     val goodAgainstTeam: Int = 0,
