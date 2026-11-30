@@ -171,4 +171,28 @@
     <string name="loading_state_champs">Loading Champs or no champs found…</string>
 
     <string name="draft_me_indicator">ME</string>
+    <string name="stitches_select_battleground">SELECT BATTLEGROUND</string>
+    <string name="stitches_search_map">Search for a map...</string>
+    <string name="stitches_change">CHANGE</string>
+    <string name="stitches_current_map">CURRENT MAP (TAP TO CHANGE)</string>
+    <string name="stitches_your_team">YOUR TEAM</string>
+    <string name="stitches_enemy_team">ENEMY TEAM</string>
+    <string name="stitches_selected">Selected</string>
+    <string name="stitches_synergy">SYNERGY:</string>
+    <string name="stitches_counter">COUNTER:</string>
+    <string name="stitches_advantage">ADVANTAGE:</string>
+    <string name="stitches_alternative_options">ALTERNATIVE TACTICAL OPTIONS</string>
+    <string name="stitches_win_rate">Win Rate: </string>
+    <string name="stitches_match">MATCH</string>
+    <string name="stitches_select">SELECT</string>
+    <string name="stitches_enemy">ENEMY</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Drafting Assistant</string>
+    <string name="stitches_pick">PICK</string>
+    <string name="stitches_wr_dominant">Dominant</string>
+    <string name="stitches_wr_strong">Strong</string>
+    <string name="stitches_wr_average">Average</string>
+    <string name="stitches_wr_below_avg">Below Avg</string>
+    <string name="stitches_wr_low">Low</string>
+    <string name="stitches_search_champ">Search for a champion...</string>
 </resources>

@@ -168,4 +168,28 @@
 
     <string name="draft_me_indicator">EU</string>
     <string name="champ_name_Xalatath">Xalatath</string>
+    <string name="stitches_select_battleground">SELECIONAR CAMPO DE BATALHA</string>
+    <string name="stitches_search_map">Pesquisar mapa...</string>
+    <string name="stitches_change">ALTERAR</string>
+    <string name="stitches_current_map">MAPA ATUAL (TOQUE PARA ALTERAR)</string>
+    <string name="stitches_your_team">SEU TIME</string>
+    <string name="stitches_enemy_team">TIME INIMIGO</string>
+    <string name="stitches_selected">Selecionado</string>
+    <string name="stitches_synergy">SINERGIA:</string>
+    <string name="stitches_counter">CONTRA:</string>
+    <string name="stitches_advantage">VANTAGEM:</string>
+    <string name="stitches_alternative_options">OPÇÕES TÁTICAS ALTERNATIVAS</string>
+    <string name="stitches_win_rate">Taxa de vitória: </string>
+    <string name="stitches_match">PARTIDA</string>
+    <string name="stitches_select">SELECIONAR</string>
+    <string name="stitches_enemy">INIMIGO</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Assistente de Draft</string>
+    <string name="stitches_pick">ESCOLHER</string>
+    <string name="stitches_wr_dominant">Dominante</string>
+    <string name="stitches_wr_strong">Forte</string>
+    <string name="stitches_wr_average">Média</string>
+    <string name="stitches_wr_below_avg">Abaixo da méd.</string>
+    <string name="stitches_wr_low">Baixa</string>
+    <string name="stitches_search_champ">Pesquisar um herói...</string>
 </resources>

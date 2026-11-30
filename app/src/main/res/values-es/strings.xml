@@ -169,4 +169,28 @@
 
     <string name="draft_me_indicator">YO</string>
     <string name="champ_name_Xalatath">Xalatath</string>
+    <string name="stitches_select_battleground">SELECCIONAR CAMPO DE BATALLA</string>
+    <string name="stitches_search_map">Buscar mapa...</string>
+    <string name="stitches_change">CAMBIAR</string>
+    <string name="stitches_current_map">MAPA ACTUAL (TOCA PARA CAMBIAR)</string>
+    <string name="stitches_your_team">TU EQUIPO</string>
+    <string name="stitches_enemy_team">EQUIPO ENEMIGO</string>
+    <string name="stitches_selected">Seleccionado</string>
+    <string name="stitches_synergy">SINERGIA:</string>
+    <string name="stitches_counter">CONTADOR:</string>
+    <string name="stitches_advantage">VENTAJA:</string>
+    <string name="stitches_alternative_options">OPCIONES TÁCTICAS ALTERNATIVAS</string>
+    <string name="stitches_win_rate">Tasa de victorias: </string>
+    <string name="stitches_match">PARTIDA</string>
+    <string name="stitches_select">SELECCIONAR</string>
+    <string name="stitches_enemy">ENEMIGO</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Asistente de Draft</string>
+    <string name="stitches_pick">ELEGIR</string>
+    <string name="stitches_wr_dominant">Dominante</string>
+    <string name="stitches_wr_strong">Fuerte</string>
+    <string name="stitches_wr_average">Promedio</string>
+    <string name="stitches_wr_below_avg">Bajo prom.</string>
+    <string name="stitches_wr_low">Bajo</string>
+    <string name="stitches_search_champ">Buscar un campeón...</string>
 </resources>

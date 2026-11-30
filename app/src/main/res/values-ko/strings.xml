@@ -169,4 +169,28 @@
     <string name="draft_me_indicator">나</string>
 
     <string name="champ_name_Xalatath">잘아타스</string>
+    <string name="stitches_select_battleground">전장 선택</string>
+    <string name="stitches_search_map">전장 검색...</string>
+    <string name="stitches_change">변경</string>
+    <string name="stitches_current_map">현재 전장 (변경하려면 탭)</string>
+    <string name="stitches_your_team">아군 팀</string>
+    <string name="stitches_enemy_team">적 팀</string>
+    <string name="stitches_selected">선택됨</string>
+    <string name="stitches_synergy">시너지:</string>
+    <string name="stitches_counter">카운터:</string>
+    <string name="stitches_advantage">우세:</string>
+    <string name="stitches_alternative_options">대체 전술 옵션</string>
+    <string name="stitches_win_rate">승률: </string>
+    <string name="stitches_match">매치</string>
+    <string name="stitches_select">선택</string>
+    <string name="stitches_enemy">적</string>
+    <string name="stitches_nexus">넥서스</string>
+    <string name="stitches_drafting_assistant">드래프트 어시스턴트</string>
+    <string name="stitches_pick">픽</string>
+    <string name="stitches_wr_dominant">지배적</string>
+    <string name="stitches_wr_strong">강함</string>
+    <string name="stitches_wr_average">평균</string>
+    <string name="stitches_wr_below_avg">평균 이하</string>
+    <string name="stitches_wr_low">낮음</string>
+    <string name="stitches_search_champ">영웅 검색...</string>
 </resources>

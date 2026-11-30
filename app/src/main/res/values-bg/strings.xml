@@ -169,4 +169,28 @@
 
     <string name="draft_me_indicator">АЗ</string>
     <string name="champ_name_Xalatath">Ксал\'атат</string>
+    <string name="stitches_select_battleground">ИЗБЕРЕТЕ ПОЛЕ НА БИТКА</string>
+    <string name="stitches_search_map">Търсене на карта...</string>
+    <string name="stitches_change">ПРОМЯНА</string>
+    <string name="stitches_current_map">ТЕКУЩА КАРТА (ДОКОСНЕТЕ ЗА ПРОМЯНА)</string>
+    <string name="stitches_your_team">ВАШИЯТ ОТБОР</string>
+    <string name="stitches_enemy_team">ВРАЖЕСКИ ОТБОР</string>
+    <string name="stitches_selected">Избрано</string>
+    <string name="stitches_synergy">СИНЕРГИЯ:</string>
+    <string name="stitches_counter">КОНТРИРАНЕ:</string>
+    <string name="stitches_advantage">ПРЕДИМСТВО:</string>
+    <string name="stitches_alternative_options">АЛТЕРНАТИВНИ ТАКТИЧЕСКИ ОПЦИИ</string>
+    <string name="stitches_win_rate">Победи: </string>
+    <string name="stitches_match">МАЧ</string>
+    <string name="stitches_select">ИЗБОР</string>
+    <string name="stitches_enemy">ВРАГ</string>
+    <string name="stitches_nexus">НЕКСУС</string>
+    <string name="stitches_drafting_assistant">Асистент за драфт</string>
+    <string name="stitches_pick">ПИК</string>
+    <string name="stitches_wr_dominant">Доминиращ</string>
+    <string name="stitches_wr_strong">Силен</string>
+    <string name="stitches_wr_average">Среден</string>
+    <string name="stitches_wr_below_avg">Под средното</string>
+    <string name="stitches_wr_low">Нисък</string>
+    <string name="stitches_search_champ">Търсене на герой...</string>
 </resources>

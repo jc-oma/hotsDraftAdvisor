@@ -168,4 +168,28 @@
 
     <string name="draft_me_indicator">MIJ</string>
     <string name="champ_name_Xalatath">Xalatath</string>
+    <string name="stitches_select_battleground">SELECTEER SPEELVELD</string>
+    <string name="stitches_search_map">Zoek naar een map...</string>
+    <string name="stitches_change">WIJZIG</string>
+    <string name="stitches_current_map">HUIDIGE MAP (TIK OM TE WIJZIGEN)</string>
+    <string name="stitches_your_team">JOUW TEAM</string>
+    <string name="stitches_enemy_team">VIJANDELIJK TEAM</string>
+    <string name="stitches_selected">Geselecteerd</string>
+    <string name="stitches_synergy">SYNERERGIE:</string>
+    <string name="stitches_counter">TEGENSTANDER:</string>
+    <string name="stitches_advantage">VOORDEEL:</string>
+    <string name="stitches_alternative_options">ALTERNATIEVE TACTISCHE OPTIES</string>
+    <string name="stitches_win_rate">Winpercentage: </string>
+    <string name="stitches_match">MATCH</string>
+    <string name="stitches_select">SELECTEER</string>
+    <string name="stitches_enemy">VIJAND</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Draft Assistent</string>
+    <string name="stitches_pick">KIES</string>
+    <string name="stitches_wr_dominant">Dominant</string>
+    <string name="stitches_wr_strong">Sterk</string>
+    <string name="stitches_wr_average">Gemiddeld</string>
+    <string name="stitches_wr_below_avg">Onder gem.</string>
+    <string name="stitches_wr_low">Laag</string>
+    <string name="stitches_search_champ">Zoek naar een held...</string>
 </resources>

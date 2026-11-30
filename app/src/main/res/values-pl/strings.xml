@@ -168,4 +168,28 @@
 
     <string name="draft_me_indicator">JA</string>
     <string name="champ_name_Xalatath">Xalatath</string>
+    <string name="stitches_select_battleground">WYBIERZ POLE BITWY</string>
+    <string name="stitches_search_map">Szukaj mapy...</string>
+    <string name="stitches_change">ZMIEŃ</string>
+    <string name="stitches_current_map">OBECNA MAPA (DOTKNIJ, ABY ZMIENIĆ)</string>
+    <string name="stitches_your_team">TWÓJ ZESPÓŁ</string>
+    <string name="stitches_enemy_team">ZESPÓŁ WROGA</string>
+    <string name="stitches_selected">Wybrano</string>
+    <string name="stitches_synergy">SYNERGIA:</string>
+    <string name="stitches_counter">KONTRA:</string>
+    <string name="stitches_advantage">PRZEWAGA:</string>
+    <string name="stitches_alternative_options">ALTERNATYWNE OPCJE TAKTYCZNE</string>
+    <string name="stitches_win_rate">Wsp. wygranych: </string>
+    <string name="stitches_match">MECZ</string>
+    <string name="stitches_select">WYBIERZ</string>
+    <string name="stitches_enemy">WRÓG</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Asystent Draftu</string>
+    <string name="stitches_pick">WYBÓR</string>
+    <string name="stitches_wr_dominant">Dominujący</string>
+    <string name="stitches_wr_strong">Silny</string>
+    <string name="stitches_wr_average">Średni</string>
+    <string name="stitches_wr_below_avg">Poniżej śr.</string>
+    <string name="stitches_wr_low">Niski</string>
+    <string name="stitches_search_champ">Szukaj bohatera...</string>
 </resources>

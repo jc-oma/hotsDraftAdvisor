@@ -167,4 +167,28 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
 
     <string name="draft_me_indicator">ICH</string>
     <string name="champ_name_Xalatath">Xalatath</string>
+    <string name="stitches_select_battleground">KAMPFFELD AUSWÄHLEN</string>
+    <string name="stitches_search_map">Nach Karte suchen...</string>
+    <string name="stitches_change">ÄNDERN</string>
+    <string name="stitches_current_map">AKTUELLE KARTE (ZUM ÄNDERN TIPPEN)</string>
+    <string name="stitches_your_team">DEIN TEAM</string>
+    <string name="stitches_enemy_team">GEGNERTEAM</string>
+    <string name="stitches_selected">Ausgewählt</string>
+    <string name="stitches_synergy">SYNERGIE:</string>
+    <string name="stitches_counter">KONTER:</string>
+    <string name="stitches_advantage">VORTEIL:</string>
+    <string name="stitches_alternative_options">ALTERNATIVE TAKTISCHE OPTIONEN</string>
+    <string name="stitches_win_rate">Win-Rate: </string>
+    <string name="stitches_match">MATCH</string>
+    <string name="stitches_select">WÄHLEN</string>
+    <string name="stitches_enemy">GEGNER</string>
+    <string name="stitches_nexus">NEXUS</string>
+    <string name="stitches_drafting_assistant">Draft-Assistent</string>
+    <string name="stitches_pick">PICK</string>
+    <string name="stitches_wr_dominant">Dominant</string>
+    <string name="stitches_wr_strong">Stark</string>
+    <string name="stitches_wr_average">Durchschnitt</string>
+    <string name="stitches_wr_below_avg">Unter Schnitt</string>
+    <string name="stitches_wr_low">Gering</string>
+    <string name="stitches_search_champ">Nach einem Champion suchen...</string>
 </resources>

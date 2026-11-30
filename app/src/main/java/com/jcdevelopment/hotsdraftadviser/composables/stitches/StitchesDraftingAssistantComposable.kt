@@ -82,15 +82,15 @@ fun getShortRoleName(role: String): String {
     }
 }
 
-fun getWinRateLevel(winRateStr: String): String {
+fun getWinRateLevelRes(winRateStr: String): Int {
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
     return when {
-        wr >= 57.1f -> "Dominant"
-        wr >= 53.5f -> "Strong"
-        wr >= 49.9f -> "Average"
-        wr >= 46.3f -> "Below Avg"
-        else -> "Low"
+        wr >= 57.1f -> R.string.stitches_wr_dominant
+        wr >= 53.5f -> R.string.stitches_wr_strong
+        wr >= 49.9f -> R.string.stitches_wr_average
+        wr >= 46.3f -> R.string.stitches_wr_below_avg
+        else -> R.string.stitches_wr_low
     }
 }
 
@@ -209,7 +209,7 @@ fun StitchesMapSelectionScreen(
             )
     ) {
         Text(
-            text = "SELECT BATTLEGROUND",
+            text = stringResource(id = R.string.stitches_select_battleground),
             color = PrimaryCyan,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
@@ -219,7 +219,7 @@ fun StitchesMapSelectionScreen(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { viewModel?.updateMapsSearchQuery(it) },
-            placeholder = { Text("Search for a map...", color = Color.Gray) },
+            placeholder = { Text(stringResource(id = R.string.stitches_search_map), color = Color.Gray) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(10.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -404,7 +404,7 @@ fun rememberRecommendationDetails(
                 val entry = champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                     ?: champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                 if (entry != null && entry.ScoreValue > 50) {
-                    threats.add(getShortChampName(enemy.localName))
+                    partners.add(getShortChampName(enemy.localName))
                 }
             }
             for (own in ownPicks) {
@@ -493,7 +493,7 @@ fun StitchesSearchAndFilterRowForChampsSmall(
         OutlinedTextField(
             value = searchQueryOwnTChamps,
             onValueChange = updateChampSearchQuery,
-            placeholder = { Text("Search for a champion...", color = Color.Gray, fontSize = 13.sp) },
+            placeholder = { Text(stringResource(id = R.string.stitches_search_champ), color = Color.Gray, fontSize = 13.sp) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(10.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -742,7 +742,7 @@ fun StitchesDraftingAssistantMainContent(
             if (alternativePicks.isNotEmpty()) {
                 item {
                     Text(
-                        text = "ALTERNATIVE TACTICAL OPTIONS",
+                        text = stringResource(id = R.string.stitches_alternative_options),
                         color = Color.Gray,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -801,7 +801,7 @@ fun StitchesTopHeaderBar(
             }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Drafting Assistant",
+                text = stringResource(id = R.string.stitches_drafting_assistant),
                 color = PrimaryCyan,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -809,7 +809,7 @@ fun StitchesTopHeaderBar(
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "NEXUS",
+                text = stringResource(id = R.string.stitches_nexus),
                 color = Color.White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -856,7 +856,7 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
         ) {
             Column {
                 Text(
-                    text = "CURRENT MAP (TAP TO CHANGE)",
+                    text = stringResource(id = R.string.stitches_current_map),
                     color = PrimaryCyan,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold
@@ -873,7 +873,7 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "CHANGE",
+                    text = stringResource(id = R.string.stitches_change),
                     color = PrimaryCyan,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -910,13 +910,13 @@ fun StitchesTeamSelectionRow(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "YOUR TEAM",
+                        text = stringResource(id = R.string.stitches_your_team),
                         color = PrimaryCyan,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "${ownTeamPicks.size}/5 Selected",
+                        text = "${ownTeamPicks.size}/5",
                         color = Color.Gray,
                         fontSize = 10.sp
                     )
@@ -959,12 +959,12 @@ fun StitchesTeamSelectionRow(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "${enemyTeamPicks.size}/5 Selected",
+                        text = "${enemyTeamPicks.size}/5",
                         color = Color.Gray,
                         fontSize = 10.sp
                     )
                     Text(
-                        text = "ENEMY TEAM",
+                        text = stringResource(id = R.string.stitches_enemy_team),
                         color = Color(0xFFA333FF),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
@@ -1042,9 +1042,9 @@ fun StitchesStatsSummaryBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        StitchesStatItem(label = "SYNERGY:", value = synergyText, valueColor = PrimaryCyan)
-        StitchesStatItem(label = "COUNTER:", value = counterText, valueColor = Color(0xFF4CAF50))
-        StitchesStatItem(label = "ADVANTAGE:", value = advantageText, valueColor = advantageColor)
+        StitchesStatItem(label = stringResource(id = R.string.stitches_synergy), value = synergyText, valueColor = PrimaryCyan)
+        StitchesStatItem(label = stringResource(id = R.string.stitches_counter), value = counterText, valueColor = Color(0xFF4CAF50))
+        StitchesStatItem(label = stringResource(id = R.string.stitches_advantage), value = advantageText, valueColor = advantageColor)
     }
 }
 
@@ -1243,7 +1243,7 @@ fun StitchesTopRecommendationCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Win Rate: ${getWinRateLevel(champ.current_winrate)}",
+                    text = stringResource(id = R.string.stitches_win_rate) + stringResource(id = getWinRateLevelRes(champ.current_winrate)),
                     color = Color.Gray,
                     fontSize = 11.sp,
                     maxLines = 1
@@ -1259,7 +1259,7 @@ fun StitchesTopRecommendationCard(
                         Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.Black, modifier = Modifier.size(12.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "PICK",
+                            text = stringResource(id = R.string.stitches_pick),
                             color = Color.Black,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp
@@ -1275,7 +1275,7 @@ fun StitchesTopRecommendationCard(
                         Icon(Icons.Default.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "ENEMY",
+                            text = stringResource(id = R.string.stitches_enemy),
                             color = Color.White,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp
@@ -1387,7 +1387,7 @@ fun StitchesAlternativeOptionItem(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Win Rate: ${getWinRateLevel(champ.current_winrate)}",
+                        text = stringResource(id = R.string.stitches_win_rate) + stringResource(id = getWinRateLevelRes(champ.current_winrate)),
                         color = Color.Gray,
                         fontSize = 10.sp,
                         maxLines = 1,
@@ -1415,7 +1415,7 @@ fun StitchesAlternativeOptionItem(
                     modifier = Modifier.height(26.dp)
                 ) {
                     Text(
-                        text = "SELECT",
+                        text = stringResource(id = R.string.stitches_select),
                         color = Color.White,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold
@@ -1429,7 +1429,7 @@ fun StitchesAlternativeOptionItem(
                     modifier = Modifier.height(26.dp)
                 ) {
                     Text(
-                        text = "ENEMY",
+                        text = stringResource(id = R.string.stitches_enemy),
                         color = Color.White,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold
