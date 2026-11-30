@@ -21,15 +21,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -54,6 +50,7 @@ import com.jcdevelopment.hotsdraftadviser.RoleEnum
 import com.jcdevelopment.hotsdraftadviser.SortState
 import com.jcdevelopment.hotsdraftadviser.TeamSide
 import com.jcdevelopment.hotsdraftadviser.Utilitys
+import com.jcdevelopment.hotsdraftadviser.composables.advertisement.MainWindowAdInterstitial
 import com.jcdevelopment.hotsdraftadviser.composables.segmentedButton.StitchesSegmentedButtonToOrderChamplistComposable
 import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
 import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampRoleICVData
@@ -75,6 +72,26 @@ fun getHighestTier(icvList: List<ChampRoleICVData>): String {
     val tierRank = mapOf("S" to 5, "A" to 4, "B" to 3, "C" to 2, "D" to 1)
     val best = icvList.maxByOrNull { tierRank[it.Tier.uppercase()] ?: 0 }
     return best?.Tier?.uppercase() ?: "B"
+}
+
+fun getShortRoleName(role: String): String {
+    return when (role.trim().lowercase()) {
+        "ranged assassin" -> "Ranged"
+        "melee assassin" -> "Melee"
+        else -> role
+    }
+}
+
+fun getWinRateLevel(winRateStr: String): String {
+    val numStr = winRateStr.replace("%", "").trim()
+    val wr = numStr.toFloatOrNull() ?: 50.0f
+    return when {
+        wr >= 57.1f -> "Dominant"
+        wr >= 53.5f -> "Strong"
+        wr >= 49.9f -> "Average"
+        wr >= 46.3f -> "Below Avg"
+        else -> "Low"
+    }
 }
 
 fun mapRoleNameToDrawable(roleName: String): Int? {
@@ -109,7 +126,8 @@ fun StitchesIcvRolesRow(champ: ChampData) {
                     "D" -> Color(0xFFE57373)
                     else -> PrimaryCyan
                 }
-                val textColor = if (icv.Tier.uppercase() == "S") Color.Black else Color.White
+                val textColor = Color.White
+                val roleName = getShortRoleName(icv.Role)
                 val iconRes = mapRoleNameToDrawable(icv.Role)
 
                 Surface(
@@ -125,13 +143,13 @@ fun StitchesIcvRolesRow(champ: ChampData) {
                         if (iconRes != null) {
                             Icon(
                                 painter = painterResource(id = iconRes),
-                                contentDescription = icv.Role,
+                                contentDescription = roleName,
                                 tint = tierColor,
                                 modifier = Modifier.size(12.dp)
                             )
                         }
                         Text(
-                            text = "${icv.Role} (${icv.Tier})",
+                            text = "$roleName (${icv.Tier})",
                             color = textColor,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold
@@ -183,7 +201,12 @@ fun StitchesMapSelectionScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0B0E14))
-            .padding(16.dp)
+            .padding(
+                top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 4.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = 16.dp
+            )
     ) {
         Text(
             text = "SELECT BATTLEGROUND",
@@ -287,7 +310,7 @@ fun StitchesMapTile(
 fun rememberDraftStats(
     ownPicks: List<ChampData>,
     theirPicks: List<ChampData>
-): Triple<Int, Int, Int> {
+): Triple<String, String, String> {
     return remember(ownPicks, theirPicks) {
         var synergySum = 0
         for (i in ownPicks.indices) {
@@ -305,10 +328,10 @@ fun rememberDraftStats(
                 }
             }
         }
-        val synergyPercent = if (ownPicks.size < 2) {
-            if (ownPicks.size == 1) 50 else 0
+        val synergyText = if (ownPicks.size < 2) {
+            "-"
         } else {
-            (synergySum * 100 / 300).coerceIn(0, 100)
+            "${(synergySum * 100 / 300).coerceIn(0, 100)}%"
         }
 
         var counterSum = 0
@@ -324,22 +347,26 @@ fun rememberDraftStats(
                 }
             }
         }
-        val counterPercent = if (ownPicks.isEmpty() || theirPicks.isEmpty()) {
-            50
+        val counterText = if (ownPicks.isEmpty() || theirPicks.isEmpty()) {
+            "-"
         } else {
-            (50 + (counterSum / 5)).coerceIn(0, 100)
+            val valPercent = (50 + (counterSum / 5)).coerceIn(0, 100)
+            "${if (valPercent >= 50) "+" else ""}${valPercent - 50}%"
         }
 
         val ownTotalScore = ownPicks.sumOf { it.scoreOwn }
         val theirTotalScore = theirPicks.sumOf { it.scoreTheir }
         val totalScoreSum = ownTotalScore + theirTotalScore
-        val advantagePercent = if (totalScoreSum > 0) {
-            (ownTotalScore * 100) / totalScoreSum
+        val advantageText = if (ownPicks.isEmpty() && theirPicks.isEmpty()) {
+            "-"
+        } else if (totalScoreSum > 0) {
+            val netDiff = (((ownTotalScore - theirTotalScore).toFloat() / totalScoreSum) * 100).toInt()
+            "${if (netDiff > 0) "+" else ""}$netDiff%"
         } else {
-            50
+            "0%"
         }
 
-        Triple(synergyPercent, counterPercent, advantagePercent)
+        Triple(synergyText, counterText, advantageText)
     }
 }
 
@@ -377,7 +404,7 @@ fun rememberRecommendationDetails(
                 val entry = champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                     ?: champ.GoodTeamWith.find { it.ChampName == enemy.ChampName }
                 if (entry != null && entry.ScoreValue > 50) {
-                    partners.add(getShortChampName(enemy.localName))
+                    threats.add(getShortChampName(enemy.localName))
                 }
             }
             for (own in ownPicks) {
@@ -584,6 +611,7 @@ fun StitchesDraftingAssistantMainContent(
     val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val choosableChamps by (viewModel?.distinctChosableChampList?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val sortState by (viewModel?.sortState?.collectAsState(SortState.OWNPOINTS) ?: remember { mutableStateOf(SortState.OWNPOINTS) })
+    val resetCounter by (viewModel?.resetCounter?.collectAsState() ?: remember { mutableStateOf(0) })
 
     val searchQueryOwnTChamps by (viewModel?.filterOwnChampString?.collectAsState() ?: remember { mutableStateOf("") })
     val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
@@ -593,18 +621,37 @@ fun StitchesDraftingAssistantMainContent(
     val alternativePicks = choosableChamps.drop(1).take(2)
 
     val (synergyScore, counterScore, advantageScore) = rememberDraftStats(ownPicks, theirPicks)
+    val advantageColor = when {
+        advantageScore.startsWith("+") -> Color(0xFF4CAF50)
+        advantageScore.startsWith("-") -> Color(0xFFE57373)
+        else -> Color(0xFFA333FF)
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF0B0E14))
-            .padding(16.dp)
+            .padding(
+                top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 4.dp,
+                start = 16.dp,
+                end = 16.dp,
+                bottom = 16.dp
+            )
     ) {
-        // Top Header Bar
-        StitchesTopHeaderBar(
-            onBackClick = onBackClick,
-            onRefreshClick = onResetClick
-        )
+        // Top Header Bar wrapped with MainWindowAdInterstitial to include full FAB functionality (reset + ads)
+        MainWindowAdInterstitial { showAd ->
+            StitchesTopHeaderBar(
+                onBackClick = onBackClick,
+                onRefreshClick = {
+                    onResetClick()
+                    val freeResetCount = 5
+                    val adPeriod = 300
+                    if (resetCounter > freeResetCount && resetCounter % adPeriod == 0) {
+                        showAd()
+                    }
+                }
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -634,9 +681,10 @@ fun StitchesDraftingAssistantMainContent(
 
         // Stats Summary Bar (Dynamic calculation from output.json data)
         StitchesStatsSummaryBar(
-            synergyText = "$synergyScore%",
-            counterText = "${if (counterScore >= 50) "+" else ""}${counterScore - 50}%",
-            advantageText = "$advantageScore%"
+            synergyText = synergyScore,
+            counterText = counterScore,
+            advantageText = advantageScore,
+            advantageColor = advantageColor
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -704,6 +752,7 @@ fun StitchesDraftingAssistantMainContent(
                 items(alternativePicks) { champ ->
                     StitchesAlternativeOptionItem(
                         champ = champ,
+                        choosenMap = choosenMap,
                         onSelectOwn = {
                             val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
                             if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.OWN)
@@ -721,10 +770,19 @@ fun StitchesDraftingAssistantMainContent(
         }
 
         Spacer(modifier = Modifier.height(8.dp))
-
-        // Bottom Navigation Bar
-        StitchesBottomNavBar()
     }
+}
+
+@Composable
+fun StitchesAiTacticalPicksSection(
+    sortState: SortState,
+    setSortState: (SortState) -> Unit
+) {
+    StitchesSegmentedButtonToOrderChamplistComposable(
+        setSortState = setSortState,
+        sortState = sortState,
+        onButtonClick = {}
+    )
 }
 
 @Composable
@@ -758,7 +816,7 @@ fun StitchesTopHeaderBar(
                 modifier = Modifier.padding(end = 8.dp)
             )
             IconButton(onClick = onRefreshClick) {
-                Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = Color.White)
+                Icon(Icons.Default.Refresh, contentDescription = "Reset", tint = Color.White)
             }
         }
     }
@@ -796,29 +854,19 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .background(PrimaryCyan.copy(alpha = 0.2f), shape = RoundedCornerShape(8.dp))
-                        .padding(8.dp)
-                ) {
-                    Icon(Icons.Default.List, contentDescription = "Map", tint = PrimaryCyan)
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = "CURRENT MAP (TAP TO CHANGE)",
-                        color = PrimaryCyan,
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = stringResource(id = stringRes).uppercase(),
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+            Column {
+                Text(
+                    text = "CURRENT MAP (TAP TO CHANGE)",
+                    color = PrimaryCyan,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = stringResource(id = stringRes).uppercase(),
+                    color = Color.White,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
             }
             Surface(
                 color = Color(0xFF1E2633),
@@ -983,7 +1031,8 @@ fun StitchesTeamSlotItem(champ: ChampData?, isOwn: Boolean, onClick: () -> Unit)
 fun StitchesStatsSummaryBar(
     synergyText: String,
     counterText: String,
-    advantageText: String
+    advantageText: String,
+    advantageColor: Color = Color(0xFFA333FF)
 ) {
     Row(
         modifier = Modifier
@@ -995,7 +1044,7 @@ fun StitchesStatsSummaryBar(
     ) {
         StitchesStatItem(label = "SYNERGY:", value = synergyText, valueColor = PrimaryCyan)
         StitchesStatItem(label = "COUNTER:", value = counterText, valueColor = Color(0xFF4CAF50))
-        StitchesStatItem(label = "ADVANTAGE:", value = advantageText, valueColor = Color(0xFFA333FF))
+        StitchesStatItem(label = "ADVANTAGE:", value = advantageText, valueColor = advantageColor)
     }
 }
 
@@ -1005,34 +1054,6 @@ fun StitchesStatItem(label: String, value: String, valueColor: Color) {
         Text(text = label, color = Color.Gray, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.width(4.dp))
         Text(text = value, color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-    }
-}
-
-@Composable
-fun StitchesAiTacticalPicksSection(
-    sortState: SortState,
-    setSortState: (SortState) -> Unit
-) {
-    Column {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(Icons.Default.CheckCircle, contentDescription = "AI", tint = PrimaryCyan, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-                text = "AI TACTICAL PICKS",
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        StitchesSegmentedButtonToOrderChamplistComposable(
-            setSortState = setSortState,
-            sortState = sortState,
-            onButtonClick = {}
-        )
     }
 }
 
@@ -1123,7 +1144,7 @@ fun StitchesTopRecommendationCard(
                                 shape = RoundedCornerShape(4.dp)
                             ) {
                                 Text(
-                                    text = if (isBanMode) "BAN PRIORITY" else "$highestTier-TIER",
+                                    text = "$highestTier-TIER",
                                     color = if (highestTier == "S") Color.Black else Color.White,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
@@ -1222,7 +1243,7 @@ fun StitchesTopRecommendationCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Win Rate: ${champ.current_winrate}",
+                    text = "Win Rate: ${getWinRateLevel(champ.current_winrate)}",
                     color = Color.Gray,
                     fontSize = 11.sp,
                     maxLines = 1
@@ -1269,12 +1290,22 @@ fun StitchesTopRecommendationCard(
 @Composable
 fun StitchesAlternativeOptionItem(
     champ: ChampData,
+    choosenMap: String,
     onSelectOwn: () -> Unit,
     onSelectEnemy: () -> Unit,
     onToggleFavorite: () -> Unit
 ) {
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
     val highestTier = getHighestTier(champ.ChampRoleICV)
+
+    val mapScoreEntry = champ.MapScore.find { it.MapName.equals(choosenMap, ignoreCase = true) }
+    val mapScoreVal = mapScoreEntry?.ScoreValue ?: 60
+    val dynamicScore = ((mapScoreVal * 0.4f) + (champ.scoreOwn.coerceAtMost(100) * 0.3f) + (50 * 0.3f)).toInt().coerceIn(1, 100)
+    val scoreColor = when {
+        dynamicScore >= 70 -> PrimaryCyan
+        dynamicScore >= 50 -> Color(0xFFFFD700)
+        else -> Color(0xFFE57373)
+    }
 
     Box(
         modifier = Modifier
@@ -1356,7 +1387,7 @@ fun StitchesAlternativeOptionItem(
                     }
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Win Rate: ${champ.current_winrate}",
+                        text = "Win Rate: ${getWinRateLevel(champ.current_winrate)}",
                         color = Color.Gray,
                         fontSize = 10.sp,
                         maxLines = 1,
@@ -1369,20 +1400,13 @@ fun StitchesAlternativeOptionItem(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = "${champ.scoreOwn.coerceAtMost(99)}",
-                        color = Color.White,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "MATCH",
-                        color = Color.Gray,
-                        fontSize = 8.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                Text(
+                    text = "$dynamicScore",
+                    color = scoreColor,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(end = 4.dp)
+                )
                 Button(
                     onClick = onSelectOwn,
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2633)),
@@ -1413,41 +1437,6 @@ fun StitchesAlternativeOptionItem(
                 }
             }
         }
-    }
-}
-
-@Composable
-fun StitchesBottomNavBar() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        StitchesNavItem(icon = Icons.Default.Home, label = "HOME", selected = false)
-        StitchesNavItem(icon = Icons.Default.List, label = "DRAFT", selected = true)
-        StitchesNavItem(icon = Icons.Default.BarChart, label = "STATS", selected = false)
-        StitchesNavItem(icon = Icons.Default.Settings, label = "SETTINGS", selected = false)
-    }
-}
-
-@Composable
-fun StitchesNavItem(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, selected: Boolean) {
-    val tint = if (selected) PrimaryCyan else Color.Gray
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.clickable {}
-    ) {
-        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(22.dp))
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-            text = label,
-            color = tint,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold
-        )
     }
 }
 

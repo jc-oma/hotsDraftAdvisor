@@ -115,27 +115,21 @@ class MainActivity : ComponentActivity() {
 
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            val resetCounter by viewModel.resetCounter.collectAsState()
             val windowSizeClass =
                 calculateWindowSizeClass(this)
             val isTablet = windowSizeClass.widthSizeClass > WindowWidthSizeClass.Compact
 
             HotsDraftAdviserTheme {
                 Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    floatingActionButton = {
-                        FloatingActionButtonMainActivity(
-                            resetSelections = {
-                                viewModel.resetAll()
-                                viewModel.incrementResetCounter()
-                            },
-                            resetCount = resetCounter
-                        )
-                        //TODO menu with the animated floating button
-                        //FloatingActionButtonMenu()
-                    }
+                    modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
-                    StitchesDraftingAssistantScreen(viewModel = viewModel)
+                    StitchesDraftingAssistantScreen(
+                        viewModel = viewModel,
+                        onResetClick = {
+                            viewModel.resetAll()
+                            viewModel.incrementResetCounter()
+                        }
+                    )
                 }
             }
         }
@@ -421,17 +415,6 @@ fun MainActivityComposable(
                                         textAlign = TextAlign.Center,
                                         modifier = Modifier.weight(1f),
                                         fontWeight = FontWeight.Bold
-                                    )
-
-                                    MenuComposable(
-                                        modifier = Modifier.weight(0.2f),
-                                        onDisclaymer = { toggleDisclaymer() },
-                                        onToggleListMode = { toggleListMode() },
-                                        onToggleStarRating = { toggleStarRateMode() },
-                                        onTutorial = { toggleTutorial() },
-                                        isListMode = isListMode,
-                                        isStarRating = isStarRatingMode,
-                                        onToggleStreaming = { toggleStreaming() }
                                     )
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
