@@ -12,7 +12,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.jcdevelopment.hotsdraftadviser"
+        applicationId = "com.jcdevelopment.hotsdraftadviser_zt"
         minSdk = 26
         targetSdk = 37
         versionCode = 34

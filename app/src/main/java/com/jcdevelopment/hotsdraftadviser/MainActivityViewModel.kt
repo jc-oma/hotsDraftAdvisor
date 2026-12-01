@@ -510,13 +510,26 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                 updatedChamp
             }
 
+            val maxScoreOwn = calculatedChamps.maxOfOrNull { it.scoreOwn } ?: 1
+            val maxScoreTheir = calculatedChamps.maxOfOrNull { it.scoreTheir } ?: 1
+
+            val normalizedChamps = calculatedChamps.map { champ ->
+                val rawOwn = champ.scoreOwn
+                val rawTheir = champ.scoreTheir
+                val normOwn = if (maxScoreOwn > 0) ((rawOwn.toFloat() / maxScoreOwn.toFloat()) * 100).toInt() else rawOwn
+                val normTheir = if (maxScoreTheir > 0) ((rawTheir.toFloat() / maxScoreTheir.toFloat()) * 100).toInt() else rawTheir
+                champ.copy(
+                    scoreOwn = normOwn,
+                    scoreTheir = normTheir
+                )
+            }
 
             val sortedChamps = if (doSortByOwn == SortState.OWNPOINTS) {
-                calculatedChamps.sortedByDescending { it.scoreOwn } // Höchster ScoreOwn zuerst
+                normalizedChamps.sortedByDescending { it.scoreOwn } // Höchster ScoreOwn zuerst
             } else if (doSortByOwn == SortState.THEIRPOINTS) {
-                calculatedChamps.sortedByDescending { it.scoreTheir } // Höchster ScoreTheir zuerst
+                normalizedChamps.sortedByDescending { it.scoreTheir } // Höchster ScoreTheir zuerst
             } else {
-                calculatedChamps.sortedBy { it.ChampName }
+                normalizedChamps.sortedBy { it.ChampName }
             }
 
             sortedChamps
