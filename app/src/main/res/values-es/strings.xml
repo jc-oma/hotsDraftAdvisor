@@ -192,4 +192,7 @@
     <string name="stitches_wr_below_avg">Bajo prom.</string>
     <string name="stitches_wr_low">Bajo</string>
     <string name="stitches_search_champ">Buscar un campeón...</string>
+    <string name="no_results_found">No se encontraron resultados</string>
+    <string name="no_results_found_desc">No pudimos encontrar mapas que coincidan con tu búsqueda. Comprueba la ortografía o utiliza otra palabra clave.</string>
+    <string name="clear_search">BORRAR BÚSQUEDA</string>
 </resources>

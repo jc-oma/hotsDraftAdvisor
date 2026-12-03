@@ -196,4 +196,7 @@
     <string name="stitches_search_champ">Search for a champion...</string>
     <string name="stitches_bans" translatable="false">BANS</string>
     <string name="stitches_banned" translatable="false">BANNED</string>
+    <string name="no_results_found">No Results Found</string>
+    <string name="no_results_found_desc">We couldn\'t find any maps matching your search. Try checking your spelling or using a different keyword.</string>
+    <string name="clear_search">CLEAR SEARCH</string>
 </resources>

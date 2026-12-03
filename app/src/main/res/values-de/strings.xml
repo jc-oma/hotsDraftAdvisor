@@ -190,4 +190,7 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
     <string name="stitches_wr_below_avg">Unter Schnitt</string>
     <string name="stitches_wr_low">Gering</string>
     <string name="stitches_search_champ">Nach einem Champion suchen...</string>
+    <string name="no_results_found">Keine Ergebnisse gefunden</string>
+    <string name="no_results_found_desc">Wir konnten keine Karten finden, die deiner Suche entsprechen. Überprüfe die Schreibweise oder verwende einen anderen Begriff.</string>
+    <string name="clear_search">SUCHE ZURÜCKSETZEN</string>
 </resources>

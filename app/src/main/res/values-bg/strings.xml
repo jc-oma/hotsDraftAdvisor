@@ -192,4 +192,7 @@
     <string name="stitches_wr_below_avg">Под средното</string>
     <string name="stitches_wr_low">Нисък</string>
     <string name="stitches_search_champ">Търсене на герой...</string>
+    <string name="no_results_found">Няма намерени резултати</string>
+    <string name="no_results_found_desc">Не можахме да намерим карти, отговарящи на вашето търсене. Проверете правописа или използвайте друга ключова дума.</string>
+    <string name="clear_search">ИЗЧИСТВАНЕ НА ТЪРСЕНЕТО</string>
 </resources>

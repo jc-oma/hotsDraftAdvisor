@@ -192,4 +192,7 @@
     <string name="stitches_wr_below_avg">평균 이하</string>
     <string name="stitches_wr_low">낮음</string>
     <string name="stitches_search_champ">영웅 검색...</string>
+    <string name="no_results_found">검색 결과가 없습니다</string>
+    <string name="no_results_found_desc">검색어와 일치하는 전장을 찾을 수 없습니다. 철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
+    <string name="clear_search">검색 초기화</string>
 </resources>

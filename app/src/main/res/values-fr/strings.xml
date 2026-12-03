@@ -191,4 +191,7 @@
     <string name="stitches_wr_below_avg">Sous moy.</string>
     <string name="stitches_wr_low">Faible</string>
     <string name="stitches_search_champ">Rechercher un champion...</string>
+    <string name="no_results_found">Aucun résultat trouvé</string>
+    <string name="no_results_found_desc">Nous n\'avons trouvé aucune carte correspondant à votre recherche. Vérifiez l\'orthographe ou utilisez un autre mot-clé.</string>
+    <string name="clear_search">EFFACER LA RECHERCHE</string>
 </resources>

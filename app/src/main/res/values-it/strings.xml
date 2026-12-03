@@ -191,4 +191,7 @@
     <string name="stitches_wr_below_avg">Sotto media</string>
     <string name="stitches_wr_low">Basso</string>
     <string name="stitches_search_champ">Cerca un campione...</string>
+    <string name="no_results_found">Nessun risultato trovato</string>
+    <string name="no_results_found_desc">Non siamo riusciti a trovare mappe corrispondenti alla tua ricerca. Controlla l\'ortografia o prova una parola chiave diversa.</string>
+    <string name="clear_search">CANCELLA RICERCA</string>
 </resources>

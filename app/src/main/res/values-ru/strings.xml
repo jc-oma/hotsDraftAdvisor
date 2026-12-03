@@ -191,4 +191,7 @@
     <string name="stitches_wr_below_avg">Ниже сред.</string>
     <string name="stitches_wr_low">Низкий</string>
     <string name="stitches_search_champ">Поиск героя...</string>
+    <string name="no_results_found">Ничего не найдено</string>
+    <string name="no_results_found_desc">Не удалось найти карты по вашему запросу. Проверьте правильность написания или используйте другое ключевое слово.</string>
+    <string name="clear_search">ОЧИСТИТЬ ПОИСК</string>
 </resources>

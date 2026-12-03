@@ -191,4 +191,7 @@
     <string name="stitches_wr_below_avg">Onder gem.</string>
     <string name="stitches_wr_low">Laag</string>
     <string name="stitches_search_champ">Zoek naar een held...</string>
+    <string name="no_results_found">Geen resultaten gevonden</string>
+    <string name="no_results_found_desc">We konden geen kaarten vinden die overeenkomen met je zoekopdracht. Controleer je spelling of gebruik een andere zoekterm.</string>
+    <string name="clear_search">ZOEKOPDRACHT WISSEN</string>
 </resources>
