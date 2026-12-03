@@ -12,7 +12,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.jcdevelopment.hotsdraftadviser_zt"
+        applicationId = "com.jcdevelopment.hotsdraftadviser"
         minSdk = 26
         targetSdk = 37
         versionCode = 34
@@ -57,7 +57,6 @@ dependencies {
 
     implementation(libs.retrofit)
     implementation(libs.retrofit2.kotlinx.serialization.converter)
-    implementation(libs.kotlinx.serialization.json.v190)
     implementation(libs.okhttp)
     implementation(libs.logging.interceptor)
     implementation(libs.androidx.compose.material3.window.size.class1)

@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -97,10 +98,12 @@ fun StitchesWinRateArrowIndicator(
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
 
-    val icon = when {
-        wr >= 49.9f -> Icons.Default.ArrowUpward
-        else -> Icons.Default.ArrowDownward
-    }
+    val minWr = 40.0f
+    val maxWr = 60.0f
+    val clampedWr = wr.coerceIn(minWr, maxWr)
+    val fraction = (clampedWr - minWr) / (maxWr - minWr)
+    val rotation = (1f - fraction) * 180f
+
     val color = when {
         wr >= 57.1f -> Color(0xFF81C784)
         wr >= 53.5f -> Color(0xFF00E5FF)
@@ -110,10 +113,12 @@ fun StitchesWinRateArrowIndicator(
     }
 
     Icon(
-        imageVector = icon,
+        imageVector = Icons.Default.ArrowUpward,
         contentDescription = "Win Rate Trend",
         tint = color,
-        modifier = modifier.size(18.dp)
+        modifier = modifier
+            .size(18.dp)
+            .graphicsLayer(rotationZ = rotation)
     )
 }
 
