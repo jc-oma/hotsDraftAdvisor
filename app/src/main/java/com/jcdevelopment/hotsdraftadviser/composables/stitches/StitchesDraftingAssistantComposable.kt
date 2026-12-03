@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,7 +44,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -98,12 +96,10 @@ fun StitchesWinRateArrowIndicator(
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
 
-    val minWr = 40.0f
-    val maxWr = 60.0f
-    val clampedWr = wr.coerceIn(minWr, maxWr)
-    val fraction = (clampedWr - minWr) / (maxWr - minWr)
-    val rotation = (1f - fraction) * 180f
-
+    val icon = when {
+        wr >= 49.9f -> Icons.Default.ArrowUpward
+        else -> Icons.Default.ArrowDownward
+    }
     val color = when {
         wr >= 57.1f -> Color(0xFF81C784)
         wr >= 53.5f -> Color(0xFF00E5FF)
@@ -113,12 +109,10 @@ fun StitchesWinRateArrowIndicator(
     }
 
     Icon(
-        imageVector = Icons.Default.ArrowUpward,
+        imageVector = icon,
         contentDescription = "Win Rate Trend",
         tint = color,
-        modifier = modifier
-            .size(18.dp)
-            .graphicsLayer(rotationZ = rotation)
+        modifier = modifier.size(18.dp)
     )
 }
 
@@ -263,105 +257,21 @@ fun StitchesMapSelectionScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        if (maps.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Box(
-                        modifier = Modifier.size(110.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Canvas(modifier = Modifier.size(110.dp)) {
-                            drawCircle(
-                                color = PrimaryCyan.copy(alpha = 0.3f),
-                                radius = size.minDimension / 2f,
-                                style = Stroke(
-                                    width = 1.5.dp.toPx(),
-                                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f), 0f)
-                                )
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .background(Color(0xFF141A23), shape = RoundedCornerShape(16.dp))
-                                .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(16.dp)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
-                                tint = PrimaryCyan,
-                                modifier = Modifier.size(32.dp)
-                            )
-                        }
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(maps) { mapName ->
+                StitchesMapTile(
+                    mapName = mapName,
+                    onClick = {
+                        viewModel?.setChosenMapByName(mapName)
                     }
-
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                    Text(
-                        text = stringResource(id = R.string.no_results_found),
-                        color = Color.White,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Text(
-                        text = stringResource(id = R.string.no_results_found_desc),
-                        color = Color.Gray,
-                        fontSize = 13.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        lineHeight = 18.sp
-                    )
-
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    Button(
-                        onClick = { viewModel?.updateMapsSearchQuery("") },
-                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp)
-                    ) {
-                        Text(
-                            text = stringResource(id = R.string.clear_search),
-                            color = Color.Black,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp
-                        )
-                    }
-                }
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(maps) { mapName ->
-                    StitchesMapTile(
-                        mapName = mapName,
-                        onClick = {
-                            viewModel?.setChosenMapByName(mapName)
-                        }
-                    )
-                }
+                )
             }
         }
     }
