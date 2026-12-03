@@ -155,9 +155,8 @@
     <string name="portrait_it_in_own_team">우리 팀과의 시너지</string>
     <string name="portrait_good_against_enemy_team">상대 팀에 대한 이점</string>
 
-    <string name="segment_button_best_pick">최고의 픽</string>
-    <string name="segment_button_best_ban">최고의 밴</string>
-    <string name="segment_button_name">이름</string>
+    <string name="segment_button_best_pick">픽</string>
+    <string name="segment_button_best_ban">밴</string>
     <string name="picked_list_own_team">우리 팀</string>
     <string name="picked_list_their_team">상대 팀</string>
     <string name="champ_portrait_hint">%1$s 옆의 버튼을 클릭하여 픽 또는 밴하세요.</string>

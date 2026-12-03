@@ -155,9 +155,8 @@
     <string name="portrait_it_in_own_team">Pasuje do Własnej Drużyny</string>
     <string name="portrait_good_against_enemy_team">Dobry przeciwko Drużynie Przeciwnika</string>
 
-    <string name="segment_button_best_pick">Najlepszy Wybór</string>
-    <string name="segment_button_best_ban">Najlepszy Ban</string>
-    <string name="segment_button_name">Nazwa</string>
+    <string name="segment_button_best_pick">Wybór</string>
+    <string name="segment_button_best_ban">Ban</string>
     <string name="picked_list_own_team">Własna Drużyna</string>
     <string name="picked_list_their_team">Drużyna Przeciwnika</string>
     <string name="champ_portrait_hint">Kliknij przyciski obok %1$s, aby go wybrać lub zbanować.</string>

@@ -156,9 +156,8 @@
     <string name="portrait_it_in_own_team">Encaja en el equipo propio</string>
     <string name="portrait_good_against_enemy_team">Bueno contra el equipo enemigo</string>
 
-    <string name="segment_button_best_pick">Mejor Elección</string>
-    <string name="segment_button_best_ban">Mejor Bloqueo</string>
-    <string name="segment_button_name">Nombre</string>
+    <string name="segment_button_best_pick">Elección</string>
+    <string name="segment_button_best_ban">Bloqueo</string>
     <string name="picked_list_own_team">Equipo Propio</string>
     <string name="picked_list_their_team">Equipo Enemigo</string>
     <string name="champ_portrait_hint">Haz clic en los botones al lado de %1$s para elegirlo o bloquearlo.</string>

@@ -154,9 +154,8 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
     <string name="portrait_value_on">Stärke auf %1$s</string>
     <string name="portrait_it_in_own_team">Passend für\'s eigene Team</string>
     <string name="portrait_good_against_enemy_team">Stärke gegen rotes Team</string>
-    <string name="segment_button_best_pick">Beste Wahl</string>
-    <string name="segment_button_best_ban">Bester Bann</string>
-    <string name="segment_button_name">Name</string>
+    <string name="segment_button_best_pick">Wahl</string>
+    <string name="segment_button_best_ban">Bann</string>
     <string name="picked_list_own_team">Blaues Team</string>
     <string name="picked_list_their_team">Rotes Team</string>
     <string name="champ_portrait_hint">Tippe auf die Buttons neben %1$s um ihn/sie zu wählen oder zu bannen.</string>

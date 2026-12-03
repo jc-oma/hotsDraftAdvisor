@@ -155,9 +155,8 @@
     <string name="portrait_it_in_own_team">Подходит своей команде</string>
     <string name="portrait_good_against_enemy_team">Хорош против команды противника</string>
 
-    <string name="segment_button_best_pick">Лучший выбор</string>
-    <string name="segment_button_best_ban">Лучший бан</string>
-    <string name="segment_button_name">Имя</string>
+    <string name="segment_button_best_pick">Выбор</string>
+    <string name="segment_button_best_ban">Бан</string>
     <string name="picked_list_own_team">Своя команда</string>
     <string name="picked_list_their_team">Команда противника</string>
     <string name="champ_portrait_hint">Нажмите на кнопки рядом с %1$s, чтобы выбрать или забанить его.</string>

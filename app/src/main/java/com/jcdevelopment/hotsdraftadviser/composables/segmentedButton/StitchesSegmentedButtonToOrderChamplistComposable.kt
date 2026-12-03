@@ -9,7 +9,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -76,29 +75,26 @@ fun StitchesSegmentedButtonToOrderChamplistComposable(
     sortState: SortState,
     onButtonClick: () -> Unit
 ) {
-    var selectedIndex by remember { mutableIntStateOf(sortState.ordinal) }
+    val sortOptions = listOf(SortState.OWNPOINTS, SortState.THEIRPOINTS)
     val labels = listOf(
         stringResource(R.string.segment_button_best_pick),
-        stringResource(R.string.segment_button_best_ban),
-        stringResource(R.string.segment_button_name)
+        stringResource(R.string.segment_button_best_ban)
     )
 
     SingleChoiceSegmentedButtonRow(
         modifier = Modifier.fillMaxWidth()
     ) {
-        for ((i, state) in SortState.entries.withIndex()) {
+        for ((i, state) in sortOptions.withIndex()) {
             val labelText = labels[i]
-            val isSelected = i == selectedIndex
+            val isSelected = state == sortState
             SegmentedButton(
                 modifier = Modifier.heightIn(min = 40.dp),
                 shape = when (i) {
                     0 -> RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 2.dp, bottomEnd = 2.dp)
-                    SortState.entries.size - 1 -> RoundedCornerShape(topStart = 2.dp, bottomStart = 2.dp, topEnd = 4.dp, bottomEnd = 4.dp)
-                    else -> RoundedCornerShape(2.dp)
+                    else -> RoundedCornerShape(topStart = 2.dp, bottomStart = 2.dp, topEnd = 4.dp, bottomEnd = 4.dp)
                 },
                 icon = {},
                 onClick = {
-                    selectedIndex = i
                     setSortState(state)
                     onButtonClick()
                 },

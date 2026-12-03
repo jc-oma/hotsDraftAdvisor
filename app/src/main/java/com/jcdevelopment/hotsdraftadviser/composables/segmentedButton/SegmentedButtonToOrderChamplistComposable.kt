@@ -6,7 +6,6 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,29 +21,26 @@ fun SegmentedButtonToOrderChamplistComposable(
     sortState: SortState,
     onButtonClick: () -> Unit
 ) {
-    var selectedIndex by remember { mutableIntStateOf(sortState.ordinal) }
-    val list = listOf<String>(
+    val sortOptions = listOf(SortState.OWNPOINTS, SortState.THEIRPOINTS)
+    val list = listOf(
         stringResource(R.string.segment_button_best_pick),
-        stringResource(R.string.segment_button_best_ban),
-        stringResource(R.string.segment_button_name)
+        stringResource(R.string.segment_button_best_ban)
     )
 
     SingleChoiceSegmentedButtonRow(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
     ) {
-        for ((i, state) in SortState.entries.withIndex()) {
+        for ((i, state) in sortOptions.withIndex()) {
             SegmentedButton(
                 shape = SegmentedButtonDefaults.itemShape(
                     index = i,
-                    count = SortState.entries.size
+                    count = sortOptions.size
                 ),
                 onClick = {
-                    selectedIndex = i
                     setSortState(state)
                     onButtonClick()
                 },
-                selected = i == selectedIndex,
+                selected = state == sortState,
                 icon = {},
                 label = {
                     AutoSizeText(

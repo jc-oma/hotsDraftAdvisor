@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FlashOn
@@ -1448,37 +1449,60 @@ fun StitchesTopRecommendationCard(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Button(
-                        onClick = onLockInOwn,
-                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
-                        shape = RoundedCornerShape(6.dp),
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                        modifier = Modifier.height(28.dp)
-                    ) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.Black, modifier = Modifier.size(12.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(id = R.string.stitches_pick),
-                            color = Color.Black,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp
-                        )
-                    }
-                    Button(
-                        onClick = onLockInEnemy,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF)),
-                        shape = RoundedCornerShape(6.dp),
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                        modifier = Modifier.height(28.dp)
-                    ) {
-                        Icon(Icons.Default.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(id = R.string.stitches_enemy),
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 10.sp
-                        )
+                    if (isBanMode) {
+                        Button(
+                            onClick = onLockInOwn,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2229)),
+                            shape = RoundedCornerShape(6.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(28.dp),
+                            border = BorderStroke(1.dp, PrimaryCyan)
+                        ) {
+                            Icon(Icons.Default.Block, contentDescription = "Ban Own", tint = PrimaryCyan, modifier = Modifier.size(16.dp))
+                        }
+                        Button(
+                            onClick = onLockInEnemy,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2229)),
+                            shape = RoundedCornerShape(6.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                            modifier = Modifier.height(28.dp),
+                            border = BorderStroke(1.dp, Color(0xFFA333FF))
+                        ) {
+                            Icon(Icons.Default.Block, contentDescription = "Ban Enemy", tint = Color(0xFFA333FF), modifier = Modifier.size(16.dp))
+                        }
+                    } else {
+                        Button(
+                            onClick = onLockInOwn,
+                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryCyan),
+                            shape = RoundedCornerShape(6.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                            modifier = Modifier.height(28.dp)
+                        ) {
+                            Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Color.Black, modifier = Modifier.size(12.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(id = R.string.stitches_pick),
+                                color = Color.Black,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp
+                            )
+                        }
+                        Button(
+                            onClick = onLockInEnemy,
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF)),
+                            shape = RoundedCornerShape(6.dp),
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                            modifier = Modifier.height(28.dp)
+                        ) {
+                            Icon(Icons.Default.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(id = R.string.stitches_enemy),
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp
+                            )
+                        }
                     }
                 }
             }
@@ -1596,33 +1620,56 @@ fun StitchesAlternativeOptionItem(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(end = 4.dp)
                 )
-                Button(
-                    onClick = onSelectOwn,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2633)),
-                    shape = RoundedCornerShape(6.dp),
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                    modifier = Modifier.height(26.dp)
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.stitches_select),
-                        color = Color.White,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Button(
-                    onClick = onSelectEnemy,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF).copy(alpha = 0.3f)),
-                    shape = RoundedCornerShape(6.dp),
-                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
-                    modifier = Modifier.height(26.dp)
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.stitches_enemy),
-                        color = Color.White,
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                if (isBanMode) {
+                    Button(
+                        onClick = onSelectOwn,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2229)),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp),
+                        border = BorderStroke(1.dp, PrimaryCyan)
+                    ) {
+                        Icon(Icons.Default.Block, contentDescription = "Ban Own", tint = PrimaryCyan, modifier = Modifier.size(14.dp))
+                    }
+                    Button(
+                        onClick = onSelectEnemy,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2229)),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp),
+                        border = BorderStroke(1.dp, Color(0xFFA333FF))
+                    ) {
+                        Icon(Icons.Default.Block, contentDescription = "Ban Enemy", tint = Color(0xFFA333FF), modifier = Modifier.size(14.dp))
+                    }
+                } else {
+                    Button(
+                        onClick = onSelectOwn,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E2633)),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp)
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.stitches_select),
+                            color = Color.White,
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Button(
+                        onClick = onSelectEnemy,
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA333FF).copy(alpha = 0.3f)),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp),
+                        modifier = Modifier.height(26.dp)
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.stitches_enemy),
+                            color = Color.White,
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }

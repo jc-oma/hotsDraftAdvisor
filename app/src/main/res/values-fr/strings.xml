@@ -154,9 +154,8 @@
     <string name="portrait_value_on">Force sur %1$s</string>
     <string name="portrait_it_in_own_team">Convient à votre équipe</string>
     <string name="portrait_good_against_enemy_team">Force contre l\'équipe rouge</string>
-    <string name="segment_button_best_pick">Meilleur choix</string>
-    <string name="segment_button_best_ban">Meilleur ban</string>
-    <string name="segment_button_name">Nom</string>
+    <string name="segment_button_best_pick">Choix</string>
+    <string name="segment_button_best_ban">Ban</string>
     <string name="picked_list_own_team">Équipe bleue</string>
     <string name="picked_list_their_team">Équipe rouge</string>
 

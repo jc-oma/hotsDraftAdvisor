@@ -155,9 +155,8 @@
     <string name="portrait_it_in_own_team">Подходящ за собствения отбор</string>
     <string name="portrait_good_against_enemy_team">Добър срещу противниковия отбор</string>
 
-    <string name="segment_button_best_pick">Най-добър избор</string>
-    <string name="segment_button_best_ban">Най-добра забрана</string>
-    <string name="segment_button_name">Име</string>
+    <string name="segment_button_best_pick">Избор</string>
+    <string name="segment_button_best_ban">Забрана</string>
     <string name="picked_list_own_team">Наш отбор</string>
     <string name="picked_list_their_team">Противников отбор</string>
     <string name="champ_portrait_hint">Натиснете бутоните до %1$s, за да го изберете или забраните.</string>

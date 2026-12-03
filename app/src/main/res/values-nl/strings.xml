@@ -155,9 +155,8 @@
     <string name="portrait_it_in_own_team">Past in Eigen Team</string>
     <string name="portrait_good_against_enemy_team">Goed tegen Team Tegenstander</string>
 
-    <string name="segment_button_best_pick">Beste Keuze</string>
-    <string name="segment_button_best_ban">Beste Ban</string>
-    <string name="segment_button_name">Naam</string>
+    <string name="segment_button_best_pick">Keuze</string>
+    <string name="segment_button_best_ban">Ban</string>
     <string name="picked_list_own_team">Eigen Team</string>
     <string name="picked_list_their_team">Team Tegenstander</string>
     <string name="champ_portrait_hint">Klik op de knoppen naast %1$s om hem te kiezen of te bannen.</string>
