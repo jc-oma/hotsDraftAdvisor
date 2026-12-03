@@ -1,8 +1,5 @@
 package com.jcdevelopment.hotsdraftadviser.composables.segmentedButton
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,17 +11,64 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.jcdevelopment.hotsdraftadviser.R
 import com.jcdevelopment.hotsdraftadviser.SortState
 import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
+
+@Composable
+fun AutoSizeText(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign = TextAlign.Center,
+    maxLines: Int = 1,
+    minFontSize: TextUnit = 8.sp,
+    maxFontSize: TextUnit = 13.sp,
+    style: TextStyle = MaterialTheme.typography.bodySmall
+) {
+    var scaledFontSize by remember(text, maxFontSize) { mutableStateOf(maxFontSize) }
+    var readyToDraw by remember(text, maxFontSize) { mutableStateOf(false) }
+
+    Text(
+        text = text,
+        modifier = modifier.drawWithContent {
+            if (readyToDraw) {
+                drawContent()
+            }
+        },
+        color = color,
+        fontWeight = fontWeight,
+        textAlign = textAlign,
+        maxLines = maxLines,
+        softWrap = false,
+        overflow = TextOverflow.Clip,
+        style = style.copy(fontSize = scaledFontSize),
+        onTextLayout = { textLayoutResult ->
+            if (textLayoutResult.didOverflowWidth || textLayoutResult.didOverflowHeight) {
+                if (scaledFontSize > minFontSize) {
+                    scaledFontSize = (scaledFontSize.value - 0.5f).coerceAtLeast(minFontSize.value).sp
+                } else {
+                    readyToDraw = true
+                }
+            } else {
+                readyToDraw = true
+            }
+        }
+    )
+}
 
 @Composable
 fun StitchesSegmentedButtonToOrderChamplistComposable(
@@ -46,7 +90,7 @@ fun StitchesSegmentedButtonToOrderChamplistComposable(
             val labelText = labels[i]
             val isSelected = i == selectedIndex
             SegmentedButton(
-                modifier = Modifier.heightIn(min = 52.dp),
+                modifier = Modifier.heightIn(min = 40.dp),
                 shape = when (i) {
                     0 -> RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 2.dp, bottomEnd = 2.dp)
                     SortState.entries.size - 1 -> RoundedCornerShape(topStart = 2.dp, bottomStart = 2.dp, topEnd = 4.dp, bottomEnd = 4.dp)
@@ -66,31 +110,13 @@ fun StitchesSegmentedButtonToOrderChamplistComposable(
                     inactiveContentColor = Color.Gray
                 ),
                 label = {
-                    val parts = labelText.trim().split("\\s+".toRegex(), limit = 2)
-                    val line1 = parts.getOrElse(0) { "" }
-                    val line2 = parts.getOrElse(1) { "" }
-
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        Text(
-                            text = line1,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1
-                        )
-                        if (line2.isNotBlank())
-                        Text(
-                            text = line2,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1
-                        )
-                    }
+                    AutoSizeText(
+                        text = labelText,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
+                    )
                 }
             )
         }

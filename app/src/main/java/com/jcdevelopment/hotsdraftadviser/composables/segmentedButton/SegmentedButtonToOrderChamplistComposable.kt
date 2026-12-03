@@ -1,16 +1,17 @@
 package com.jcdevelopment.hotsdraftadviser.composables.segmentedButton
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.jcdevelopment.hotsdraftadviser.SortState
 import com.jcdevelopment.hotsdraftadviser.R
@@ -44,11 +45,14 @@ fun SegmentedButtonToOrderChamplistComposable(
                     onButtonClick()
                 },
                 selected = i == selectedIndex,
+                icon = {},
                 label = {
-                    Text(
+                    AutoSizeText(
                         text = list[i],
-                        maxLines = 1,
-                        overflow = TextOverflow.StartEllipsis
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1
                     )
                 }
             )

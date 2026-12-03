@@ -8,6 +8,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,10 +36,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -57,7 +63,7 @@ import com.jcdevelopment.hotsdraftadviser.Utilitys
 import com.jcdevelopment.hotsdraftadviser.composables.advertisement.MainWindowAdInterstitial
 import com.jcdevelopment.hotsdraftadviser.composables.segmentedButton.StitchesSegmentedButtonToOrderChamplistComposable
 import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
-import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampRoleICVData
+import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAbathur
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataSgtHammer
 import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
 
@@ -72,12 +78,6 @@ fun getShortChampName(fullName: String): String {
     }
 }
 
-fun getHighestTier(icvList: List<ChampRoleICVData>): String {
-    if (icvList.isEmpty()) return "B"
-    val tierRank = mapOf("S" to 5, "A" to 4, "B" to 3, "C" to 2, "D" to 1)
-    val best = icvList.maxByOrNull { tierRank[it.Tier.uppercase()] ?: 0 }
-    return best?.Tier?.uppercase() ?: "B"
-}
 
 fun getShortRoleName(role: String): String {
     return when (role.trim().lowercase()) {
@@ -170,7 +170,7 @@ fun StitchesIcvRolesRow(champ: ChampData) {
                             )
                         }
                         Text(
-                            text = "$roleName (${icv.Tier})",
+                            text = "$roleName (${icv.Tier.uppercase()}-Tier)",
                             color = textColor,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold
@@ -571,6 +571,8 @@ fun StitchesDraftingAssistantMainContent(
 ) {
     val ownPicks by (viewModel?.pickedOwnTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val ownBans by (viewModel?.ownBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val theirsBans by (viewModel?.theirsBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val choosableChamps by (viewModel?.distinctChosableChampList?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val sortState by (viewModel?.sortState?.collectAsState(SortState.OWNPOINTS) ?: remember { mutableStateOf(SortState.OWNPOINTS) })
     val resetCounter by (viewModel?.resetCounter?.collectAsState() ?: remember { mutableStateOf(0) })
@@ -639,7 +641,21 @@ fun StitchesDraftingAssistantMainContent(
             }
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Bans Bar (3 ban slots for each team, clickable to remove ban)
+        StitchesBansSummaryBar(
+            ownBans = ownBans,
+            enemyBans = theirsBans,
+            onRemoveOwnBan = { index ->
+                viewModel?.removeBan(index, TeamSide.BANNEDOWN)
+            },
+            onRemoveEnemyBan = { index ->
+                viewModel?.removeBan(index, TeamSide.BANNEDTHEIR)
+            }
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
 
         // Stats Summary Bar (Dynamic calculation from output.json data)
         StitchesStatsSummaryBar(
@@ -687,11 +703,23 @@ fun StitchesDraftingAssistantMainContent(
                         theirPicks = theirPicks,
                         onLockInOwn = {
                             val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
-                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                            if (idx != -1) {
+                                if (sortState == SortState.THEIRPOINTS) {
+                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                } else {
+                                    viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                }
+                            }
                         },
                         onLockInEnemy = {
                             val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
-                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                            if (idx != -1) {
+                                if (sortState == SortState.THEIRPOINTS) {
+                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                } else {
+                                    viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                }
+                            }
                         },
                         onToggleFavorite = {
                             viewModel?.toggleFavoriteStatus(topPick.ChampName)
@@ -716,11 +744,23 @@ fun StitchesDraftingAssistantMainContent(
                         sortState = sortState,
                         onSelectOwn = {
                             val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
-                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                            if (idx != -1) {
+                                if (sortState == SortState.THEIRPOINTS) {
+                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                } else {
+                                    viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                }
+                            }
                         },
                         onSelectEnemy = {
                             val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
-                            if (idx != -1) viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                            if (idx != -1) {
+                                if (sortState == SortState.THEIRPOINTS) {
+                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                } else {
+                                    viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                }
+                            }
                         },
                         onToggleFavorite = {
                             viewModel?.toggleFavoriteStatus(champ.ChampName)
@@ -791,7 +831,7 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(72.dp)
+            .height(64.dp)
             .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
             .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
             .clip(RoundedCornerShape(12.dp))
@@ -816,12 +856,6 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text(
-                    text = stringResource(id = R.string.stitches_current_map),
-                    color = PrimaryCyan,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
-                )
                 Text(
                     text = stringResource(id = stringRes).uppercase(),
                     color = Color.White,
@@ -989,6 +1023,198 @@ fun StitchesTeamSlotItem(champ: ChampData?, isOwn: Boolean, onClick: () -> Unit)
 }
 
 @Composable
+fun StitchesBanProhibitionIcon(
+    modifier: Modifier = Modifier,
+    tint: Color = Color(0xFFFF5252)
+) {
+    Canvas(modifier = modifier) {
+        val radius = size.minDimension / 2f
+        val strokeWidth = (size.minDimension * 0.12f).coerceAtLeast(1.5f)
+        val center = Offset(size.width / 2f, size.height / 2f)
+
+        drawCircle(
+            color = tint,
+            radius = radius - strokeWidth / 2f,
+            center = center,
+            style = Stroke(width = strokeWidth)
+        )
+
+        val inset = strokeWidth / 2f
+        val angle = Math.toRadians(45.0)
+        val dx = ((radius - inset) * Math.cos(angle)).toFloat()
+        val dy = ((radius - inset) * Math.sin(angle)).toFloat()
+
+        drawLine(
+            color = tint,
+            start = Offset(center.x - dx, center.y - dy),
+            end = Offset(center.x + dx, center.y + dy),
+            strokeWidth = strokeWidth
+        )
+    }
+}
+
+@Composable
+fun StitchesBanSlotItem(
+    champ: ChampData?,
+    isOwn: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val accentColor = if (isOwn) PrimaryCyan else Color(0xFFA333FF)
+
+    Box(
+        modifier = modifier
+            .size(36.dp)
+            .then(
+                if (champ != null) {
+                    Modifier
+                        .background(Color(0xFF1E2633), shape = RoundedCornerShape(6.dp))
+                        .border(1.dp, accentColor.copy(alpha = 0.6f), shape = RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable(onClick = onClick)
+                } else {
+                    Modifier
+                        .drawWithContent {
+                            drawContent()
+                            val strokeWidthPx = 1.dp.toPx()
+                            val cornerRadiusPx = 6.dp.toPx()
+                            drawRoundRect(
+                                color = accentColor.copy(alpha = 0.4f),
+                                style = Stroke(
+                                    width = strokeWidthPx,
+                                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f)
+                                ),
+                                cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
+                            )
+                        }
+                        .background(Color(0xFF141A23), shape = RoundedCornerShape(6.dp))
+                        .clip(RoundedCornerShape(6.dp))
+                }
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        if (champ != null) {
+            val bannedImgRes = Utilitys.mapChampNameToBannedPortraitDrawable(champ.ChampName)
+            val fallbackImgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+            val imgRes = bannedImgRes ?: fallbackImgRes
+
+            if (imgRes != null) {
+                Image(
+                    painter = painterResource(id = imgRes),
+                    contentDescription = champ.localName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = 0.35f))
+                )
+            } else {
+                Text(
+                    text = getShortChampName(champ.localName),
+                    color = Color.White,
+                    fontSize = 8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            StitchesBanProhibitionIcon(
+                modifier = Modifier.size(16.dp),
+                tint = accentColor
+            )
+        } else {
+            Text(
+                text = "-",
+                color = accentColor.copy(alpha = 0.5f),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+@Composable
+fun StitchesBansSummaryBar(
+    ownBans: List<ChampData>,
+    enemyBans: List<ChampData>,
+    onRemoveOwnBan: (Int) -> Unit,
+    onRemoveEnemyBan: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
+            .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+            .padding(horizontal = 10.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Your Team Bans
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(4.dp)
+                        .height(16.dp)
+                        .background(PrimaryCyan, shape = RoundedCornerShape(2.dp))
+                )
+                Spacer(modifier = Modifier.width(2.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (i in 0 until 3) {
+                        val banChamp = ownBans.getOrNull(i)
+                        StitchesBanSlotItem(
+                            champ = banChamp,
+                            isOwn = true,
+                            onClick = {
+                                if (banChamp != null) {
+                                    onRemoveOwnBan(i)
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+
+            // Enemy Team Bans
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    for (i in 0 until 3) {
+                        val banChamp = enemyBans.getOrNull(i)
+                        StitchesBanSlotItem(
+                            champ = banChamp,
+                            isOwn = false,
+                            onClick = {
+                                if (banChamp != null) {
+                                    onRemoveEnemyBan(i)
+                                }
+                            }
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(2.dp))
+                Box(
+                    modifier = Modifier
+                        .width(4.dp)
+                        .height(16.dp)
+                        .background(Color(0xFFA333FF), shape = RoundedCornerShape(2.dp))
+                )
+            }
+        }
+    }
+}
+
+@Composable
 fun StitchesStatsSummaryBar(
     synergyText: String,
     counterText: String,
@@ -1029,7 +1255,6 @@ fun StitchesTopRecommendationCard(
     onToggleFavorite: () -> Unit
 ) {
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
-    val highestTier = getHighestTier(champ.ChampRoleICV)
 
     val isBanMode = sortState == SortState.THEIRPOINTS
     val baseScore = if (isBanMode) champ.scoreTheir else champ.scoreOwn
@@ -1073,7 +1298,7 @@ fun StitchesTopRecommendationCard(
                     modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Portrait with Tier tag & Favorite Button
+                    // Portrait with Favorite Button
                     Box(
                         modifier = Modifier
                             .size(72.dp)
@@ -1108,22 +1333,6 @@ fun StitchesTopRecommendationCard(
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f, fill = false)
                             )
-                            Surface(
-                                color = when (highestTier) {
-                                    "S" -> Color(0xFFFFD700)
-                                    "A" -> Color(0xFFA333FF)
-                                    else -> Color(0xFF5AC8FA)
-                                },
-                                shape = RoundedCornerShape(4.dp)
-                            ) {
-                                Text(
-                                    text = "$highestTier-TIER",
-                                    color = if (highestTier == "S") Color.Black else Color.White,
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
-                                )
-                            }
                             IconButton(
                                 onClick = onToggleFavorite,
                                 modifier = Modifier.size(24.dp)
@@ -1286,7 +1495,6 @@ fun StitchesAlternativeOptionItem(
     onToggleFavorite: () -> Unit
 ) {
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
-    val highestTier = getHighestTier(champ.ChampRoleICV)
 
     val isBanMode = sortState == SortState.THEIRPOINTS
     val baseScore = if (isBanMode) champ.scoreTheir else champ.scoreOwn
@@ -1347,22 +1555,6 @@ fun StitchesAlternativeOptionItem(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
                         )
-                        Surface(
-                            color = when (highestTier) {
-                                "S" -> Color(0xFFFFD700)
-                                "A" -> Color(0xFFA333FF)
-                                else -> Color(0xFF5AC8FA)
-                            },
-                            shape = RoundedCornerShape(3.dp)
-                        ) {
-                            Text(
-                                text = "$highestTier-TIER",
-                                color = if (highestTier == "S") Color.Black else Color.White,
-                                fontSize = 8.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 2.dp, vertical = 1.dp)
-                            )
-                        }
                         IconButton(
                             onClick = onToggleFavorite,
                             modifier = Modifier.size(20.dp)
@@ -1459,6 +1651,19 @@ private fun StitchesStatsSummaryBarPreview() {
             synergyText = "75%",
             counterText = "60%",
             advantageText = "+15%"
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF0B0E14)
+@Composable
+private fun StitchesBansSummaryBarPreview() {
+    Box(modifier = Modifier.padding(16.dp)) {
+        StitchesBansSummaryBar(
+            ownBans = listOf(exampleChampDataSgtHammer),
+            enemyBans = listOf(exampleChampDataAbathur),
+            onRemoveOwnBan = { _ -> },
+            onRemoveEnemyBan = { _ -> }
         )
     }
 }

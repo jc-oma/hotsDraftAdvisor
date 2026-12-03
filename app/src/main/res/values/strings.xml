@@ -195,4 +195,6 @@
     <string name="stitches_wr_below_avg">Below Avg</string>
     <string name="stitches_wr_low">Low</string>
     <string name="stitches_search_champ">Search for a champion...</string>
+    <string name="stitches_bans" translatable="false">BANS</string>
+    <string name="stitches_banned" translatable="false">BANNED</string>
 </resources>
