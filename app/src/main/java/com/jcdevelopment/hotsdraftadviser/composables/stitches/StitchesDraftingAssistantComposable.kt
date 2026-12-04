@@ -1,11 +1,14 @@
 package com.jcdevelopment.hotsdraftadviser.composables.stitches
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
@@ -481,37 +484,47 @@ fun StitchesSearchAndFilterRowForChampsSmall(
     updateChampSearchQuery: (String) -> Unit,
     toggleFavFilter: () -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = searchQueryOwnTChamps,
-            onValueChange = updateChampSearchQuery,
-            placeholder = { Text(stringResource(id = R.string.stitches_search_champ), color = Color.Gray, fontSize = 13.sp) },
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = PrimaryCyan,
-                unfocusedBorderColor = Color(0xFF1E2633),
-                focusedContainerColor = Color(0xFF141A23),
-                unfocusedContainerColor = Color(0xFF141A23),
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White
-            ),
-            singleLine = true,
-            trailingIcon = {
-                if (searchQueryOwnTChamps.isNotEmpty()) {
-                    IconButton(onClick = { updateChampSearchQuery("") }) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = "Clear search",
-                            tint = Color.Gray,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            }
-        )
+    var isSearchVisible by remember { mutableStateOf(searchQueryOwnTChamps.isNotEmpty()) }
 
-        Spacer(modifier = Modifier.height(8.dp))
+    Column(modifier = Modifier.fillMaxWidth()) {
+        AnimatedVisibility(
+            visible = isSearchVisible,
+            enter = expandVertically(animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)),
+            exit = shrinkVertically(animationSpec = tween(300)) + fadeOut(animationSpec = tween(300))
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                OutlinedTextField(
+                    value = searchQueryOwnTChamps,
+                    onValueChange = updateChampSearchQuery,
+                    placeholder = { Text(stringResource(id = R.string.stitches_search_champ), color = Color.Gray, fontSize = 13.sp) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(10.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryCyan,
+                        unfocusedBorderColor = Color(0xFF1E2633),
+                        focusedContainerColor = Color(0xFF141A23),
+                        unfocusedContainerColor = Color(0xFF141A23),
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White
+                    ),
+                    singleLine = true,
+                    trailingIcon = {
+                        if (searchQueryOwnTChamps.isNotEmpty()) {
+                            IconButton(onClick = { updateChampSearchQuery("") }) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Clear search",
+                                    tint = Color.Gray,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+                    }
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -586,6 +599,36 @@ fun StitchesSearchAndFilterRowForChampsSmall(
                     selected = favSelected,
                     borderColor = Color(0xFF1E2633),
                     selectedBorderColor = Color(0xFFA333FF)
+                )
+            )
+
+            val searchSelected = isSearchVisible || searchQueryOwnTChamps.isNotEmpty()
+            FilterChip(
+                selected = searchSelected,
+                onClick = { isSearchVisible = !isSearchVisible },
+                label = {},
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search",
+                        modifier = Modifier.size(16.dp),
+                        tint = if (searchSelected) Color.Black else Color.LightGray
+                    )
+                },
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = Color(0xFF141A23),
+                    selectedContainerColor = PrimaryCyan,
+                    selectedLabelColor = Color.Black
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(36.dp),
+                shape = RoundedCornerShape(8.dp),
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = searchSelected,
+                    borderColor = Color(0xFF1E2633),
+                    selectedBorderColor = PrimaryCyan
                 )
             )
         }
