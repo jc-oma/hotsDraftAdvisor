@@ -15,8 +15,8 @@ android {
         applicationId = "com.jcdevelopment.hotsdraftadviser"
         minSdk = 26
         targetSdk = 37
-        versionCode = 34
-        versionName = "2.0.0"
+        versionCode = 36
+        versionName = "2.0.2"
         vectorDrawables.useSupportLibrary = true
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

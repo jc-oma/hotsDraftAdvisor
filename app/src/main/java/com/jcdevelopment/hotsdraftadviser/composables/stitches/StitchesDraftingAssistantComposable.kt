@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -96,10 +98,12 @@ fun StitchesWinRateArrowIndicator(
     val numStr = winRateStr.replace("%", "").trim()
     val wr = numStr.toFloatOrNull() ?: 50.0f
 
-    val icon = when {
-        wr >= 49.9f -> Icons.Default.ArrowUpward
-        else -> Icons.Default.ArrowDownward
-    }
+    val minWr = 40.0f
+    val maxWr = 60.0f
+    val clampedWr = wr.coerceIn(minWr, maxWr)
+    val fraction = (clampedWr - minWr) / (maxWr - minWr)
+    val rotation = (1f - fraction) * 180f
+
     val color = when {
         wr >= 57.1f -> Color(0xFF81C784)
         wr >= 53.5f -> Color(0xFF00E5FF)
@@ -109,10 +113,12 @@ fun StitchesWinRateArrowIndicator(
     }
 
     Icon(
-        imageVector = icon,
+        imageVector = Icons.Default.ArrowUpward,
         contentDescription = "Win Rate Trend",
         tint = color,
-        modifier = modifier.size(18.dp)
+        modifier = modifier
+            .size(18.dp)
+            .graphicsLayer(rotationZ = rotation)
     )
 }
 
@@ -230,13 +236,36 @@ fun StitchesMapSelectionScreen(
                 bottom = 16.dp
             )
     ) {
-        Text(
-            text = stringResource(id = R.string.stitches_select_battleground),
-            color = PrimaryCyan,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(
+                            PrimaryCyan.copy(alpha = 0.25f),
+                            Color.Transparent
+                        )
+                    ),
+                    shape = RoundedCornerShape(8.dp)
+                )
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(10.dp)
+                    .background(PrimaryCyan, shape = RoundedCornerShape(percent = 50))
+            )
+            Text(
+                text = stringResource(id = R.string.stitches_select_battleground),
+                color = PrimaryCyan,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedTextField(
             value = searchQuery,
