@@ -54,6 +54,8 @@ import com.jcdevelopment.hotsdraftadviser.dataStore.GameSettingLanguageEnum
 fun VideoStreamComposable(
     viewModel: VideoStreamViewModel = viewModel(),
     toggleStreaming: () -> Unit = {},
+    isCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onRecognizedOwnTeamPicks: (List<List<String>>) -> Unit = {},
     onRecognizedTheirTeamPicks: (List<List<String>>) -> Unit = {},
     onRecognizedMapsText: (List<String>) -> Unit = {},
@@ -104,6 +106,8 @@ fun VideoStreamComposable(
             toggleStreaming()
             viewModel.stopStreaming()
         },
+        isCollapsed = isCollapsed,
+        onToggleCollapse = onToggleCollapse,
         onBrightnessChanged = { viewModel.onBrightnessChanged(it) },
         onContrastChanged = { viewModel.onContrastChanged(it) },
         currentLanguage = currentLanguage,
@@ -134,6 +138,8 @@ fun VideoStreamComposable(
     stopStreaming: () -> Unit,
     startStreaming: () -> Unit,
     toggleStreaming: () -> Unit = {},
+    isCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onBrightnessChanged: (Float) -> Unit = {},
     onContrastChanged: (Float) -> Unit = {},
     onThresholdChanged: (Float) -> Unit = {},
@@ -219,20 +225,16 @@ fun VideoStreamComposable(
         }
     }
 
-    val isCollapsed = remember { mutableStateOf(false) }
-    val boxModifier = if (isCollapsed.value) {
+    val boxModifier = if (isCollapsed) {
         Modifier
             .fillMaxWidth()
             .layout { measurable, constraints ->
                 // 1. Messe das Composable mit den gegebenen Constraints.
-                // Es wird intern seine volle Größe berechnen.
                 val placeable = measurable.measure(constraints)
 
                 // 2. Platziere das Composable im Layout, aber gib ihm eine Höhe von 0.
                 // Es wird platziert (und ist daher aktiv), nimmt aber keinen vertikalen Platz ein.
                 layout(placeable.width, 0) {
-                    // Platziere den Inhalt an der Position (0, 0) relativ zu seinem neuen leeren Raum.
-                    // Das ist wichtig, damit die View weiterhin existiert.
                     placeable.placeRelative(0, 0)
                 }
             }
@@ -251,10 +253,12 @@ fun VideoStreamComposable(
             verticalArrangement = Arrangement.Center
         ) {
 
-            Spacer(modifier = Modifier.height(48.dp))
-            Row(horizontalArrangement = Arrangement.Center) {
-                Text("Currently in ${currentLanguage.displayName} Streaming Mode")
-                Spacer(modifier = Modifier.width(8.dp))
+            if (!isCollapsed) {
+                Spacer(modifier = Modifier.height(48.dp))
+                Row(horizontalArrangement = Arrangement.Center) {
+                    Text("Currently in ${currentLanguage.displayName} Streaming Mode")
+                    Spacer(modifier = Modifier.width(8.dp))
+                }
             }
             // PlayerView einbetten
             Box(
@@ -315,45 +319,45 @@ fun VideoStreamComposable(
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            if (!isCollapsed) {
+                Spacer(modifier = Modifier.height(10.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Spacer(modifier = Modifier.weight(0.1f))
-                Icon(
-                    imageVector = if (!isCollapsed.value) Icons.Default.ArrowDropUp else Icons.Default.ArrowDropDown,
-                    contentDescription = "Description of your image",
-                    modifier = Modifier
-                        .clickable(
-                            onClick = { isCollapsed.value = !isCollapsed.value }
-                        )
-                        .weight(0.4f),
-                )
-                Spacer(modifier = Modifier.weight(0.05f))
-                Button(
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        toggleStreaming()
-                    }) {
-                    Text(
-                        text = "Manual Mode",
-                        textAlign = TextAlign.Center
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Spacer(modifier = Modifier.weight(0.1f))
+                    Icon(
+                        imageVector = Icons.Default.ArrowDropUp,
+                        contentDescription = "Collapse stream",
+                        modifier = Modifier
+                            .clickable(onClick = onToggleCollapse)
+                            .weight(0.4f),
                     )
+                    Spacer(modifier = Modifier.weight(0.05f))
+                    Button(
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            toggleStreaming()
+                        }) {
+                        Text(
+                            text = "Manual Mode",
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    Spacer(modifier = Modifier.weight(0.1f))
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = "Settings",
+                        modifier = Modifier
+                            .weight(0.4f)
+                            .clickable {
+                                isSettingsExpanded = !isSettingsExpanded
+                            },
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.weight(0.1f))
                 }
-                Spacer(modifier = Modifier.weight(0.1f))
-                Icon(
-                    imageVector = Icons.Default.Tune,
-                    contentDescription = "Settings",
-                    modifier = Modifier
-                        .weight(0.4f)
-                        .clickable {
-                            isSettingsExpanded = !isSettingsExpanded
-                        },
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.weight(0.1f))
             }
 
             //TODO Debug Error if necessary

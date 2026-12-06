@@ -2,6 +2,11 @@ package com.jcdevelopment.hotsdraftadviser.composables.stitches
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -22,6 +27,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -32,6 +38,8 @@ import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
@@ -209,10 +217,14 @@ fun StitchesDraftingAssistantScreen(
     val isDisclaymerShown by (viewModel?.isDisclaymerShown?.collectAsState() ?: remember { mutableStateOf(false) })
     val isTutorialShown by (viewModel?.isTutorialShown?.collectAsState() ?: remember { mutableStateOf(false) })
 
+    var isStreamCollapsed by remember { mutableStateOf(false) }
+
     Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0B0E14))) {
         Column(modifier = Modifier.fillMaxSize()) {
             if (isStreamingEnabled) {
                 VideoStreamComposable(
+                    isCollapsed = isStreamCollapsed,
+                    onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
                     onRecognizedOwnTeamPicks = { champList ->
                         viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
                     },
@@ -241,6 +253,8 @@ fun StitchesDraftingAssistantScreen(
                     StitchesMapSelectionScreen(
                         viewModel = viewModel,
                         isStreamingEnabled = isStreamingEnabled,
+                        isStreamCollapsed = isStreamCollapsed,
+                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
                         onToggleStreaming = { viewModel?.toggleStreaming() },
                         isListMode = isListMode,
                         onToggleListMode = { viewModel?.toggleListMode() },
@@ -256,6 +270,8 @@ fun StitchesDraftingAssistantScreen(
                         onBackClick = onBackClick,
                         onResetClick = onResetClick,
                         isStreamingEnabled = isStreamingEnabled,
+                        isStreamCollapsed = isStreamCollapsed,
+                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
                         onToggleStreaming = { viewModel?.toggleStreaming() },
                         isListMode = isListMode,
                         onToggleListMode = { viewModel?.toggleListMode() },
@@ -291,6 +307,8 @@ fun StitchesDraftingAssistantScreen(
 fun StitchesMapSelectionScreen(
     viewModel: MainActivityViewModel? = null,
     isStreamingEnabled: Boolean = false,
+    isStreamCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onToggleStreaming: () -> Unit = {},
     isListMode: Boolean = false,
     onToggleListMode: () -> Unit = {},
@@ -317,6 +335,8 @@ fun StitchesMapSelectionScreen(
             onBackClick = {},
             onRefreshClick = {},
             isStreamingEnabled = isStreamingEnabled,
+            isStreamCollapsed = isStreamCollapsed,
+            onToggleCollapse = onToggleCollapse,
             onToggleStreaming = onToggleStreaming,
             isListMode = isListMode,
             onToggleListMode = onToggleListMode,
@@ -700,6 +720,8 @@ fun StitchesDraftingAssistantMainContent(
     onBackClick: () -> Unit,
     onResetClick: () -> Unit,
     isStreamingEnabled: Boolean = false,
+    isStreamCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onToggleStreaming: () -> Unit = {},
     isListMode: Boolean = false,
     onToggleListMode: () -> Unit = {},
@@ -754,6 +776,8 @@ fun StitchesDraftingAssistantMainContent(
                     }
                 },
                 isStreamingEnabled = isStreamingEnabled,
+                isStreamCollapsed = isStreamCollapsed,
+                onToggleCollapse = onToggleCollapse,
                 onToggleStreaming = onToggleStreaming,
                 isListMode = isListMode,
                 onToggleListMode = onToggleListMode,
@@ -938,6 +962,8 @@ fun StitchesTopHeaderBar(
     onBackClick: () -> Unit = {},
     onRefreshClick: () -> Unit = {},
     isStreamingEnabled: Boolean = false,
+    isStreamCollapsed: Boolean = false,
+    onToggleCollapse: () -> Unit = {},
     onToggleStreaming: () -> Unit = {},
     isListMode: Boolean = false,
     onToggleListMode: () -> Unit = {},
@@ -953,14 +979,68 @@ fun StitchesTopHeaderBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.weight(1f)
+        ) {
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = stringResource(id = R.string.stitches_drafting_assistant),
                 color = PrimaryCyan,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
+
+            if (isStreamingEnabled) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(Color(0xFF1E2633))
+                        .clickable { onToggleCollapse() }
+                        .padding(horizontal = 6.dp, vertical = 3.dp)
+                ) {
+                    val infiniteTransition = rememberInfiniteTransition(label = "RedDotPulse")
+                    val pulseAlpha by infiniteTransition.animateFloat(
+                        initialValue = 0.2f,
+                        targetValue = 1.0f,
+                        animationSpec = infiniteRepeatable(
+                            animation = tween(durationMillis = 900, easing = LinearEasing),
+                            repeatMode = RepeatMode.Reverse
+                        ),
+                        label = "pulseAlpha"
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .graphicsLayer { alpha = pulseAlpha }
+                            .background(Color.Red, shape = CircleShape)
+                            .border(0.5.dp, Color(0xFFFF8A8A), shape = CircleShape)
+                    )
+
+                    Spacer(modifier = Modifier.width(4.dp))
+
+                    Text(
+                        text = "LIVE",
+                        color = Color.Red,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Spacer(modifier = Modifier.width(2.dp))
+
+                    Icon(
+                        imageVector = if (isStreamCollapsed) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
+                        contentDescription = if (isStreamCollapsed) "Expand" else "Collapse",
+                        tint = Color.White,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+            }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box {
