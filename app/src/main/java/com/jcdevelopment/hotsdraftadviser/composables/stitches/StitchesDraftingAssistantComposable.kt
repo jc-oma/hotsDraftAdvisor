@@ -36,8 +36,12 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import com.jcdevelopment.hotsdraftadviser.composables.menus.DisclaimerComposable
+import com.jcdevelopment.hotsdraftadviser.composables.menus.tutorial.TutorialCarouselComposable
+import com.jcdevelopment.hotsdraftadviser.composables.videostream.VideoStreamComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -199,31 +203,101 @@ fun StitchesDraftingAssistantScreen(
     onResetClick: () -> Unit = {}
 ) {
     val choosenMap by (viewModel?.choosenMap?.collectAsState() ?: remember { mutableStateOf("") })
+    val isStreamingEnabled by (viewModel?.isStreamingEnabled?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isListMode by (viewModel?.isListMode?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isStarRatingMode by (viewModel?.isStarRatingMode?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isDisclaymerShown by (viewModel?.isDisclaymerShown?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isTutorialShown by (viewModel?.isTutorialShown?.collectAsState() ?: remember { mutableStateOf(false) })
 
-    AnimatedContent(
-        targetState = choosenMap.isEmpty(),
-        transitionSpec = {
-            fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
-                    fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
-        },
-        label = "MapTransition"
-    ) { isMapEmpty ->
-        if (isMapEmpty) {
-            StitchesMapSelectionScreen(viewModel = viewModel)
-        } else {
-            StitchesDraftingAssistantMainContent(
-                viewModel = viewModel,
-                choosenMap = choosenMap,
-                onBackClick = onBackClick,
-                onResetClick = onResetClick
-            )
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0B0E14))) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            if (isStreamingEnabled) {
+                VideoStreamComposable(
+                    onRecognizedOwnTeamPicks = { champList ->
+                        viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                    },
+                    onRecognizedTheirTeamPicks = { champList ->
+                        viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                    },
+                    onRecognizedMapsText = { mapList ->
+                        if (mapList.isNotEmpty()) {
+                            viewModel?.setChosenMapByTextRecognition(mapList.first())
+                        }
+                    },
+                    toggleStreaming = { viewModel?.toggleStreaming() },
+                    onLanguageChanged = { viewModel?.setLanguage(it) }
+                )
+            }
+
+            AnimatedContent(
+                targetState = choosenMap.isEmpty(),
+                transitionSpec = {
+                    fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
+                            fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
+                },
+                label = "MapTransition"
+            ) { isMapEmpty ->
+                if (isMapEmpty) {
+                    StitchesMapSelectionScreen(
+                        viewModel = viewModel,
+                        isStreamingEnabled = isStreamingEnabled,
+                        onToggleStreaming = { viewModel?.toggleStreaming() },
+                        isListMode = isListMode,
+                        onToggleListMode = { viewModel?.toggleListMode() },
+                        isStarRatingMode = isStarRatingMode,
+                        onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                        onTutorial = { viewModel?.toggleTutorial() },
+                        onDisclaimer = { viewModel?.toggleDisclaymer() }
+                    )
+                } else {
+                    StitchesDraftingAssistantMainContent(
+                        viewModel = viewModel,
+                        choosenMap = choosenMap,
+                        onBackClick = onBackClick,
+                        onResetClick = onResetClick,
+                        isStreamingEnabled = isStreamingEnabled,
+                        onToggleStreaming = { viewModel?.toggleStreaming() },
+                        isListMode = isListMode,
+                        onToggleListMode = { viewModel?.toggleListMode() },
+                        isStarRatingMode = isStarRatingMode,
+                        onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                        onTutorial = { viewModel?.toggleTutorial() },
+                        onDisclaimer = { viewModel?.toggleDisclaymer() }
+                    )
+                }
+            }
+        }
+
+        if (isDisclaymerShown) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.height(48.dp))
+                DisclaimerComposable(onClose = { viewModel?.toggleDisclaymer() })
+            }
+        }
+
+        if (isTutorialShown) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.height(48.dp))
+                TutorialCarouselComposable(
+                    modifier = Modifier.fillMaxSize(),
+                    onClose = { viewModel?.toggleTutorial() }
+                )
+            }
         }
     }
 }
 
 @Composable
 fun StitchesMapSelectionScreen(
-    viewModel: MainActivityViewModel? = null
+    viewModel: MainActivityViewModel? = null,
+    isStreamingEnabled: Boolean = false,
+    onToggleStreaming: () -> Unit = {},
+    isListMode: Boolean = false,
+    onToggleListMode: () -> Unit = {},
+    isStarRatingMode: Boolean = false,
+    onToggleStarRating: () -> Unit = {},
+    onTutorial: () -> Unit = {},
+    onDisclaimer: () -> Unit = {}
 ) {
     val maps by (viewModel?.filteredMaps?.collectAsState(emptyList()) ?: remember { mutableStateOf(emptyList()) })
     val searchQuery by (viewModel?.filterMapsString?.collectAsState() ?: remember { mutableStateOf("") })
@@ -239,34 +313,18 @@ fun StitchesMapSelectionScreen(
                 bottom = 16.dp
             )
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.horizontalGradient(
-                        colors = listOf(
-                            PrimaryCyan.copy(alpha = 0.25f),
-                            Color.Transparent
-                        )
-                    ),
-                    shape = RoundedCornerShape(8.dp)
-                )
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(10.dp)
-                    .background(PrimaryCyan, shape = RoundedCornerShape(percent = 50))
-            )
-            Text(
-                text = stringResource(id = R.string.stitches_select_battleground),
-                color = PrimaryCyan,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
+        StitchesTopHeaderBar(
+            onBackClick = {},
+            onRefreshClick = {},
+            isStreamingEnabled = isStreamingEnabled,
+            onToggleStreaming = onToggleStreaming,
+            isListMode = isListMode,
+            onToggleListMode = onToggleListMode,
+            isStarRatingMode = isStarRatingMode,
+            onToggleStarRating = onToggleStarRating,
+            onTutorial = onTutorial,
+            onDisclaimer = onDisclaimer
+        )
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -640,7 +698,15 @@ fun StitchesDraftingAssistantMainContent(
     viewModel: MainActivityViewModel? = null,
     choosenMap: String,
     onBackClick: () -> Unit,
-    onResetClick: () -> Unit
+    onResetClick: () -> Unit,
+    isStreamingEnabled: Boolean = false,
+    onToggleStreaming: () -> Unit = {},
+    isListMode: Boolean = false,
+    onToggleListMode: () -> Unit = {},
+    isStarRatingMode: Boolean = false,
+    onToggleStarRating: () -> Unit = {},
+    onTutorial: () -> Unit = {},
+    onDisclaimer: () -> Unit = {}
 ) {
     val ownPicks by (viewModel?.pickedOwnTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
@@ -686,7 +752,15 @@ fun StitchesDraftingAssistantMainContent(
                     if (resetCounter > freeResetCount && resetCounter % adPeriod == 0) {
                         showAd()
                     }
-                }
+                },
+                isStreamingEnabled = isStreamingEnabled,
+                onToggleStreaming = onToggleStreaming,
+                isListMode = isListMode,
+                onToggleListMode = onToggleListMode,
+                isStarRatingMode = isStarRatingMode,
+                onToggleStarRating = onToggleStarRating,
+                onTutorial = onTutorial,
+                onDisclaimer = onDisclaimer
             )
         }
 
@@ -861,9 +935,19 @@ fun StitchesAiTacticalPicksSection(
 
 @Composable
 fun StitchesTopHeaderBar(
-    onBackClick: () -> Unit,
-    onRefreshClick: () -> Unit
+    onBackClick: () -> Unit = {},
+    onRefreshClick: () -> Unit = {},
+    isStreamingEnabled: Boolean = false,
+    onToggleStreaming: () -> Unit = {},
+    isListMode: Boolean = false,
+    onToggleListMode: () -> Unit = {},
+    isStarRatingMode: Boolean = false,
+    onToggleStarRating: () -> Unit = {},
+    onTutorial: () -> Unit = {},
+    onDisclaimer: () -> Unit = {}
 ) {
+    var expandedSettings by remember { mutableStateOf(false) }
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -879,13 +963,86 @@ fun StitchesTopHeaderBar(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = stringResource(id = R.string.stitches_nexus),
-                color = Color.White,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(end = 8.dp)
-            )
+            Box {
+                IconButton(onClick = { expandedSettings = !expandedSettings }) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = "Settings",
+                        tint = Color.White
+                    )
+                }
+                DropdownMenu(
+                    expanded = expandedSettings,
+                    onDismissRequest = { expandedSettings = false }
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.main_acitivity_menu_streaming_mode),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Switch(
+                                    checked = isStreamingEnabled,
+                                    onCheckedChange = {
+                                        onToggleStreaming()
+                                        expandedSettings = false
+                                    }
+                                )
+                            }
+                        },
+                        onClick = {
+                            onToggleStreaming()
+                            expandedSettings = false
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = if (isStarRatingMode) stringResource(R.string.main_acitivity_menu_number_rating) else stringResource(R.string.main_acitivity_menu_starrating),
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Switch(
+                                    checked = isStarRatingMode,
+                                    onCheckedChange = {
+                                        onToggleStarRating()
+                                        expandedSettings = false
+                                    }
+                                )
+                            }
+                        },
+                        onClick = {
+                            onToggleStarRating()
+                            expandedSettings = false
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.main_acitivity_menu_tutorial)) },
+                        onClick = {
+                            onTutorial()
+                            expandedSettings = false
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.main_acitivity_menu_disclaimer)) },
+                        onClick = {
+                            onDisclaimer()
+                            expandedSettings = false
+                        }
+                    )
+                }
+            }
             IconButton(onClick = onRefreshClick) {
                 Icon(Icons.Default.Refresh, contentDescription = "Reset", tint = Color.White)
             }
@@ -949,6 +1106,16 @@ fun StitchesMapCard(mapName: String, onMapClick: () -> Unit) {
     }
 }
 
+fun getChampForSlot(teamPicks: List<ChampData>, slotIndex: Int): ChampData? {
+    val targetPickPos = slotIndex + 1
+    val hasPositionedPicks = teamPicks.any { it.pickPos in 1..5 }
+    return if (hasPositionedPicks) {
+        teamPicks.firstOrNull { it.pickPos == targetPickPos }
+    } else {
+        teamPicks.getOrNull(slotIndex)
+    }
+}
+
 @Composable
 fun StitchesTeamSelectionRow(
     ownTeamPicks: List<ChampData>,
@@ -992,14 +1159,17 @@ fun StitchesTeamSelectionRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     for (i in 0 until 5) {
-                        val pick = ownTeamPicks.getOrNull(i)
+                        val pick = getChampForSlot(ownTeamPicks, i)
                         Box(modifier = Modifier.weight(1f)) {
                             StitchesTeamSlotItem(
                                 champ = pick,
                                 isOwn = true,
                                 onClick = {
                                     if (pick != null) {
-                                        onRemoveOwnPick(i)
+                                        val idx = ownTeamPicks.indexOf(pick)
+                                        if (idx != -1) {
+                                            onRemoveOwnPick(idx)
+                                        }
                                     }
                                 }
                             )
@@ -1041,14 +1211,17 @@ fun StitchesTeamSelectionRow(
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     for (i in 0 until 5) {
-                        val pick = enemyTeamPicks.getOrNull(i)
+                        val pick = getChampForSlot(enemyTeamPicks, i)
                         Box(modifier = Modifier.weight(1f)) {
                             StitchesTeamSlotItem(
                                 champ = pick,
                                 isOwn = false,
                                 onClick = {
                                     if (pick != null) {
-                                        onRemoveEnemyPick(i)
+                                        val idx = enemyTeamPicks.indexOf(pick)
+                                        if (idx != -1) {
+                                            onRemoveEnemyPick(idx)
+                                        }
                                     }
                                 }
                             )
