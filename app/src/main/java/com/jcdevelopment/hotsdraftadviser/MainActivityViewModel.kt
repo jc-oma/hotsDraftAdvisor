@@ -1035,62 +1035,65 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     var ownpicks: MutableList<ChampData?> =
         listOf<ChampData?>(null, null, null, null, null).toMutableList()
 
-    val theirLastMatches = List(5) { mutableListOf<String>() }.toMutableList()
-    val ownLastMatches = List(5) { mutableListOf<String>() }.toMutableList()
+    val theirLastMatches = MutableList<String?>(5) { null }
+    val ownLastMatches = MutableList<String?>(5) { null }
 
     fun pickByTextRecognition(possibleChamps: List<List<String>>, teamSide: TeamSide) {
         //List1 = Positionen der Picks
         //List2 = mögliche gefundene Texte
 
         val handledPossibleChamps = empericErrorHandling(possibleChamps)
-        val champNames = _allChampsData.value.map { it.gameSettingName }.toMutableList()
+        val baseChampNames = _allChampsData.value.map { it.gameSettingName }
+        val falsePick = listOf("WÄHLT", "PICKING", "ELIGIENDO")
+        val champNames = (baseChampNames + falsePick).toMutableList()
 
         handledPossibleChamps.withIndex().forEach { (recognizedPickPos, champTexts) ->
-            val falsePick = listOf("WÄHLT", "PICKING", "ELIGIENDO")
-            falsePick.forEach { champNames.add(it) }
-            val match = findClosestMatch(champTexts.map { it.lowercase() }, champNames)
+            val cleanedTexts = champTexts.map { it.trim() }.filter { it.isNotEmpty() }
 
-            val lastMatchOwn = ownLastMatches[recognizedPickPos]
-            val lastMatchtheir = theirLastMatches[recognizedPickPos]
-            if (teamSide == TeamSide.OWN) {
-                if (lastMatchOwn == mutableListOf(match.first)) {
-                    return@forEach
+            if (cleanedTexts.isEmpty()) {
+                if (teamSide == TeamSide.OWN) {
+                    ownLastMatches[recognizedPickPos] = null
+                    ownpicks[recognizedPickPos] = null
                 } else {
-                    ownLastMatches[recognizedPickPos] = mutableListOf(match.first)
+                    theirLastMatches[recognizedPickPos] = null
+                    theirpicks[recognizedPickPos] = null
                 }
-            } else {
-                if (lastMatchtheir == mutableListOf(match.first)) {
-                    return@forEach
-                } else {
-                    theirLastMatches[recognizedPickPos] = mutableListOf(match.first)
-                }
-            }
-
-            //Problem des zappelns hier drunter?
-            if (champTexts.isEmpty()) {
-                _allChampsData.value = _allChampsData.value.map { champ ->
-                    val isCurrentTeamSide = champ.pickedBy == teamSide
-                    val isChampPosition = recognizedPickPos == champ.pickPos && isCurrentTeamSide
-                    champ.copy(
-                        isPicked = if (isChampPosition) false else champ.isPicked,
-                        pickedBy = if (isChampPosition) TeamSide.NONE else champ.pickedBy,
-                        pickPos = if (isChampPosition) -1 else champ.pickPos
-                    )
-                }
-                if (teamSide == TeamSide.OWN) ownpicks[recognizedPickPos] = null
-                if (teamSide == TeamSide.THEIR) theirpicks[recognizedPickPos] = null
                 return@forEach
             }
 
-            val index =
-                _distinctchoosableChampList.value.indexOfFirst { (it.localName == match.first) || (it.gameSettingName == match.first) }
+            val match = findClosestMatch(cleanedTexts.map { it.lowercase() }, champNames)
+            val matchedName = match.first
 
-            if (index != -1) {
+            val lastMatch = if (teamSide == TeamSide.OWN) ownLastMatches[recognizedPickPos] else theirLastMatches[recognizedPickPos]
+            if (lastMatch == matchedName) {
+                return@forEach
+            }
+
+            if (teamSide == TeamSide.OWN) {
+                ownLastMatches[recognizedPickPos] = matchedName
+            } else {
+                theirLastMatches[recognizedPickPos] = matchedName
+            }
+
+            val isFalsePick = falsePick.any { it.equals(matchedName, ignoreCase = true) }
+            val index = if (isFalsePick) -1 else {
+                _distinctchoosableChampList.value.indexOfFirst {
+                    it.localName.equals(matchedName, ignoreCase = true) ||
+                    it.gameSettingName.equals(matchedName, ignoreCase = true)
+                }
+            }
+
+            if (isFalsePick || index == -1) {
+                if (teamSide == TeamSide.OWN) {
+                    ownpicks[recognizedPickPos] = null
+                } else {
+                    theirpicks[recognizedPickPos] = null
+                }
+            } else {
                 val data = _distinctchoosableChampList.value[index]
                 if (teamSide == TeamSide.OWN) {
                     ownpicks[recognizedPickPos] = data.copy(pickPos = recognizedPickPos)
-                }
-                if (teamSide == TeamSide.THEIR) {
+                } else {
                     theirpicks[recognizedPickPos] = data.copy(pickPos = recognizedPickPos)
                 }
             }
