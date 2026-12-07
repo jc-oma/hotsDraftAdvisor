@@ -64,6 +64,10 @@ fun VideoStreamComposable(
     onRecognizedMapsText: (List<String>) -> Unit = {},
     onLanguageChanged: (String) -> Unit
 ) {
+    LaunchedEffect(Unit) {
+        viewModel.resetState()
+    }
+
     // Hole den Player aus dem ViewModel. collectAsState sorgt für Recomposition bei Änderungen.
     val playerInstance by viewModel.player.collectAsState()
     val isPlayerActuallyPlaying: Boolean by viewModel.isActuallyPlaying.collectAsState()

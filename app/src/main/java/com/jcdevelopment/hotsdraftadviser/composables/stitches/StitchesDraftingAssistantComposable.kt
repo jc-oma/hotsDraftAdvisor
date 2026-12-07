@@ -218,27 +218,36 @@ fun StitchesDraftingAssistantScreen(
     val isTutorialShown by (viewModel?.isTutorialShown?.collectAsState() ?: remember { mutableStateOf(false) })
 
     var isStreamCollapsed by remember { mutableStateOf(false) }
+    var videoStreamResetKey by remember { mutableIntStateOf(0) }
+
+    val handleFullReset = {
+        onResetClick()
+        videoStreamResetKey++
+        Unit
+    }
 
     Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0B0E14))) {
         Column(modifier = Modifier.fillMaxSize()) {
             if (isStreamingEnabled) {
-                VideoStreamComposable(
-                    isCollapsed = isStreamCollapsed,
-                    onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                    onRecognizedOwnTeamPicks = { champList ->
-                        viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
-                    },
-                    onRecognizedTheirTeamPicks = { champList ->
-                        viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
-                    },
-                    onRecognizedMapsText = { mapList ->
-                        if (mapList.isNotEmpty()) {
-                            viewModel?.setChosenMapByTextRecognition(mapList.first())
-                        }
-                    },
-                    toggleStreaming = { viewModel?.toggleStreaming() },
-                    onLanguageChanged = { viewModel?.setLanguage(it) }
-                )
+                key(videoStreamResetKey) {
+                    VideoStreamComposable(
+                        isCollapsed = isStreamCollapsed,
+                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                        onRecognizedOwnTeamPicks = { champList ->
+                            viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                        },
+                        onRecognizedTheirTeamPicks = { champList ->
+                            viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                        },
+                        onRecognizedMapsText = { mapList ->
+                            if (mapList.isNotEmpty()) {
+                                viewModel?.setChosenMapByTextRecognition(mapList.first())
+                            }
+                        },
+                        toggleStreaming = { viewModel?.toggleStreaming() },
+                        onLanguageChanged = { viewModel?.setLanguage(it) }
+                    )
+                }
             }
 
             AnimatedContent(
@@ -261,14 +270,15 @@ fun StitchesDraftingAssistantScreen(
                         isStarRatingMode = isStarRatingMode,
                         onToggleStarRating = { viewModel?.toggleStarRateMode() },
                         onTutorial = { viewModel?.toggleTutorial() },
-                        onDisclaimer = { viewModel?.toggleDisclaymer() }
+                        onDisclaimer = { viewModel?.toggleDisclaymer() },
+                        onRefreshClick = handleFullReset
                     )
                 } else {
                     StitchesDraftingAssistantMainContent(
                         viewModel = viewModel,
                         choosenMap = choosenMap,
                         onBackClick = onBackClick,
-                        onResetClick = onResetClick,
+                        onResetClick = handleFullReset,
                         isStreamingEnabled = isStreamingEnabled,
                         isStreamCollapsed = isStreamCollapsed,
                         onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
@@ -315,7 +325,8 @@ fun StitchesMapSelectionScreen(
     isStarRatingMode: Boolean = false,
     onToggleStarRating: () -> Unit = {},
     onTutorial: () -> Unit = {},
-    onDisclaimer: () -> Unit = {}
+    onDisclaimer: () -> Unit = {},
+    onRefreshClick: () -> Unit = {}
 ) {
     val maps by (viewModel?.filteredMaps?.collectAsState(emptyList()) ?: remember { mutableStateOf(emptyList()) })
     val searchQuery by (viewModel?.filterMapsString?.collectAsState() ?: remember { mutableStateOf("") })
@@ -333,7 +344,7 @@ fun StitchesMapSelectionScreen(
     ) {
         StitchesTopHeaderBar(
             onBackClick = {},
-            onRefreshClick = {},
+            onRefreshClick = onRefreshClick,
             isStreamingEnabled = isStreamingEnabled,
             isStreamCollapsed = isStreamCollapsed,
             onToggleCollapse = onToggleCollapse,

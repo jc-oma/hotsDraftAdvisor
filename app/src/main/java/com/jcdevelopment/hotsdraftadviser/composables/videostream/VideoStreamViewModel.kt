@@ -197,6 +197,16 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
     private val _debugMaskedBitmap = MutableStateFlow<Bitmap?>(null)
     val debugMaskedBitmap: StateFlow<Bitmap?> = _debugMaskedBitmap.asStateFlow()
 
+    fun resetState() {
+        _recognizedTexts.value = emptyList()
+        _recognizedTextsLeft.value = emptyList()
+        _recognizedTextsRight.value = emptyList()
+        _recognizedMap.value = emptyList()
+        _debugMaskedBitmap.value = null
+        _errorMessage.value = null
+        _featureMatchResults.value = emptyMap()
+    }
+
     init {
         initializePlayer()
     }
