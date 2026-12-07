@@ -3,6 +3,7 @@ package com.jcdevelopment.hotsdraftadviser.composables.videostream
 import android.graphics.Bitmap
 import android.util.Log
 import android.widget.ImageButton
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +22,9 @@ import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -207,6 +210,16 @@ fun VideoStreamComposable(
         }
     }
 
+    LaunchedEffect(Unit) {
+        startStreaming()
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            stopStreaming()
+        }
+    }
+
     //TODO CAMERA & TensorFloor
     LaunchedEffect(isPlayerActuallyPlaying, playerViewRef) {
         val viewAvailable = playerViewRefTmp != null
@@ -292,27 +305,27 @@ fun VideoStreamComposable(
                         )
                     }
                     if (!playerInstance.isPlaying) {
-                        Icon(
-                            imageVector = Icons.Default.PlayCircleOutline, "Star Receiving Stream",
+                        Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .clickable(
-                                onClick = {
-                                    if (playerInstance.isPlaying) {
-                                        Log.d(
-                                            "VideoStreamingScreen",
-                                            "Stop Streaming button clicked."
-                                        )
-                                        stopStreaming() // Stoppt Player, LaunchedEffect stoppt Frame Processing
-                                    } else {
-                                        Log.d(
-                                            "VideoStreamingScreen",
-                                            "Start Streaming button clicked."
-                                        )
-                                        startStreaming() // Startet Player, LaunchedEffect startet Frame Processing wenn Bedingungen erfüllt
-                                    }
-                                }
-                            ))
+                                .background(Color.Black.copy(alpha = 0.8f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = "Warte auf Stream...",
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
                     }
                 } else {
                     Text("Player wird initialisiert...")

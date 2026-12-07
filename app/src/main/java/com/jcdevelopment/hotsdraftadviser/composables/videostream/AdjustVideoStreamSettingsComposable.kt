@@ -2,6 +2,8 @@ package com.jcdevelopment.hotsdraftadviser.composables.videostream
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import java.net.NetworkInterface
+import java.util.Collections
 import android.graphics.Paint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
@@ -146,6 +148,12 @@ fun AdjustVideoStreamSettingsComposable(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
+                                text = "Device Wi-Fi IP Address: ${getDeviceIpAddress()}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
                                 text = "First chose the current in game language then adjust the slider until the hero names are clearly visible. A clean, high-contrast image significantly improves recognition accuracy.",
                                 style = MaterialTheme.typography.bodyMedium
                             )
@@ -252,6 +260,41 @@ fun AdjustVideoStreamSettingsComposable(
             }
         }
     }
+}
+
+private fun getDeviceIpAddress(): String {
+    try {
+        val interfaces = NetworkInterface.getNetworkInterfaces()
+        for (intf in Collections.list(interfaces)) {
+            val addrs = intf.inetAddresses
+            for (addr in Collections.list(addrs)) {
+                if (!addr.isLoopbackAddress) {
+                    val sAddr = addr.hostAddress ?: continue
+                    val isIPv4 = sAddr.indexOf(':') < 0
+                    if (isIPv4) {
+                        if (intf.name.contains("wlan", ignoreCase = true) || intf.name.contains("wifi", ignoreCase = true)) {
+                            return sAddr
+                        }
+                    }
+                }
+            }
+        }
+        val interfaces2 = NetworkInterface.getNetworkInterfaces()
+        for (intf in Collections.list(interfaces2)) {
+            val addrs = intf.inetAddresses
+            for (addr in Collections.list(addrs)) {
+                if (!addr.isLoopbackAddress) {
+                    val sAddr = addr.hostAddress ?: continue
+                    if (sAddr.indexOf(':') < 0) {
+                        return sAddr
+                    }
+                }
+            }
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+    return "Unavailable"
 }
 
 private val bit =

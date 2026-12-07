@@ -121,6 +121,8 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
         MutableStateFlow<Map<String, Int>>(emptyMap()) // Name -> Anzahl Matches
     val featureMatchResults: StateFlow<Map<String, Int>> = _featureMatchResults.asStateFlow()
     private var frameProcessingJob: Job? = null
+    private var isStreamingModeActive = false
+    private var retryJob: Job? = null
 
     private val udpPort = 1234 // UDP-Port für OBS
 
@@ -254,6 +256,9 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                     } else if (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) {
                         _isStreaming.value = false
                         stopFrameProcessing()
+                        if (isStreamingModeActive) {
+                            scheduleRetry()
+                        }
                     }
                 }
 
@@ -261,12 +266,16 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                     _isActuallyPlaying.value = isPlaying
                     if (isPlaying) {
                         _isStreaming.value = true
+                        retryJob?.cancel()
                         // Starte Frame-Verarbeitung, wenn noch nicht geschehen und PlayerView bereit ist
                     } else {
                         _isStreaming.value = false
                         // Stoppe Frame-Verarbeitung nur, wenn der Player nicht pausiert ist, sondern gestoppt
                         if (newPlayer.playbackState == Player.STATE_IDLE || newPlayer.playbackState == Player.STATE_ENDED) {
                             stopFrameProcessing()
+                            if (isStreamingModeActive) {
+                                scheduleRetry()
+                            }
                         }
                     }
                 }
@@ -276,10 +285,10 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                     _errorMessage.value =
                         "Player Error: ${error.errorCodeName} - ${error.localizedMessage}"
                     _isStreaming.value = false
-                    // Optional: Versuche, den Player neu zu initialisieren oder Fehler zu behandeln
-                    // cleanUpPlayer()
-                    // initializePlayer() // Vorsicht mit Endlosschleifen
                     stopFrameProcessing()
+                    if (isStreamingModeActive) {
+                        scheduleRetry()
+                    }
                 }
             })
             _player.value = newPlayer
@@ -287,8 +296,21 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
         }
     }
 
+    private fun scheduleRetry() {
+        retryJob?.cancel()
+        retryJob = viewModelScope.launch {
+            delay(2000L)
+            if (isStreamingModeActive && !_isActuallyPlaying.value) {
+                Log.i(TAG, "Retrying startStreaming due to stream drop/idle...")
+                startStreaming()
+            }
+        }
+    }
+
     @OptIn(UnstableApi::class)
     fun startStreaming() {
+        isStreamingModeActive = true
+        retryJob?.cancel()
         if (_player.value == null) {
             initializePlayer()
         }
@@ -329,12 +351,17 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                         e
                     )
                     _errorMessage.value = "Setup Error (UDP): ${e.localizedMessage}"
+                    if (isStreamingModeActive) {
+                        scheduleRetry()
+                    }
                 }
             }
         } ?: Log.e(TAG, "Player not initialized, cannot start streaming.")
     }
 
     fun stopStreaming() {
+        isStreamingModeActive = false
+        retryJob?.cancel()
         Log.i(TAG, "Stopping streaming...")
         _player.value?.let {
             it.stop() // Stoppt die Wiedergabe und setzt den Player zurück
