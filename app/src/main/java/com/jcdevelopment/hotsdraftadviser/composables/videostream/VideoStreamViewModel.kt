@@ -203,10 +203,10 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
 
     @UnstableApi
     private fun initializePlayer() {
-        val minBufferMs = 30000
-        val maxBufferMs = 60000
-        val playbackBufferMs = 2500
-        val playbackAfterRebufferMs = 5000
+        val minBufferMs = 1000
+        val maxBufferMs = 3000
+        val playbackBufferMs = 250
+        val playbackAfterRebufferMs = 500
 
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
@@ -732,25 +732,21 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                     }
                 }
             }
-            viewModelScope.launch {
-                //TODO ohne delay
-                delay(1550)
-                // Aktualisiere die entsprechenden StateFlows
-                _recognizedTextsLeft.value = listOf(
-                    ownFirstChampTexts,
-                    ownSecChampTexts,
-                    ownThirdChampTexts,
-                    ownFourthChampTexts,
-                    ownFifthChampTexts
-                )
-                _recognizedTextsRight.value = listOf(
-                    theirFirstChampTexts,
-                    theirSecChampTexts,
-                    theirThirdChampTexts,
-                    theirFourthChampTexts,
-                    theirFifthChampTexts
-                )
-            }
+            // Aktualisiere die entsprechenden StateFlows direkt ohne künstlichen Delay
+            _recognizedTextsLeft.value = listOf(
+                ownFirstChampTexts,
+                ownSecChampTexts,
+                ownThirdChampTexts,
+                ownFourthChampTexts,
+                ownFifthChampTexts
+            )
+            _recognizedTextsRight.value = listOf(
+                theirFirstChampTexts,
+                theirSecChampTexts,
+                theirThirdChampTexts,
+                theirFourthChampTexts,
+                theirFifthChampTexts
+            )
             _recognizedMap.value = mapText
 
 
