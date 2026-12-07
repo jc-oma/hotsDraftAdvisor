@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -27,21 +28,32 @@ import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import android.content.pm.ApplicationInfo
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -51,6 +63,9 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.jcdevelopment.hotsdraftadviser.dataStore.GameSettingLanguageEnum
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import java.util.Locale
 
 
 @Composable
@@ -334,6 +349,12 @@ fun VideoStreamComposable(
                 } else {
                     Text("Player wird initialisiert...")
                 }
+
+                DebugOcrOverlay(
+                    recognizedTextsLeft = recognizedTextsLeft,
+                    recognizedTextsRight = recognizedTextsRight,
+                    modifier = Modifier.align(Alignment.TopEnd)
+                )
             }
 
             if (!isCollapsed) {
@@ -416,4 +437,124 @@ private fun VideoStreamViewModelPreview() {
         contrast = 1f,
         currentLanguage = GameSettingLanguageEnum.ENGLISH
     )
+}
+
+@Composable
+private fun DebugOcrOverlay(
+    recognizedTextsLeft: List<List<String>>,
+    recognizedTextsRight: List<List<String>>,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val isDebug = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    if (!isDebug) return
+
+    var intervalSeconds by remember { mutableFloatStateOf(2f) }
+    var displayedOwnTexts by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+    var displayedTheirTexts by remember { mutableStateOf<List<List<String>>>(emptyList()) }
+
+    LaunchedEffect(intervalSeconds, recognizedTextsLeft, recognizedTextsRight) {
+        while (isActive) {
+            displayedOwnTexts = recognizedTextsLeft
+            displayedTheirTexts = recognizedTextsRight
+            delay((intervalSeconds.coerceIn(1f, 5f) * 1000f).toLong())
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .padding(6.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color.Black.copy(alpha = 0.85f))
+            .border(1.dp, Color(0xFF00C8EC).copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+            .padding(6.dp)
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth(0.6f),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "DEBUG (${String.format(Locale.US, "%.1fs", intervalSeconds)})",
+                    color = Color(0xFF00C8EC),
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = "1s",
+                        fontSize = 8.sp,
+                        color = Color.Gray
+                    )
+                    Slider(
+                        value = intervalSeconds,
+                        onValueChange = { intervalSeconds = it },
+                        valueRange = 1f..5f,
+                        steps = 3,
+                        modifier = Modifier.width(50.dp).height(14.dp),
+                        colors = SliderDefaults.colors(
+                            thumbColor = Color(0xFF00C8EC),
+                            activeTrackColor = Color(0xFF00C8EC),
+                            inactiveTrackColor = Color.DarkGray
+                        )
+                    )
+                    Text(
+                        text = "5s",
+                        fontSize = 8.sp,
+                        color = Color.Gray
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Column {
+                    Text(
+                        text = "OWN",
+                        color = Color(0xFF4CAF50),
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    (0..4).forEach { index ->
+                        val text = displayedOwnTexts.getOrNull(index)?.joinToString(" ")?.ifBlank { "-" } ?: "-"
+                        Text(
+                            text = "${index + 1}: $text",
+                            color = Color.White,
+                            fontSize = 9.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                Column {
+                    Text(
+                        text = "ENEMY",
+                        color = Color(0xFFE57373),
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    (0..4).forEach { index ->
+                        val text = displayedTheirTexts.getOrNull(index)?.joinToString(" ")?.ifBlank { "-" } ?: "-"
+                        Text(
+                            text = "${index + 1}: $text",
+                            color = Color.White,
+                            fontSize = 9.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
