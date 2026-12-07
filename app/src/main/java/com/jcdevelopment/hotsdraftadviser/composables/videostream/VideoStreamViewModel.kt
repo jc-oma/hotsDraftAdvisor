@@ -18,7 +18,9 @@ import org.opencv.features2d.ORB
 import org.opencv.imgproc.Imgproc
 */
 import android.app.Application
+import android.content.Context
 import android.graphics.Bitmap
+import android.net.wifi.WifiManager
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
@@ -123,6 +125,7 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
     private var frameProcessingJob: Job? = null
     private var isStreamingModeActive = false
     private var retryJob: Job? = null
+    private var multicastLock: WifiManager.MulticastLock? = null
 
     private val udpPort = 1234 // UDP-Port für OBS
 
@@ -311,6 +314,17 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
     fun startStreaming() {
         isStreamingModeActive = true
         retryJob?.cancel()
+        try {
+            val wifiManager = getApplication<Application>().applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
+            multicastLock = wifiManager?.createMulticastLock("HotsDraftAdvisorMulticastLock")?.apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+            Log.i(TAG, "MulticastLock acquired.")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to acquire MulticastLock", e)
+        }
+
         if (_player.value == null) {
             initializePlayer()
         }
@@ -362,6 +376,17 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
     fun stopStreaming() {
         isStreamingModeActive = false
         retryJob?.cancel()
+        try {
+            multicastLock?.let {
+                if (it.isHeld) {
+                    it.release()
+                }
+            }
+            multicastLock = null
+            Log.i(TAG, "MulticastLock released.")
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to release MulticastLock", e)
+        }
         Log.i(TAG, "Stopping streaming...")
         _player.value?.let {
             it.stop() // Stoppt die Wiedergabe und setzt den Player zurück
@@ -769,6 +794,7 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
 
     override fun onCleared() {
         super.onCleared()
+        stopStreaming()
         cleanUpPlayer()
         Log.i(TAG, "ViewModel cleared, player released.")
     }
