@@ -1199,16 +1199,29 @@ fun findClosestMatch(
     fun similarity(a: String, b: String): Double {
         if (a.isEmpty() && b.isEmpty()) return 1.0
         val maxLen = maxOf(a.length, b.length)
+        if (maxLen == 0) return 1.0
         return 1.0 - (levenshteinDistance(a, b).toDouble() / maxLen)
     }
+
+    if (target.isEmpty()) return "" to 0.0
+
+    val joinedTarget = target.joinToString(" ").lowercase()
+    val joinedTargetNoSpaces = target.joinToString("").lowercase()
 
     var bestMatch = ""
     var bestScore = Double.NEGATIVE_INFINITY
 
     for (b in candidate) {
-        val totalScore = target.sumOf { a ->
-            similarity(a.lowercase(), b.lowercase())
-        }
+        val bLower = b.lowercase()
+        val bNoSpaces = bLower.replace(" ", "")
+
+        val fullStringScore = similarity(joinedTarget, bLower)
+        val noSpacesScore = similarity(joinedTargetNoSpaces, bNoSpaces)
+        val wordScore = target.sumOf { a ->
+            similarity(a.lowercase(), bLower)
+        } / target.size.toDouble()
+
+        val totalScore = maxOf(fullStringScore, noSpacesScore, wordScore)
 
         if (totalScore > bestScore) {
             bestScore = totalScore

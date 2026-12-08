@@ -80,7 +80,9 @@ object Utilitys {
             "Sylvanas" -> return Difficulty.HARD
             "Tassadar" -> return Difficulty.HARD
             "Butcher" -> return Difficulty.HARD
+            "TheButcher" -> return Difficulty.HARD
             "LostVikings" -> return Difficulty.EXTREME
+            "TheLostVikings" -> return Difficulty.EXTREME
             "Thrall" -> return Difficulty.MEDIUM
             "Tracer" -> return Difficulty.HARD
             "Tychus" -> return Difficulty.HARD
@@ -290,7 +292,9 @@ object Utilitys {
             "Sylvanas" -> return R.drawable.card_portrait_sylvanas
             "Tassadar" -> return R.drawable.card_portrait_tassadar
             "Butcher" -> return R.drawable.card_portrait_thebutcher
+            "TheButcher" -> return R.drawable.card_portrait_thebutcher
             "LostVikings" -> return R.drawable.card_portrait_thelostvikings
+            "TheLostVikings" -> return R.drawable.card_portrait_thelostvikings
             "Thrall" -> return R.drawable.card_portrait_thrall
             "Tracer" -> return R.drawable.card_portrait_tracer
             "Tychus" -> return R.drawable.card_portrait_tychus
@@ -390,7 +394,9 @@ object Utilitys {
             "Sylvanas" -> return R.drawable.round_portrait_sylvanas
             "Tassadar" -> return R.drawable.round_portrait_tassadar
             "Butcher" -> return R.drawable.round_portrait_the_butcher
+            "TheButcher" -> return R.drawable.round_portrait_the_butcher
             "LostVikings" -> return R.drawable.round_portrait_the_lost_vikings
+            "TheLostVikings" -> return R.drawable.round_portrait_the_lost_vikings
             "Thrall" -> return R.drawable.round_portrait_thrall
             "Tracer" -> return R.drawable.round_portrait_tracer
             "Tychus" -> return R.drawable.round_portrait_tychus
@@ -490,7 +496,9 @@ object Utilitys {
             "Sylvanas" -> return R.drawable.pick_slot_sylvanas
             "Tassadar" -> return R.drawable.pick_slot_tassadar
             "Butcher" -> return R.drawable.pick_slot_the_butcher
+            "TheButcher" -> return R.drawable.pick_slot_the_butcher
             "LostVikings" -> return R.drawable.pick_slot_the_vikings
+            "TheLostVikings" -> return R.drawable.pick_slot_the_vikings
             "Thrall" -> return R.drawable.pick_slot_thrall
             "Tracer" -> return R.drawable.pick_slot_tracer
             "Tychus" -> return R.drawable.pick_slot_tychus
@@ -591,7 +599,9 @@ object Utilitys {
             "Sylvanas" -> return R.drawable.banned_sylvanas
             "Tassadar" -> return R.drawable.banned_tassadar
             "Butcher" -> return R.drawable.banned_thebutcher
+            "TheButcher" -> return R.drawable.banned_thebutcher
             "LostVikings" -> return R.drawable.banned_thelostvikings
+            "TheLostVikings" -> return R.drawable.banned_thelostvikings
             "Thrall" -> return R.drawable.banned_thrall
             "Tracer" -> return R.drawable.banned_tracer
             "Tychus" -> return R.drawable.banned_tychus
@@ -691,7 +701,9 @@ object Utilitys {
             "Sylvanas" -> return R.string.champ_name_Sylvanas
             "Tassadar" -> return R.string.champ_name_Tassadar
             "Butcher" -> return R.string.champ_name_Butcher
+            "TheButcher" -> return R.string.champ_name_Butcher
             "LostVikings" -> return R.string.champ_name_LostVikings
+            "TheLostVikings" -> return R.string.champ_name_LostVikings
             "Thrall" -> return R.string.champ_name_Thrall
             "Tracer" -> return R.string.champ_name_Tracer
             "Tychus" -> return R.string.champ_name_Tychus
@@ -791,7 +803,9 @@ object Utilitys {
             "Sylvanas" -> return GameOrigin.WARCRAFT
             "Tassadar" -> return GameOrigin.STARCRAFT
             "Butcher" -> return GameOrigin.DIABLO
+            "TheButcher" -> return GameOrigin.DIABLO
             "LostVikings" -> return GameOrigin.NEXUS
+            "TheLostVikings" -> return GameOrigin.NEXUS
             "Thrall" -> return GameOrigin.WARCRAFT
             "Tracer" -> return GameOrigin.OVERWATCH
             "Tychus" -> return GameOrigin.STARCRAFT
