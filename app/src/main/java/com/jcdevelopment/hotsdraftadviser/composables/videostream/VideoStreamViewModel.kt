@@ -63,6 +63,7 @@ import com.jcdevelopment.hotsdraftadviser.R
 import com.jcdevelopment.hotsdraftadviser.dataStore.GameSettingLanguageEnum
 import com.jcdevelopment.hotsdraftadviser.dataStore.SettingsRepository
 import com.jcdevelopment.hotsdraftadviser.database.AppDatabase
+import com.jcdevelopment.hotsdraftadviser.database.isFirstVideoStreamStart.FirstVideoStreamStartRepository
 import com.jcdevelopment.hotsdraftadviser.database.streamingSettings.StreamSourceSettingsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -86,6 +87,23 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
 
     private val streamingSettingsRepository: StreamSourceSettingsRepository =
         StreamSourceSettingsRepository(db.streamSourceSettingsDao())
+
+    private val firstVideoStreamStartRepository: FirstVideoStreamStartRepository =
+        FirstVideoStreamStartRepository(db.firstVideoStreamStartSettingDao())
+
+    val isFirstVideoStreamStart: StateFlow<Boolean> =
+        firstVideoStreamStartRepository.isFirstVideoStreamStartFlow
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000L),
+                initialValue = true
+            )
+
+    fun completeFirstVideoStreamStart() {
+        viewModelScope.launch {
+            firstVideoStreamStartRepository.completeFirstStart()
+        }
+    }
 
     private val settingsRepository: SettingsRepository = SettingsRepository(application)
 

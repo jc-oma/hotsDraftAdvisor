@@ -20,6 +20,8 @@ import com.jcdevelopment.hotsdraftadviser.database.favoritChamps.FavoriteChampio
 import com.jcdevelopment.hotsdraftadviser.database.favoritChamps.FavoriteChampionEntity
 import com.jcdevelopment.hotsdraftadviser.database.isFirstStart.FirstStartSetting
 import com.jcdevelopment.hotsdraftadviser.database.isFirstStart.FirstStartSettingDao
+import com.jcdevelopment.hotsdraftadviser.database.isFirstVideoStreamStart.FirstVideoStreamStartSetting
+import com.jcdevelopment.hotsdraftadviser.database.isFirstVideoStreamStart.FirstVideoStreamStartSettingDao
 import com.jcdevelopment.hotsdraftadviser.database.isListShown.IsListModeDao
 import com.jcdevelopment.hotsdraftadviser.database.isListShown.IsListModeEntity
 import com.jcdevelopment.hotsdraftadviser.database.isStarRating.IsStarRatingDao
@@ -35,6 +37,7 @@ import com.jcdevelopment.hotsdraftadviser.database.streamingSettings.StreamSourc
 @Database(
     entities = [StreamingSetting::class,
         FirstStartSetting::class,
+        FirstVideoStreamStartSetting::class,
         FavoriteChampionEntity::class,
         IsListModeEntity::class,
         IsStarRatingEntity::class,
@@ -47,7 +50,7 @@ import com.jcdevelopment.hotsdraftadviser.database.streamingSettings.StreamSourc
         ChampStringCodeEntity::class,
         StreamSourceSettingsEntity::class,
         ResetCounterEntity::class],
-    version = 14,
+    version = 15,
     exportSchema = false
 ) // Setze exportSchema = true für Produktions-Apps mit Schema-Export
 @TypeConverters(Converters::class)
@@ -55,6 +58,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun streamingSettingDao(): StreamingSettingDao
     abstract fun firstStartSettingDao(): FirstStartSettingDao
+    abstract fun firstVideoStreamStartSettingDao(): FirstVideoStreamStartSettingDao
     abstract fun favoriteChampionDao(): FavoriteChampionDao
     abstract fun isListShownSettingDao(): IsListModeDao
     abstract fun isStarRatingSettingDao(): IsStarRatingDao

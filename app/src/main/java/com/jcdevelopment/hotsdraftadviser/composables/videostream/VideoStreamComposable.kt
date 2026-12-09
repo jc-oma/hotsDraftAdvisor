@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
@@ -104,6 +105,8 @@ fun VideoStreamComposable(
 
     val currentLanguage by viewModel.currentLanguage.collectAsState()
 
+    val isFirstStart by viewModel.isFirstVideoStreamStart.collectAsState()
+
 
     VideoStreamComposable(
         onRecognizedOwnTeamPicks = { it -> onRecognizedOwnTeamPicks(it) },
@@ -135,7 +138,9 @@ fun VideoStreamComposable(
         currentLanguage = currentLanguage,
         onThresholdChanged = { viewModel.onThresholdChanged(it) },
         onLanguageChanged = { it -> onLanguageChanged(it) },
-        contrast = contrast
+        contrast = contrast,
+        isFirstStart = isFirstStart,
+        onCompleteFirstStart = { viewModel.completeFirstVideoStreamStart() }
     )
 }
 
@@ -167,10 +172,22 @@ fun VideoStreamComposable(
     onThresholdChanged: (Float) -> Unit = {},
     currentLanguage: GameSettingLanguageEnum,
     onLanguageChanged: (String) -> Unit,
-    contrast: Float
+    contrast: Float,
+    isFirstStart: Boolean = false,
+    onCompleteFirstStart: () -> Unit = {}
 ) {
     var playerViewRefTmp by remember { mutableStateOf(playerViewRef) }
     var isSettingsExpanded by remember { mutableStateOf(false) }
+    var isDebugOverlayVisible by remember { mutableStateOf(true) }
+    val context = LocalContext.current
+    val isDebug = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    LaunchedEffect(isFirstStart) {
+        if (isFirstStart) {
+            isSettingsExpanded = true
+            onCompleteFirstStart()
+        }
+    }
 
     LaunchedEffect(recognizedTextsLeft, recognizedTextsRight, recognizedTextsTop) {
         onRecognizedOwnTeamPicks(recognizedTextsLeft)
@@ -295,6 +312,13 @@ fun VideoStreamComposable(
             // PlayerView einbetten
             Box(
                 modifier = boxModifier
+                    .then(
+                        if (isDebug) {
+                            Modifier.clickable { isDebugOverlayVisible = !isDebugOverlayVisible }
+                        } else {
+                            Modifier
+                        }
+                    )
             ) {
                 if (playerInstance != null) {
                     Column {
@@ -350,11 +374,13 @@ fun VideoStreamComposable(
                     Text("Player wird initialisiert...")
                 }
 
-                DebugOcrOverlay(
-                    recognizedTextsLeft = recognizedTextsLeft,
-                    recognizedTextsRight = recognizedTextsRight,
-                    modifier = Modifier.align(Alignment.TopEnd)
-                )
+                if (isDebug && isDebugOverlayVisible) {
+                    DebugOcrOverlay(
+                        recognizedTextsLeft = recognizedTextsLeft,
+                        recognizedTextsRight = recognizedTextsRight,
+                        modifier = Modifier.align(Alignment.TopEnd)
+                    )
+                }
             }
 
             if (!isCollapsed) {
@@ -368,18 +394,30 @@ fun VideoStreamComposable(
                     Icon(
                         imageVector = Icons.Default.ArrowDropUp,
                         contentDescription = "Collapse stream",
+                        tint = Color.White,
                         modifier = Modifier
                             .clickable(onClick = onToggleCollapse)
                             .weight(0.4f),
                     )
                     Spacer(modifier = Modifier.weight(0.05f))
                     Button(
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(52.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF00C8EC),
+                            contentColor = Color(0xFF002535)
+                        ),
                         onClick = {
                             toggleStreaming()
                         }) {
                         Text(
                             text = "Manual Mode",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
+                            ),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -392,7 +430,7 @@ fun VideoStreamComposable(
                             .clickable {
                                 isSettingsExpanded = !isSettingsExpanded
                             },
-                        tint = MaterialTheme.colorScheme.primary
+                        tint = Color(0xFF00C8EC)
                     )
                     Spacer(modifier = Modifier.weight(0.1f))
                 }
