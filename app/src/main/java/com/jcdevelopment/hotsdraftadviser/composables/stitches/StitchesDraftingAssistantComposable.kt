@@ -1053,18 +1053,44 @@ fun StitchesTopHeaderBar(
                 }
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Box {
-                IconButton(onClick = { expandedSettings = !expandedSettings }) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = "Settings",
-                        tint = Color.White
-                    )
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .background(Color(0xFF0F151E), shape = RoundedCornerShape(12.dp))
+                        .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { expandedSettings = !expandedSettings },
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (expandedSettings) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Settings",
+                            tint = PrimaryCyan,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Settings",
+                            tint = Color.White,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
                 }
+
                 DropdownMenu(
                     expanded = expandedSettings,
-                    onDismissRequest = { expandedSettings = false }
+                    onDismissRequest = { expandedSettings = false },
+                    containerColor = Color(0xFF0E141D),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, PrimaryCyan.copy(alpha = 0.4f)),
+                    modifier = Modifier.width(280.dp)
                 ) {
                     DropdownMenuItem(
                         text = {
@@ -1075,6 +1101,8 @@ fun StitchesTopHeaderBar(
                             ) {
                                 Text(
                                     text = stringResource(R.string.main_acitivity_menu_streaming_mode),
+                                    color = Color.White,
+                                    fontSize = 15.sp,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -1083,7 +1111,15 @@ fun StitchesTopHeaderBar(
                                     onCheckedChange = {
                                         onToggleStreaming()
                                         expandedSettings = false
-                                    }
+                                    },
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = PrimaryCyan,
+                                        checkedTrackColor = PrimaryCyan.copy(alpha = 0.4f),
+                                        uncheckedThumbColor = Color.Gray,
+                                        uncheckedTrackColor = Color(0xFF1E2633),
+                                        checkedBorderColor = PrimaryCyan,
+                                        uncheckedBorderColor = Color(0xFF1E2633)
+                                    )
                                 )
                             }
                         },
@@ -1092,6 +1128,7 @@ fun StitchesTopHeaderBar(
                             expandedSettings = false
                         }
                     )
+                    HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
                     DropdownMenuItem(
                         text = {
                             Row(
@@ -1101,6 +1138,8 @@ fun StitchesTopHeaderBar(
                             ) {
                                 Text(
                                     text = if (isStarRatingMode) stringResource(R.string.main_acitivity_menu_number_rating) else stringResource(R.string.main_acitivity_menu_starrating),
+                                    color = Color.White,
+                                    fontSize = 15.sp,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
@@ -1109,7 +1148,15 @@ fun StitchesTopHeaderBar(
                                     onCheckedChange = {
                                         onToggleStarRating()
                                         expandedSettings = false
-                                    }
+                                    },
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = PrimaryCyan,
+                                        checkedTrackColor = PrimaryCyan.copy(alpha = 0.4f),
+                                        uncheckedThumbColor = Color.Gray,
+                                        uncheckedTrackColor = Color(0xFF1E2633),
+                                        checkedBorderColor = PrimaryCyan,
+                                        uncheckedBorderColor = Color(0xFF1E2633)
+                                    )
                                 )
                             }
                         },
@@ -1118,15 +1165,29 @@ fun StitchesTopHeaderBar(
                             expandedSettings = false
                         }
                     )
+                    HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.main_acitivity_menu_tutorial)) },
+                        text = {
+                            Text(
+                                text = stringResource(R.string.main_acitivity_menu_tutorial),
+                                color = Color.White,
+                                fontSize = 15.sp
+                            )
+                        },
                         onClick = {
                             onTutorial()
                             expandedSettings = false
                         }
                     )
+                    HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.main_acitivity_menu_disclaimer)) },
+                        text = {
+                            Text(
+                                text = stringResource(R.string.main_acitivity_menu_disclaimer),
+                                color = Color.White,
+                                fontSize = 15.sp
+                            )
+                        },
                         onClick = {
                             onDisclaimer()
                             expandedSettings = false
@@ -1134,8 +1195,22 @@ fun StitchesTopHeaderBar(
                     )
                 }
             }
-            IconButton(onClick = onRefreshClick) {
-                Icon(Icons.Default.Refresh, contentDescription = "Reset", tint = Color.White)
+
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(Color(0xFF0F151E), shape = RoundedCornerShape(12.dp))
+                    .border(1.dp, Color(0xFF1E2633), shape = RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onRefreshClick),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = "Reset",
+                    tint = Color.White,
+                    modifier = Modifier.size(22.dp)
+                )
             }
         }
     }

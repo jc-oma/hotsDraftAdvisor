@@ -468,35 +468,9 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
             _filterChampString
         ) { champs, allFavChamps, mapSearchString, doSortByOwn, filter ->
 
-            val filteredByNameChamps = if (filter.isBlank()) {
-                champs
-            } else {
-                if (isFiltered) {
-                    champs.filter { champ ->
-                        (champ.ChampName.contains(
-                            filter,
-                            ignoreCase = true
-                        ) || champ.localName.contains(
-                            filter,
-                            ignoreCase = true
-                        )) && !champ.isPicked
-                    }
-                } else {
-                    champs
-                }
-            }
-
             val lowerCaseSearchString = mapSearchString.lowercase()
 
-            val filteredByPickedChamps = if (isFilterPicks) {
-                filteredByNameChamps.filter { champ ->
-                    !champ.isPicked
-                }
-            } else {
-                filteredByNameChamps
-            }
-
-            val calculatedChamps = filteredByPickedChamps.map { champ ->
+            val baseCalculatedChamps = champs.map { champ ->
                 val updatedChamp = champ.copy()
 
                 if (!mapSearchString.isEmpty()) {
@@ -510,8 +484,34 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                 updatedChamp
             }
 
-            val maxScoreOwn = calculatedChamps.maxOfOrNull { it.scoreOwn } ?: 1
-            val maxScoreTheir = calculatedChamps.maxOfOrNull { it.scoreTheir } ?: 1
+            val maxScoreOwn = baseCalculatedChamps.maxOfOrNull { it.scoreOwn } ?: 1
+            val maxScoreTheir = baseCalculatedChamps.maxOfOrNull { it.scoreTheir } ?: 1
+
+            val filteredByNameChamps = if (filter.isBlank()) {
+                baseCalculatedChamps
+            } else {
+                if (isFiltered) {
+                    baseCalculatedChamps.filter { champ ->
+                        (champ.ChampName.contains(
+                            filter,
+                            ignoreCase = true
+                        ) || champ.localName.contains(
+                            filter,
+                            ignoreCase = true
+                        )) && !champ.isPicked
+                    }
+                } else {
+                    baseCalculatedChamps
+                }
+            }
+
+            val calculatedChamps = if (isFilterPicks) {
+                filteredByNameChamps.filter { champ ->
+                    !champ.isPicked
+                }
+            } else {
+                filteredByNameChamps
+            }
 
             val normalizedChamps = calculatedChamps.map { champ ->
                 val rawOwn = champ.scoreOwn
