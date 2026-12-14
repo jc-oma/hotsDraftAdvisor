@@ -13,9 +13,6 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="ListOfPickedChampsWithSlotComposablePreview">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="AnimatedVectorDrawablePreview">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
