@@ -52,6 +52,10 @@ import com.jcdevelopment.hotsdraftadviser.composables.menus.tutorial.TutorialCar
 import com.jcdevelopment.hotsdraftadviser.composables.videostream.VideoStreamComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.content.res.Configuration
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -763,6 +767,9 @@ fun StitchesDraftingAssistantMainContent(
         else -> Color(0xFFA333FF)
     }
 
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -801,153 +808,307 @@ fun StitchesDraftingAssistantMainContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Map Card (Clickable to change map)
-        StitchesMapCard(
-            mapName = choosenMap,
-            onMapClick = {
-                viewModel?.clearChoosenMap()
-            }
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Team Selection Row (5 slots each, clickable to remove)
-        StitchesTeamSelectionRow(
-            ownTeamPicks = ownPicks,
-            enemyTeamPicks = theirPicks,
-            onRemoveOwnPick = { index ->
-                viewModel?.removePick(index, TeamSide.OWN)
-            },
-            onRemoveEnemyPick = { index ->
-                viewModel?.removePick(index, TeamSide.THEIR)
-            }
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        // Bans Bar (3 ban slots for each team, clickable to remove ban)
-        StitchesBansSummaryBar(
-            ownBans = ownBans,
-            enemyBans = theirsBans,
-            onRemoveOwnBan = { index ->
-                viewModel?.removeBan(index, TeamSide.BANNEDOWN)
-            },
-            onRemoveEnemyBan = { index ->
-                viewModel?.removeBan(index, TeamSide.BANNEDTHEIR)
-            }
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        // Stats Summary Bar (Dynamic calculation from output.json data)
-        StitchesStatsSummaryBar(
-            synergyText = synergyScore,
-            counterText = counterScore,
-            advantageText = advantageScore,
-            advantageColor = advantageColor
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // AI Tactical Picks & Segmented Button Section
-        StitchesAiTacticalPicksSection(
-            sortState = sortState,
-            setSortState = { viewModel?.setSortState(it) }
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        // Stitches Search and Filter Row for Champions
-        StitchesSearchAndFilterRowForChampsSmall(
-            searchQueryOwnTChamps = searchQueryOwnTChamps,
-            roleFilter = roleFilter,
-            favFilter = favFilter,
-            setRoleFilter = { role -> viewModel?.setRoleFilter(role) },
-            updateChampSearchQuery = { query -> viewModel?.updateChampSearchQuery(query) },
-            toggleFavFilter = { viewModel?.toggleFavFilter() }
-        )
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        // Scrollable recommendations & alternatives
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            item {
-                if (topPick != null) {
-                    StitchesTopRecommendationCard(
-                        champ = topPick,
-                        sortState = sortState,
-                        ownPicks = ownPicks,
-                        theirPicks = theirPicks,
-                        onLockInOwn = {
-                            val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
-                            if (idx != -1) {
-                                if (sortState == SortState.THEIRPOINTS) {
-                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
-                                } else {
-                                    viewModel?.pickChampForTeam(idx, TeamSide.OWN)
-                                }
-                            }
-                        },
-                        onLockInEnemy = {
-                            val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
-                            if (idx != -1) {
-                                if (sortState == SortState.THEIRPOINTS) {
-                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
-                                } else {
-                                    viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
-                                }
-                            }
-                        },
-                        onToggleFavorite = {
-                            viewModel?.toggleFavoriteStatus(topPick.ChampName)
+        if (isLandscape) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Left Column (Map, Teams, Bans, Stats)
+                Column(
+                    modifier = Modifier
+                        .weight(0.42f)
+                        .fillMaxHeight()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    StitchesMapCard(
+                        mapName = choosenMap,
+                        onMapClick = {
+                            viewModel?.clearChoosenMap()
                         }
                     )
+
+                    StitchesTeamSelectionRow(
+                        ownTeamPicks = ownPicks,
+                        enemyTeamPicks = theirPicks,
+                        onRemoveOwnPick = { index ->
+                            viewModel?.removePick(index, TeamSide.OWN)
+                        },
+                        onRemoveEnemyPick = { index ->
+                            viewModel?.removePick(index, TeamSide.THEIR)
+                        },
+                        isVertical = true
+                    )
+
+                    StitchesBansSummaryBar(
+                        ownBans = ownBans,
+                        enemyBans = theirsBans,
+                        onRemoveOwnBan = { index ->
+                            viewModel?.removeBan(index, TeamSide.BANNEDOWN)
+                        },
+                        onRemoveEnemyBan = { index ->
+                            viewModel?.removeBan(index, TeamSide.BANNEDTHEIR)
+                        }
+                    )
+
+                    StitchesStatsSummaryBar(
+                        synergyText = synergyScore,
+                        counterText = counterScore,
+                        advantageText = advantageScore,
+                        advantageColor = advantageColor
+                    )
+                }
+
+                // Right Column (Segmented Button, Filters, Recommendations, Alternatives)
+                Column(
+                    modifier = Modifier
+                        .weight(0.58f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    StitchesAiTacticalPicksSection(
+                        sortState = sortState,
+                        setSortState = { viewModel?.setSortState(it) }
+                    )
+
+                    StitchesSearchAndFilterRowForChampsSmall(
+                        searchQueryOwnTChamps = searchQueryOwnTChamps,
+                        roleFilter = roleFilter,
+                        favFilter = favFilter,
+                        setRoleFilter = { role -> viewModel?.setRoleFilter(role) },
+                        updateChampSearchQuery = { query -> viewModel?.updateChampSearchQuery(query) },
+                        toggleFavFilter = { viewModel?.toggleFavFilter() }
+                    )
+
+                    LazyColumn(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        item {
+                            if (topPick != null) {
+                                StitchesTopRecommendationCard(
+                                    champ = topPick,
+                                    sortState = sortState,
+                                    ownPicks = ownPicks,
+                                    theirPicks = theirPicks,
+                                    onLockInOwn = {
+                                        val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                        if (idx != -1) {
+                                            if (sortState == SortState.THEIRPOINTS) {
+                                                viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                            } else {
+                                                viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                            }
+                                        }
+                                    },
+                                    onLockInEnemy = {
+                                        val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                        if (idx != -1) {
+                                            if (sortState == SortState.THEIRPOINTS) {
+                                                viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                            } else {
+                                                viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                            }
+                                        }
+                                    },
+                                    onToggleFavorite = {
+                                        viewModel?.toggleFavoriteStatus(topPick.ChampName)
+                                    }
+                                )
+                            }
+                        }
+
+                        if (alternativePicks.isNotEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(id = R.string.stitches_alternative_options),
+                                    color = Color.Gray,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(vertical = 4.dp)
+                                )
+                            }
+                            items(alternativePicks) { champ ->
+                                StitchesAlternativeOptionItem(
+                                    champ = champ,
+                                    sortState = sortState,
+                                    onSelectOwn = {
+                                        val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                        if (idx != -1) {
+                                            if (sortState == SortState.THEIRPOINTS) {
+                                                viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                            } else {
+                                                viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                            }
+                                        }
+                                    },
+                                    onSelectEnemy = {
+                                        val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                        if (idx != -1) {
+                                            if (sortState == SortState.THEIRPOINTS) {
+                                                viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                            } else {
+                                                viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                            }
+                                        }
+                                    },
+                                    onToggleFavorite = {
+                                        viewModel?.toggleFavoriteStatus(champ.ChampName)
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
             }
+        } else {
+            // Portrait Layout (Existing)
+            StitchesMapCard(
+                mapName = choosenMap,
+                onMapClick = {
+                    viewModel?.clearChoosenMap()
+                }
+            )
 
-            if (alternativePicks.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(12.dp))
+
+            StitchesTeamSelectionRow(
+                ownTeamPicks = ownPicks,
+                enemyTeamPicks = theirPicks,
+                onRemoveOwnPick = { index ->
+                    viewModel?.removePick(index, TeamSide.OWN)
+                },
+                onRemoveEnemyPick = { index ->
+                    viewModel?.removePick(index, TeamSide.THEIR)
+                },
+                isVertical = false
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            StitchesBansSummaryBar(
+                ownBans = ownBans,
+                enemyBans = theirsBans,
+                onRemoveOwnBan = { index ->
+                    viewModel?.removeBan(index, TeamSide.BANNEDOWN)
+                },
+                onRemoveEnemyBan = { index ->
+                    viewModel?.removeBan(index, TeamSide.BANNEDTHEIR)
+                }
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            StitchesStatsSummaryBar(
+                synergyText = synergyScore,
+                counterText = counterScore,
+                advantageText = advantageScore,
+                advantageColor = advantageColor
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            StitchesAiTacticalPicksSection(
+                sortState = sortState,
+                setSortState = { viewModel?.setSortState(it) }
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            StitchesSearchAndFilterRowForChampsSmall(
+                searchQueryOwnTChamps = searchQueryOwnTChamps,
+                roleFilter = roleFilter,
+                favFilter = favFilter,
+                setRoleFilter = { role -> viewModel?.setRoleFilter(role) },
+                updateChampSearchQuery = { query -> viewModel?.updateChampSearchQuery(query) },
+                toggleFavFilter = { viewModel?.toggleFavFilter() }
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 item {
-                    Text(
-                        text = stringResource(id = R.string.stitches_alternative_options),
-                        color = Color.Gray,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(vertical = 4.dp)
-                    )
+                    if (topPick != null) {
+                        StitchesTopRecommendationCard(
+                            champ = topPick,
+                            sortState = sortState,
+                            ownPicks = ownPicks,
+                            theirPicks = theirPicks,
+                            onLockInOwn = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                    }
+                                }
+                            },
+                            onLockInEnemy = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                    }
+                                }
+                            },
+                            onToggleFavorite = {
+                                viewModel?.toggleFavoriteStatus(topPick.ChampName)
+                            }
+                        )
+                    }
                 }
-                items(alternativePicks) { champ ->
-                    StitchesAlternativeOptionItem(
-                        champ = champ,
-                        sortState = sortState,
-                        onSelectOwn = {
-                            val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
-                            if (idx != -1) {
-                                if (sortState == SortState.THEIRPOINTS) {
-                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
-                                } else {
-                                    viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+
+                if (alternativePicks.isNotEmpty()) {
+                    item {
+                        Text(
+                            text = stringResource(id = R.string.stitches_alternative_options),
+                            color = Color.Gray,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
+                    }
+                    items(alternativePicks) { champ ->
+                        StitchesAlternativeOptionItem(
+                            champ = champ,
+                            sortState = sortState,
+                            onSelectOwn = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                    }
                                 }
-                            }
-                        },
-                        onSelectEnemy = {
-                            val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
-                            if (idx != -1) {
-                                if (sortState == SortState.THEIRPOINTS) {
-                                    viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
-                                } else {
-                                    viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                            },
+                            onSelectEnemy = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                    }
                                 }
+                            },
+                            onToggleFavorite = {
+                                viewModel?.toggleFavoriteStatus(champ.ChampName)
                             }
-                        },
-                        onToggleFavorite = {
-                            viewModel?.toggleFavoriteStatus(champ.ChampName)
-                        }
-                    )
+                        )
+                    }
                 }
             }
         }
@@ -1287,16 +1448,13 @@ fun StitchesTeamSelectionRow(
     ownTeamPicks: List<ChampData>,
     enemyTeamPicks: List<ChampData>,
     onRemoveOwnPick: (Int) -> Unit,
-    onRemoveEnemyPick: (Int) -> Unit
+    onRemoveEnemyPick: (Int) -> Unit,
+    isVertical: Boolean = false
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        // Your Team Card
+    val yourTeamCard = @Composable {
         Box(
             modifier = Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
                 .border(1.dp, PrimaryCyan.copy(alpha = 0.4f), shape = RoundedCornerShape(12.dp))
                 .padding(8.dp)
@@ -1344,11 +1502,12 @@ fun StitchesTeamSelectionRow(
                 }
             }
         }
+    }
 
-        // Enemy Team Card
+    val enemyTeamCard = @Composable {
         Box(
             modifier = Modifier
-                .weight(1f)
+                .fillMaxWidth()
                 .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
                 .border(1.dp, Color(0xFFA333FF).copy(alpha = 0.4f), shape = RoundedCornerShape(12.dp))
                 .padding(8.dp)
@@ -1395,6 +1554,24 @@ fun StitchesTeamSelectionRow(
                     }
                 }
             }
+        }
+    }
+
+    if (isVertical) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            yourTeamCard()
+            enemyTeamCard()
+        }
+    } else {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Box(modifier = Modifier.weight(1f)) { yourTeamCard() }
+            Box(modifier = Modifier.weight(1f)) { enemyTeamCard() }
         }
     }
 }
