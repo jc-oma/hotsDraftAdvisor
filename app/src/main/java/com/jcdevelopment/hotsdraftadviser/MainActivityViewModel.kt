@@ -846,88 +846,122 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
         )
     }
 
+    private val jsonParser = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        coerceInputValues = true
+        encodeDefaults = true
+    }
+
     @OptIn(ExperimentalSerializationApi::class)
     private fun loadJson() {
-        var dbChampJson: String?
-        var champData: List<ChampData> = listOf()
-
         viewModelScope.launch(Dispatchers.IO) {
             _isLoading.value = true
             _loadingProgress.value = 0.15f
-            _loadingStatusText.value = "Lese Spieldaten..."
+            _loadingStatusText.value = "Prüfe Datenversion..."
+
             try {
-                dbChampJson = champStringRepository.champStringCode.first()?.jsonString
-                val jsonString = try {
-                    application.assets.open("output.json")
-                } catch (ioException: IOException) {
-                    Log.e(
-                        "JsonAssetViewModel",
-                        "Fehler beim Lesen der Asset-Datei 'outputjson': ${ioException.message}"
-                    )
-                    null
+                val currentAppVersion = try {
+                    val pInfo = application.packageManager.getPackageInfo(application.packageName, 0)
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                        pInfo.longVersionCode.toInt()
+                    } else {
+                        @Suppress("DEPRECATION")
+                        pInfo.versionCode
+                    }
+                } catch (e: Exception) {
+                    1
                 }
 
-                if (jsonString != null || dbChampJson != null) {
+                val storedEntity = champStringRepository.champStringCode.first()
+                val storedVersion = storedEntity?.version ?: -1
+                val dbChampJson = storedEntity?.jsonString
+
+                var champData: List<ChampData> = listOf()
+
+                // SCHNELLER PFAD: Wenn App-Version unverändert ist, lade direkt aus der Datenbank
+                if (storedVersion == currentAppVersion && !dbChampJson.isNullOrEmpty()) {
+                    _loadingProgress.value = 0.40f
+                    _loadingStatusText.value = "Lade aus DB-Cache (v$currentAppVersion)..."
                     try {
-                        _loadingProgress.value = 0.35f
-                        _loadingStatusText.value = "Deserialisiere JSON-Daten..."
-                        champData = if (jsonString != null) {
-                            Json.decodeFromStream<List<ChampData>>(jsonString)
-                        } else if (dbChampJson != null) {
-                            Json.decodeFromString<List<ChampData>>(dbChampJson!!)
-                        } else {
-                            listOf()
+                        champData = jsonParser.decodeFromString<List<ChampData>>(dbChampJson)
+                        Log.d("loadJson", "Erfolgreich aus DB-Cache geladen: ${champData.size} Helden")
+                    } catch (e: Exception) {
+                        Log.e("loadJson", "Fehler beim Dekodieren des DB-Caches, lade Assets neu: ${e.message}")
+                    }
+                }
+
+                // AKTUALISIERUNGS-PFAD: Bei erstem Start, App-Update oder fehlerhaftem Cache
+                if (champData.isEmpty()) {
+                    _loadingProgress.value = 0.35f
+                    _loadingStatusText.value = "Lese & Aktualisiere Spieldaten (v$currentAppVersion)..."
+                    val jsonStream = try {
+                        application.assets.open("output.json")
+                    } catch (ioException: IOException) {
+                        Log.e(
+                            "loadJson",
+                            "Fehler beim Lesen der Asset-Datei 'output.json': ${ioException.message}"
+                        )
+                        null
+                    }
+
+                    if (jsonStream != null) {
+                        champData = jsonStream.use { stream ->
+                            jsonParser.decodeFromStream<List<ChampData>>(stream)
                         }
+                        Log.d("loadJson", "Erfolgreich aus Assets geladen: ${champData.size} Helden")
 
-                        Log.d("TAG", "ChampData erfolgreich gemappt: ${champData}")
-
-                        _allChampsData.value = champData
                         _loadingProgress.value = 0.65f
                         _loadingStatusText.value = "Serialisiere & Speichere Cache..."
-                        val champDataInJson = Json.encodeToString(champData)
+                        val champDataInJson = jsonParser.encodeToString(champData)
 
+                        champStringRepository.resetSettings()
                         champStringRepository.saveOrUpdate(
                             ChampStringCodeEntity(
-                                version = 0,
+                                version = currentAppVersion,
                                 jsonString = champDataInJson
                             )
                         )
+                    } else if (!dbChampJson.isNullOrEmpty()) {
+                        champData = jsonParser.decodeFromString<List<ChampData>>(dbChampJson)
+                    }
+                }
 
-                        _loadingProgress.value = 0.85f
-                        _loadingStatusText.value = "Verarbeite Helden & Karten..."
-                        checkIfChampIsFavorite()
-                        setUniqueMapsInMapScore()
-                        setUniqueCahmpsInChampScores()
-                        getSortedUniqueMaps()
-                        setTranslatedMaps()
-                        
-                        _loadingProgress.value = 0.95f
-                        _loadingStatusText.value = "Finalisiere Daten..."
-                        //Wichtig - bei neuen Helden alles anpassen
-                        _allChampsData.value = _allChampsData.value.map { champ ->
-                            champ.copy(
-                                difficulty = Utilitys.mapDifficultyForChamp(champ.ChampName)!!,
-                                origin = Utilitys.mapChampToOrigin(champ.ChampName)!!,
-                                localName = application.getString(
-                                    Utilitys.mapChampNameToStringRessource(
-                                        champ.ChampName
-                                    )
-                                ),
-                                gameSettingName = getLocalizedChampNames(
-                                    context = application,
-                                    language = currentLanguage.value,
-                                    champKeys = listOf(champ.ChampName)
-                                ).first()
-                            )
-                        }
+                if (champData.isNotEmpty()) {
+                    _allChampsData.value = champData
 
-                    } catch (e: Exception) {
-                        Log.e("TAG", "Fehler beim Mappen der ChampData JSON-Daten: ${e.message}")
-                        e.printStackTrace()
+                    _loadingProgress.value = 0.85f
+                    _loadingStatusText.value = "Verarbeite Helden & Karten..."
+                    checkIfChampIsFavorite()
+                    setUniqueMapsInMapScore()
+                    setUniqueCahmpsInChampScores()
+                    getSortedUniqueMaps()
+                    setTranslatedMaps()
+
+                    _loadingProgress.value = 0.95f
+                    _loadingStatusText.value = "Finalisiere Daten..."
+                    _allChampsData.value = _allChampsData.value.map { champ ->
+                        champ.copy(
+                            difficulty = Utilitys.mapDifficultyForChamp(champ.ChampName)!!,
+                            origin = Utilitys.mapChampToOrigin(champ.ChampName)!!,
+                            localName = application.getString(
+                                Utilitys.mapChampNameToStringRessource(
+                                    champ.ChampName
+                                )
+                            ),
+                            gameSettingName = getLocalizedChampNames(
+                                context = application,
+                                language = currentLanguage.value,
+                                champKeys = listOf(champ.ChampName)
+                            ).first()
+                        )
                     }
                 } else {
-                    Log.e("TAG", "JSON-String konnte nicht aus Assets geladen werden.")
+                    Log.e("loadJson", "ChampData konnte weder aus DB noch aus Assets geladen werden.")
                 }
+            } catch (e: Exception) {
+                Log.e("loadJson", "Fehler in loadJson: ${e.message}")
+                e.printStackTrace()
             } finally {
                 _loadingProgress.value = 1.0f
                 _isLoading.value = false
