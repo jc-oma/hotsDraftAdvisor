@@ -2,9 +2,11 @@ package com.jcdevelopment.hotsdraftadviser.composables.stitches
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -57,7 +59,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.scale
+import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
@@ -211,6 +219,343 @@ fun StitchesIcvRolesRow(champ: ChampData) {
     }
 }
 
+val HexagonShape = GenericShape { size, _ ->
+    val w = size.width
+    val h = size.height
+    moveTo(w * 0.5f, 0f)
+    lineTo(w * 0.933f, h * 0.25f)
+    lineTo(w * 0.933f, h * 0.75f)
+    lineTo(w * 0.5f, h)
+    lineTo(w * 0.067f, h * 0.75f)
+    lineTo(w * 0.067f, h * 0.25f)
+    close()
+}
+
+@Composable
+fun NexusLoadingScreen(
+    viewModel: MainActivityViewModel? = null
+) {
+    val loadingProgress by (viewModel?.loadingProgress?.collectAsState() ?: remember { mutableFloatStateOf(0.66f) })
+    val loadingStatusText by (viewModel?.loadingStatusText?.collectAsState() ?: remember { mutableStateOf("Initialisiere Helden- & Map-Daten") })
+
+    val animatedProgress by animateFloatAsState(
+        targetValue = loadingProgress,
+        animationSpec = tween(durationMillis = 400),
+        label = "LoadingProgressAnimation"
+    )
+
+    val infiniteTransition = rememberInfiniteTransition(label = "NexusLoading")
+
+    val spinSlow by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(14000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "SpinSlow"
+    )
+
+    val spinReverse by infiniteTransition.animateFloat(
+        initialValue = 360f,
+        targetValue = 0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(10000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "SpinReverse"
+    )
+
+    val pulseScale by infiniteTransition.animateFloat(
+        initialValue = 0.96f,
+        targetValue = 1.04f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(3000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "PulseScale"
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0B0E14))
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        // Background atmospheric glows with radial gradient blur reaching further into the screen
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithCache {
+                    onDrawBehind {
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(Color(0xFF69DAFF).copy(alpha = 0.14f), Color.Transparent),
+                                center = Offset(0f, 0f),
+                                radius = 700f
+                            ),
+                            radius = 700f,
+                            center = Offset(0f, 0f)
+                        )
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(Color(0xFF8B00E7).copy(alpha = 0.24f), Color.Transparent),
+                                center = Offset(size.width, size.height),
+                                radius = 850f
+                            ),
+                            radius = 850f,
+                            center = Offset(size.width, size.height)
+                        )
+                    }
+                }
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            // Header
+            Row(
+                modifier = Modifier.padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF69DAFF))
+                )
+                Text(
+                    text = "NEXUS ASSISTANT",
+                    color = Color(0xFFA9ABB3),
+                    style = MaterialTheme.typography.labelSmall,
+                    letterSpacing = 4.sp
+                )
+            }
+
+            // Center Animation & Text Section
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+                modifier = Modifier.weight(1f)
+            ) {
+                // Central Graphic Container
+                Box(
+                    modifier = Modifier
+                        .size(200.dp)
+                        .scale(pulseScale),
+                    contentAlignment = Alignment.Center
+                ) {
+                    // Outer Dashed Rotating Ring
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer { rotationZ = spinSlow }
+                    ) {
+                        drawCircle(
+                            color = Color(0xFF69DAFF).copy(alpha = 0.25f),
+                            radius = size.minDimension / 2 - 4f,
+                            style = Stroke(
+                                width = 1.5.dp.toPx(),
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 12f), 0f)
+                            )
+                        )
+                    }
+
+                    // Inner Reverse Rotating Ring with gradient border
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(20.dp)
+                            .graphicsLayer { rotationZ = spinReverse }
+                            .border(
+                                width = 2.dp,
+                                brush = Brush.sweepGradient(
+                                    listOf(
+                                        Color(0xFF69DAFF),
+                                        Color.Transparent,
+                                        Color(0xFFC280FF),
+                                        Color.Transparent
+                                    )
+                                ),
+                                shape = CircleShape
+                            )
+                    )
+
+                    // Center Glass Circle
+                    Box(
+                        modifier = Modifier
+                            .size(110.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF10131A).copy(alpha = 0.85f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        // Hexagon Container
+                        Box(
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(HexagonShape)
+                                .background(
+                                    Brush.linearGradient(
+                                        listOf(
+                                            Color(0xFF69DAFF).copy(alpha = 0.25f),
+                                            Color(0xFF1C2028),
+                                            Color(0xFF8B00E7).copy(alpha = 0.35f)
+                                        )
+                                    )
+                                )
+                                .padding(1.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(HexagonShape)
+                                    .background(Color(0xFF161A21)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                // Hexagon icon drawn via Canvas
+                                Canvas(modifier = Modifier.size(36.dp)) {
+                                    val path = Path().apply {
+                                        val w = size.width
+                                        val h = size.height
+                                        moveTo(w * 0.5f, 0f)
+                                        lineTo(w * 0.933f, h * 0.25f)
+                                        lineTo(w * 0.933f, h * 0.75f)
+                                        lineTo(w * 0.5f, h)
+                                        lineTo(w * 0.067f, h * 0.75f)
+                                        lineTo(w * 0.067f, h * 0.25f)
+                                        close()
+                                    }
+                                    drawPath(
+                                        path = path,
+                                        color = Color(0xFF69DAFF),
+                                        style = Stroke(width = 3f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Top indicator dot (cyan)
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF69DAFF))
+                    )
+
+                    // Bottom indicator dot (purple)
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFC280FF))
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Title & Subtitle
+                Text(
+                    text = "JSON wird geladen...",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Color(0xFFECEDF6),
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = loadingStatusText,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFFA9ABB3),
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Progress Bar Section
+                Column(
+                    modifier = Modifier.width(240.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF22262F))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(animatedProgress.coerceIn(0.05f, 1f))
+                                .fillMaxHeight()
+                                .clip(CircleShape)
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(
+                                            Color(0xFFC280FF),
+                                            Color(0xFF69DAFF),
+                                            Color(0xFF00C0EA)
+                                        )
+                                    )
+                                )
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "SYSTEM-SYNC",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFF73757D),
+                            letterSpacing = 2.sp
+                        )
+                        Text(
+                            text = "${(animatedProgress * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFF69DAFF),
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 2.sp
+                        )
+                    }
+                }
+            }
+
+            // Footer
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(bottom = 8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Security,
+                    contentDescription = null,
+                    tint = Color(0xFF69DAFF).copy(alpha = 0.7f),
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(
+                    text = "TACTICAL DRAFT ENGINE",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFFA9ABB3).copy(alpha = 0.6f),
+                    letterSpacing = 3.sp
+                )
+            }
+        }
+    }
+}
+
 @Composable
 fun StitchesDraftingAssistantScreen(
     viewModel: MainActivityViewModel? = null,
@@ -223,6 +568,7 @@ fun StitchesDraftingAssistantScreen(
     val isStarRatingMode by (viewModel?.isStarRatingMode?.collectAsState() ?: remember { mutableStateOf(false) })
     val isDisclaymerShown by (viewModel?.isDisclaymerShown?.collectAsState() ?: remember { mutableStateOf(false) })
     val isTutorialShown by (viewModel?.isTutorialShown?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isLoading by (viewModel?.isLoading?.collectAsState() ?: remember { mutableStateOf(false) })
 
     var isStreamCollapsed by remember { mutableStateOf(false) }
     var videoStreamResetKey by remember { mutableIntStateOf(0) }
@@ -234,69 +580,73 @@ fun StitchesDraftingAssistantScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0B0E14))) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            if (isStreamingEnabled) {
-                key(videoStreamResetKey) {
-                    VideoStreamComposable(
-                        isCollapsed = isStreamCollapsed,
-                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                        onRecognizedOwnTeamPicks = { champList ->
-                            viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
-                        },
-                        onRecognizedTheirTeamPicks = { champList ->
-                            viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
-                        },
-                        onRecognizedMapsText = { mapList ->
-                            if (mapList.isNotEmpty()) {
-                                viewModel?.setChosenMapByTextRecognition(mapList.first())
-                            }
-                        },
-                        toggleStreaming = { viewModel?.toggleStreaming() },
-                        onLanguageChanged = { viewModel?.setLanguage(it) }
-                    )
+        if (isLoading) {
+            NexusLoadingScreen(viewModel = viewModel)
+        } else {
+            Column(modifier = Modifier.fillMaxSize()) {
+                if (isStreamingEnabled) {
+                    key(videoStreamResetKey) {
+                        VideoStreamComposable(
+                            isCollapsed = isStreamCollapsed,
+                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                            onRecognizedOwnTeamPicks = { champList ->
+                                viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                            },
+                            onRecognizedTheirTeamPicks = { champList ->
+                                viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                            },
+                            onRecognizedMapsText = { mapList ->
+                                if (mapList.isNotEmpty()) {
+                                    viewModel?.setChosenMapByTextRecognition(mapList.first())
+                                }
+                            },
+                            toggleStreaming = { viewModel?.toggleStreaming() },
+                            onLanguageChanged = { viewModel?.setLanguage(it) }
+                        )
+                    }
                 }
-            }
 
-            AnimatedContent(
-                targetState = choosenMap.isEmpty(),
-                transitionSpec = {
-                    fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
-                            fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
-                },
-                label = "MapTransition"
-            ) { isMapEmpty ->
-                if (isMapEmpty) {
-                    StitchesMapSelectionScreen(
-                        viewModel = viewModel,
-                        isStreamingEnabled = isStreamingEnabled,
-                        isStreamCollapsed = isStreamCollapsed,
-                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                        onToggleStreaming = { viewModel?.toggleStreaming() },
-                        isListMode = isListMode,
-                        onToggleListMode = { viewModel?.toggleListMode() },
-                        isStarRatingMode = isStarRatingMode,
-                        onToggleStarRating = { viewModel?.toggleStarRateMode() },
-                        onTutorial = { viewModel?.toggleTutorial() },
-                        onDisclaimer = { viewModel?.toggleDisclaymer() },
-                        onRefreshClick = handleFullReset
-                    )
-                } else {
-                    StitchesDraftingAssistantMainContent(
-                        viewModel = viewModel,
-                        choosenMap = choosenMap,
-                        onBackClick = onBackClick,
-                        onResetClick = handleFullReset,
-                        isStreamingEnabled = isStreamingEnabled,
-                        isStreamCollapsed = isStreamCollapsed,
-                        onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                        onToggleStreaming = { viewModel?.toggleStreaming() },
-                        isListMode = isListMode,
-                        onToggleListMode = { viewModel?.toggleListMode() },
-                        isStarRatingMode = isStarRatingMode,
-                        onToggleStarRating = { viewModel?.toggleStarRateMode() },
-                        onTutorial = { viewModel?.toggleTutorial() },
-                        onDisclaimer = { viewModel?.toggleDisclaymer() }
-                    )
+                AnimatedContent(
+                    targetState = choosenMap.isEmpty(),
+                    transitionSpec = {
+                        fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
+                                fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
+                    },
+                    label = "MapTransition"
+                ) { isMapEmpty ->
+                    if (isMapEmpty) {
+                        StitchesMapSelectionScreen(
+                            viewModel = viewModel,
+                            isStreamingEnabled = isStreamingEnabled,
+                            isStreamCollapsed = isStreamCollapsed,
+                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                            onToggleStreaming = { viewModel?.toggleStreaming() },
+                            isListMode = isListMode,
+                            onToggleListMode = { viewModel?.toggleListMode() },
+                            isStarRatingMode = isStarRatingMode,
+                            onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                            onTutorial = { viewModel?.toggleTutorial() },
+                            onDisclaimer = { viewModel?.toggleDisclaymer() },
+                            onRefreshClick = handleFullReset
+                        )
+                    } else {
+                        StitchesDraftingAssistantMainContent(
+                            viewModel = viewModel,
+                            choosenMap = choosenMap,
+                            onBackClick = onBackClick,
+                            onResetClick = handleFullReset,
+                            isStreamingEnabled = isStreamingEnabled,
+                            isStreamCollapsed = isStreamCollapsed,
+                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                            onToggleStreaming = { viewModel?.toggleStreaming() },
+                            isListMode = isListMode,
+                            onToggleListMode = { viewModel?.toggleListMode() },
+                            isStarRatingMode = isStarRatingMode,
+                            onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                            onTutorial = { viewModel?.toggleTutorial() },
+                            onDisclaimer = { viewModel?.toggleDisclaymer() }
+                        )
+                    }
                 }
             }
         }
@@ -2408,4 +2758,10 @@ private fun StitchesAlternativeOptionItemPreview() {
 @Composable
 private fun StitchesDraftingAssistantScreenPreview() {
     StitchesDraftingAssistantScreen()
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF0B0E14, widthDp = 400, heightDp = 800)
+@Composable
+private fun NexusLoadingScreenPreview() {
+    NexusLoadingScreen()
 }
