@@ -1578,19 +1578,28 @@ fun StitchesTeamSelectionRow(
 }
 
 @Composable
-fun StitchesTeamSlotItem(champ: ChampData?, isOwn: Boolean, onClick: () -> Unit) {
+fun StitchesTeamSlotItem(
+    champ: ChampData?,
+    isOwn: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val borderColor = if (isOwn) PrimaryCyan else Color(0xFFA333FF)
     Box(
-        modifier = Modifier
-            .height(42.dp)
+        modifier = modifier
             .fillMaxWidth()
+            .aspectRatio(1f)
             .background(Color(0xFF1E2633), shape = RoundedCornerShape(6.dp))
             .border(1.dp, if (champ != null) borderColor else Color.DarkGray, shape = RoundedCornerShape(6.dp))
+            .clip(RoundedCornerShape(6.dp))
             .clickable(enabled = champ != null, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (champ != null) {
-            val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+            val newPickslotImgRes = Utilitys.mapChampNameToNewPickslotDrawable(champ.ChampName)
+            val fallbackImgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
+            val imgRes = newPickslotImgRes ?: fallbackImgRes
+
             if (imgRes != null) {
                 Image(
                     painter = painterResource(id = imgRes),
@@ -1681,9 +1690,9 @@ fun StitchesBanSlotItem(
         contentAlignment = Alignment.Center
     ) {
         if (champ != null) {
-            val bannedImgRes = Utilitys.mapChampNameToBannedPortraitDrawable(champ.ChampName)
+            val newPickslotImgRes = Utilitys.mapChampNameToNewPickslotDrawable(champ.ChampName)
             val fallbackImgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
-            val imgRes = bannedImgRes ?: fallbackImgRes
+            val imgRes = newPickslotImgRes ?: fallbackImgRes
 
             if (imgRes != null) {
                 Image(

@@ -318,6 +318,108 @@ object Utilitys {
         }
     }
 
+    fun mapChampNameToNewPickslotDrawable(champName: String): Int? {
+        when (champName) {
+            "Abathur" -> return R.drawable.new_pickslot_card_portrait_abathur
+            "Alarak" -> return R.drawable.new_pickslot_card_portrait_alarak
+            "Alexstrasza" -> return R.drawable.new_pickslot_card_portrait_alexstrasza
+            "Ana" -> return R.drawable.new_pickslot_card_portrait_ana_card
+            "Anduin" -> return R.drawable.new_pickslot_card_portrait_anduin
+            "Anubarak" -> return R.drawable.new_pickslot_card_portrait_anubarak
+            "Artanis" -> return R.drawable.new_pickslot_card_portrait_artanis
+            "Arthas" -> return R.drawable.new_pickslot_card_portrait_arthas
+            "Auriel" -> return R.drawable.new_pickslot_card_portrait_auriel
+            "Azmodan" -> return R.drawable.new_pickslot_card_portrait_azmodan
+            "Blaze" -> return R.drawable.new_pickslot_card_portrait_blaze
+            "Brightwing" -> return R.drawable.new_pickslot_card_portrait_brightwing
+            "Cassia" -> return R.drawable.new_pickslot_card_portrait_cassia
+            "Chen" -> return R.drawable.new_pickslot_card_portrait_chen
+            "Cho" -> return R.drawable.new_pickslot_card_portrait_cho
+            "Chogall" -> return R.drawable.new_pickslot_card_portrait_cho
+            "Chromie" -> return R.drawable.new_pickslot_card_portrait_chromie
+            "Deathwing" -> return R.drawable.new_pickslot_card_portrait_deathwing
+            "Deckard" -> return R.drawable.new_pickslot_card_portrait_deckard
+            "Dehaka" -> return R.drawable.new_pickslot_card_portrait_dehaka
+            "Diablo" -> return R.drawable.new_pickslot_card_portrait_diablo
+            "DVA" -> return R.drawable.new_pickslot_card_portrait_dva
+            "ETC" -> return R.drawable.new_pickslot_card_portrait_etc
+            "Falstad" -> return R.drawable.new_pickslot_card_portrait_falstad
+            "Fenix" -> return R.drawable.new_pickslot_card_portrait_fenix
+            "Gall" -> return R.drawable.new_pickslot_card_portrait_gall
+            "Garrosh" -> return R.drawable.new_pickslot_card_portrait_garrosh
+            "Gazlowe" -> return R.drawable.new_pickslot_card_portrait_gazlowe
+            "Genji" -> return R.drawable.new_pickslot_card_portrait_genji
+            "Greymane" -> return R.drawable.new_pickslot_card_portrait_greymane
+            "Guldan" -> return R.drawable.new_pickslot_card_portrait_guldan
+            "Hanzo" -> return R.drawable.new_pickslot_card_portrait_hanzo
+            "Hogger" -> return R.drawable.new_pickslot_card_portrait_hogger
+            "Illidan" -> return R.drawable.new_pickslot_card_portrait_illidan
+            "Imperius" -> return R.drawable.new_pickslot_card_portrait_imperius
+            "Jaina" -> return R.drawable.new_pickslot_card_portrait_jaina
+            "Johanna" -> return R.drawable.new_pickslot_card_portrait_johanna
+            "Junkrat" -> return R.drawable.new_pickslot_card_portrait_junkrat
+            "Kaelthas" -> return R.drawable.new_pickslot_card_portrait_kaelthas
+            "Kelthuzad" -> return R.drawable.new_pickslot_card_portrait_kelthuzad
+            "Kerrigan" -> return R.drawable.new_pickslot_card_portrait_kerrigan
+            "Kharazim" -> return R.drawable.new_pickslot_card_portrait_kharazim
+            "Leoric" -> return R.drawable.new_pickslot_card_portrait_leoric
+            "Lili" -> return R.drawable.new_pickslot_card_portrait_lili
+            "Li-Ming" -> return R.drawable.new_pickslot_card_portrait_liming
+            "LtMorales" -> return R.drawable.new_pickslot_card_portrait_ltmorales
+            "Lucio" -> return R.drawable.new_pickslot_card_portrait_lucio
+            "Lunara" -> return R.drawable.new_pickslot_card_portrait_lunara
+            "Maiev" -> return R.drawable.new_pickslot_card_portrait_maiev
+            "Malfurion" -> return R.drawable.new_pickslot_card_portrait_malfurion
+            "Malganis" -> return R.drawable.new_pickslot_card_portrait_malganis
+            "Malthael" -> return R.drawable.new_pickslot_card_portrait_malthael
+            "Medivh" -> return R.drawable.new_pickslot_card_portrait_medivh
+            "Mei" -> return R.drawable.new_pickslot_card_portrait_mei
+            "Mephisto" -> return R.drawable.new_pickslot_card_portrait_mephisto
+            "Muradin" -> return R.drawable.new_pickslot_card_portrait_muradin
+            "Murky" -> return R.drawable.new_pickslot_card_portrait_murky
+            "Nazeebo" -> return R.drawable.new_pickslot_card_portrait_nazeebo
+            "Nova" -> return R.drawable.new_pickslot_card_portrait_nova
+            "Orphea" -> return R.drawable.new_pickslot_card_portrait_orphea
+            "Probius" -> return R.drawable.new_pickslot_card_portrait_probius
+            "Qhira" -> return R.drawable.new_pickslot_card_portrait_qhira
+            "Ragnaros" -> return R.drawable.new_pickslot_card_portrait_ragnaros
+            "Raynor" -> return R.drawable.new_pickslot_card_portrait_raynor
+            "Rehgar" -> return R.drawable.new_pickslot_card_portrait_rehgar
+            "Rexxar" -> return R.drawable.new_pickslot_card_portrait_rexxar
+            "Samuro" -> return R.drawable.new_pickslot_card_portrait_samuro
+            "SgtHammer" -> return R.drawable.new_pickslot_card_portrait_sgthammer
+            "Sonya" -> return R.drawable.new_pickslot_card_portrait_sonya
+            "Stitches" -> return R.drawable.new_pickslot_card_portrait_stitches
+            "Stukov" -> return R.drawable.new_pickslot_card_portrait_stukov
+            "Sylvanas" -> return R.drawable.new_pickslot_card_portrait_sylvanas
+            "Tassadar" -> return R.drawable.new_pickslot_card_portrait_tassadar
+            "Butcher" -> return R.drawable.new_pickslot_card_portrait_thebutcher
+            "TheButcher" -> return R.drawable.new_pickslot_card_portrait_thebutcher
+            "LostVikings" -> return R.drawable.new_pickslot_card_portrait_thelostvikings
+            "TheLostVikings" -> return R.drawable.new_pickslot_card_portrait_thelostvikings
+            "Thrall" -> return R.drawable.new_pickslot_card_portrait_thrall
+            "Tracer" -> return R.drawable.new_pickslot_card_portrait_tracer
+            "Tychus" -> return R.drawable.new_pickslot_card_portrait_tychus
+            "Tyrael" -> return R.drawable.new_pickslot_card_portrait_tyrael
+            "Tyrande" -> return R.drawable.new_pickslot_card_portrait_tyrande
+            "Uther" -> return R.drawable.new_pickslot_card_portrait_uther
+            "Valeera" -> return R.drawable.new_pickslot_card_portrait_valeera
+            "Valla" -> return R.drawable.new_pickslot_card_portrait_valla
+            "Varian" -> return R.drawable.new_pickslot_card_portrait_varian
+            "Whitemane" -> return R.drawable.new_pickslot_card_portrait_whitemane
+            "Xul" -> return R.drawable.new_pickslot_card_portrait_xul
+            "Xalatath" -> return R.drawable.new_pickslot_card_portrait_xalatath
+            "Yrel" -> return R.drawable.new_pickslot_card_portrait_yrel
+            "Zagara" -> return R.drawable.new_pickslot_card_portrait_zagara
+            "Zeratul" -> return R.drawable.new_pickslot_card_portrait_zeratul
+            "Zarya" -> return R.drawable.new_pickslot_card_portrait_zarya
+            "Zuljin" -> return R.drawable.new_pickslot_card_portrait_zuljin
+
+
+            else -> return null
+        }
+    }
+
     fun mapChampNameToRoundPortraitDrawable(champName: String): Int? {
         when (champName) {
             "Abathur" -> return R.drawable.round_portrait_abathur
