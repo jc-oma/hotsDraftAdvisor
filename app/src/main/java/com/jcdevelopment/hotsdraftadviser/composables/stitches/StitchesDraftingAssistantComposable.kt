@@ -88,6 +88,8 @@ import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAbathur
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAuriel
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataSgtHammer
+import com.jcdevelopment.hotsdraftadviser.featuretoggle.FeatureToggle
+import com.jcdevelopment.hotsdraftadviser.featuretoggle.FeatureToggles
 import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
 
 fun getShortChampName(fullName: String): String {
@@ -305,7 +307,7 @@ fun StitchesDraftingAssistantScreen(
                 DisclaimerComposable(onClose = { viewModel?.toggleDisclaymer() })
             }
         }
-
+/*
         if (isTutorialShown) {
             Column(modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.height(48.dp))
@@ -314,7 +316,7 @@ fun StitchesDraftingAssistantScreen(
                     onClose = { viewModel?.toggleTutorial() }
                 )
             }
-        }
+        }*/
     }
 }
 
@@ -1166,7 +1168,7 @@ fun StitchesTopHeaderBar(
                 overflow = TextOverflow.Ellipsis
             )
 
-            if (isStreamingEnabled) {
+            if (FeatureToggles.isEnabled(FeatureToggle.STREAMING_MODE) && isStreamingEnabled) {
                 Spacer(modifier = Modifier.width(8.dp))
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -1254,44 +1256,46 @@ fun StitchesTopHeaderBar(
                     border = BorderStroke(1.dp, PrimaryCyan.copy(alpha = 0.4f)),
                     modifier = Modifier.width(280.dp)
                 ) {
-                    DropdownMenuItem(
-                        text = {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.main_acitivity_menu_streaming_mode),
-                                    color = Color.White,
-                                    fontSize = 15.sp,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Switch(
-                                    checked = isStreamingEnabled,
-                                    onCheckedChange = {
-                                        onToggleStreaming()
-                                        expandedSettings = false
-                                    },
-                                    colors = SwitchDefaults.colors(
-                                        checkedThumbColor = PrimaryCyan,
-                                        checkedTrackColor = PrimaryCyan.copy(alpha = 0.4f),
-                                        uncheckedThumbColor = Color.Gray,
-                                        uncheckedTrackColor = Color(0xFF1E2633),
-                                        checkedBorderColor = PrimaryCyan,
-                                        uncheckedBorderColor = Color(0xFF1E2633)
+                    if (FeatureToggles.isEnabled(FeatureToggle.STREAMING_MODE)) {
+                        DropdownMenuItem(
+                            text = {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.main_acitivity_menu_streaming_mode),
+                                        color = Color.White,
+                                        fontSize = 15.sp,
+                                        modifier = Modifier.weight(1f)
                                     )
-                                )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Switch(
+                                        checked = isStreamingEnabled,
+                                        onCheckedChange = {
+                                            onToggleStreaming()
+                                            expandedSettings = false
+                                        },
+                                        colors = SwitchDefaults.colors(
+                                            checkedThumbColor = PrimaryCyan,
+                                            checkedTrackColor = PrimaryCyan.copy(alpha = 0.4f),
+                                            uncheckedThumbColor = Color.Gray,
+                                            uncheckedTrackColor = Color(0xFF1E2633),
+                                            checkedBorderColor = PrimaryCyan,
+                                            uncheckedBorderColor = Color(0xFF1E2633)
+                                        )
+                                    )
+                                }
+                            },
+                            onClick = {
+                                onToggleStreaming()
+                                expandedSettings = false
                             }
-                        },
-                        onClick = {
-                            onToggleStreaming()
-                            expandedSettings = false
-                        }
-                    )
-                    HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
-                    DropdownMenuItem(
+                        )
+                        HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
+                    }
+                    /*DropdownMenuItem(
                         text = {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -1342,6 +1346,8 @@ fun StitchesTopHeaderBar(
                         }
                     )
                     HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
+                    */
+                    
                     DropdownMenuItem(
                         text = {
                             Text(

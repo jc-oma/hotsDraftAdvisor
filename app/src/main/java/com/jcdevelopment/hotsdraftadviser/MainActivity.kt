@@ -744,7 +744,7 @@ fun MainActivityComposable(
                             DisclaimerComposable(onClose = { toggleDisclaymer() })
                         }
                     }
-
+/*
                     if (isTutorialShown || isFirstStart) {
                         Column {
                             Box(modifier = Modifier.height(48.dp))
@@ -752,7 +752,7 @@ fun MainActivityComposable(
                                 modifier = Modifier.fillMaxSize(),
                                 onClose = { toggleTutorial() })
                         }
-                    }
+                    }*/
                 }
             }
         }
