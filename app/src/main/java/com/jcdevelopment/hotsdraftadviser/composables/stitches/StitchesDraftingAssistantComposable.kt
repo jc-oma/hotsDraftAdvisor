@@ -86,6 +86,7 @@ import com.jcdevelopment.hotsdraftadviser.composables.advertisement.MainWindowAd
 import com.jcdevelopment.hotsdraftadviser.composables.segmentedButton.StitchesSegmentedButtonToOrderChamplistComposable
 import com.jcdevelopment.hotsdraftadviser.dataclasses.ChampData
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAbathur
+import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataAuriel
 import com.jcdevelopment.hotsdraftadviser.dataclasses.exampleChampDataSgtHammer
 import com.jcdevelopment.hotsdraftadviser.ui.theme.PrimaryCyan
 
@@ -2296,6 +2297,19 @@ private fun StitchesBansSummaryBarPreview() {
             enemyBans = listOf(exampleChampDataAbathur),
             onRemoveOwnBan = { _ -> },
             onRemoveEnemyBan = { _ -> }
+        )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFF0B0E14)
+@Composable
+private fun StitchesTeamSelectionRowPreview() {
+    Box(modifier = Modifier.padding(16.dp)) {
+        StitchesTeamSelectionRow(
+            ownTeamPicks = listOf(exampleChampDataSgtHammer, exampleChampDataAuriel),
+            enemyTeamPicks = listOf(exampleChampDataAbathur),
+            onRemoveOwnPick = { _ -> },
+            onRemoveEnemyPick = { _ -> }
         )
     }
 }
