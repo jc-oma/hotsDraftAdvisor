@@ -19,7 +19,7 @@ enum class FeatureToggle(
      * Controls whether the Streaming Mode option (live video stream recognition) is enabled and visible.
      */
     STREAMING_MODE(
-        enabledInDebug = false,
+        enabledInDebug = true,
         enabledInRelease = false
     );
 

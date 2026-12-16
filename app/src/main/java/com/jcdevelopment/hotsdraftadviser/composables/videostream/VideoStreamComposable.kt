@@ -104,6 +104,7 @@ fun VideoStreamComposable(
     val contrast by viewModel.streamImageContrastSetting.collectAsState()
 
     val currentLanguage by viewModel.currentLanguage.collectAsState()
+    val detectedLanguage by viewModel.detectedLanguage.collectAsState()
 
     val isFirstStart by viewModel.isFirstVideoStreamStart.collectAsState()
 
@@ -140,7 +141,8 @@ fun VideoStreamComposable(
         onLanguageChanged = { it -> onLanguageChanged(it) },
         contrast = contrast,
         isFirstStart = isFirstStart,
-        onCompleteFirstStart = { viewModel.completeFirstVideoStreamStart() }
+        onCompleteFirstStart = { viewModel.completeFirstVideoStreamStart() },
+        detectedLanguage = detectedLanguage
     )
 }
 
@@ -174,7 +176,8 @@ fun VideoStreamComposable(
     onLanguageChanged: (String) -> Unit,
     contrast: Float,
     isFirstStart: Boolean = false,
-    onCompleteFirstStart: () -> Unit = {}
+    onCompleteFirstStart: () -> Unit = {},
+    detectedLanguage: GameSettingLanguageEnum
 ) {
     var playerViewRefTmp by remember { mutableStateOf(playerViewRef) }
     var isSettingsExpanded by remember { mutableStateOf(false) }
@@ -378,6 +381,7 @@ fun VideoStreamComposable(
                     DebugOcrOverlay(
                         recognizedTextsLeft = recognizedTextsLeft,
                         recognizedTextsRight = recognizedTextsRight,
+                        detectedLanguage = detectedLanguage,
                         modifier = Modifier.align(Alignment.TopEnd)
                     )
                 }
@@ -473,7 +477,8 @@ private fun VideoStreamViewModelPreview() {
         startStreaming = {},
         debugBitmap = null,
         contrast = 1f,
-        currentLanguage = GameSettingLanguageEnum.ENGLISH
+        currentLanguage = GameSettingLanguageEnum.ENGLISH,
+        detectedLanguage = GameSettingLanguageEnum.ENGLISH
     )
 }
 
@@ -481,6 +486,7 @@ private fun VideoStreamViewModelPreview() {
 private fun DebugOcrOverlay(
     recognizedTextsLeft: List<List<String>>,
     recognizedTextsRight: List<List<String>>,
+    detectedLanguage: GameSettingLanguageEnum,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -514,12 +520,20 @@ private fun DebugOcrOverlay(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "DEBUG (${String.format(Locale.US, "%.1fs", intervalSeconds)})",
-                    color = Color(0xFF00C8EC),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                Column {
+                    Text(
+                        text = "DEBUG (${String.format(Locale.US, "%.1fs", intervalSeconds)})",
+                        color = Color(0xFF00C8EC),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Detected Lang: ${detectedLanguage.displayName} (${detectedLanguage.isoCode})",
+                        color = Color.White,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

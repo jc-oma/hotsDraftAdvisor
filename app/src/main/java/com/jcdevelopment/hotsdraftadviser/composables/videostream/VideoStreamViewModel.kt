@@ -28,6 +28,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
+import java.util.Locale
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -60,6 +61,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.jcdevelopment.hotsdraftadviser.R
+import com.jcdevelopment.hotsdraftadviser.Utilitys
 import com.jcdevelopment.hotsdraftadviser.dataStore.GameSettingLanguageEnum
 import com.jcdevelopment.hotsdraftadviser.dataStore.SettingsRepository
 import com.jcdevelopment.hotsdraftadviser.database.AppDatabase
@@ -126,6 +128,72 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
             started = SharingStarted.WhileSubscribed(5000L),
             initialValue = GameSettingLanguageEnum.ENGLISH
         )
+
+    private val _detectedLanguage = MutableStateFlow<GameSettingLanguageEnum>(
+        GameSettingLanguageEnum.entries.find { it.isoCode == Locale.getDefault().language }
+            ?: GameSettingLanguageEnum.ENGLISH
+    )
+    val detectedLanguage: StateFlow<GameSettingLanguageEnum> = _detectedLanguage.asStateFlow()
+
+    private fun detectLanguageFromTexts(allTexts: List<String>) {
+        if (allTexts.isEmpty()) return
+        val context = getApplication<Application>()
+        val joinedTexts = allTexts.map { it.uppercase(Locale.ROOT) }
+
+        // 1. Check explicit trigger words: "WÄHLT", "PICKING", "ELIGIENDO"
+        for (text in joinedTexts) {
+            when {
+                text.contains("WÄHLT") -> {
+                    _detectedLanguage.value = GameSettingLanguageEnum.GERMAN
+                    return
+                }
+                text.contains("PICKING") -> {
+                    _detectedLanguage.value = GameSettingLanguageEnum.ENGLISH
+                    return
+                }
+                text.contains("ELIGIENDO") -> {
+                    _detectedLanguage.value = GameSettingLanguageEnum.SPANISH
+                    return
+                }
+                text.contains("SELEZIONE") -> {
+                    _detectedLanguage.value = GameSettingLanguageEnum.ITALIAN
+                    return
+                }
+                text.contains("SELECCION") -> {
+                    _detectedLanguage.value = GameSettingLanguageEnum.FRENCH
+                    return
+                }
+            }
+        }
+
+        // 2. Score matches against localized champion and map names from Utilitys pointing to localized strings.xml
+        var bestLanguage = _detectedLanguage.value
+        var maxMatches = 0
+
+        for (lang in GameSettingLanguageEnum.entries) {
+            val champNames = Utilitys.getLocalizedChampNames(context, lang).map { it.uppercase(Locale.ROOT) }
+            val mapNames = Utilitys.getLocalizedMapNames(context, lang).map { it.uppercase(Locale.ROOT) }
+
+            var matches = 0
+            for (t in joinedTexts) {
+                if (t.length >= 3) {
+                    if (champNames.any { it.contains(t) || t.contains(it) } ||
+                        mapNames.any { it.contains(t) || t.contains(it) }) {
+                        matches++
+                    }
+                }
+            }
+
+            if (matches > maxMatches) {
+                maxMatches = matches
+                bestLanguage = lang
+            }
+        }
+
+        if (maxMatches > 0) {
+            _detectedLanguage.value = bestLanguage
+        }
+    }
 
 
     private val _isActuallyPlaying = MutableStateFlow(false)
@@ -776,6 +844,10 @@ class VideoStreamViewModel @OptIn(UnstableApi::class) constructor
                 theirFifthChampTexts
             )
             _recognizedMap.value = mapText
+
+            val allDetectedTexts = ownFirstChampTexts + ownSecChampTexts + ownThirdChampTexts + ownFourthChampTexts + ownFifthChampTexts +
+                theirFirstChampTexts + theirSecChampTexts + theirThirdChampTexts + theirFourthChampTexts + theirFifthChampTexts + mapText
+            detectLanguageFromTexts(allDetectedTexts)
 
 
         } catch (e: Exception) {
