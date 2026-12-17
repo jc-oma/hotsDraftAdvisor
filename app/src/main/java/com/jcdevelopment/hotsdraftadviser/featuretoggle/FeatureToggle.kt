@@ -20,7 +20,7 @@ enum class FeatureToggle(
      */
     STREAMING_MODE(
         enabledInDebug = true,
-        enabledInRelease = false
+        enabledInRelease = true
     );
 
     /**
