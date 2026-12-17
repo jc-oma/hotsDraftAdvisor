@@ -579,30 +579,57 @@ fun StitchesDraftingAssistantScreen(
         Unit
     }
 
+    val configuration = LocalConfiguration.current
+    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
     Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0B0E14))) {
         if (isLoading) {
             NexusLoadingScreen(viewModel = viewModel)
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
                 if (isStreamingEnabled) {
-                    key(videoStreamResetKey) {
-                        VideoStreamComposable(
-                            isCollapsed = isStreamCollapsed,
-                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                            onRecognizedOwnTeamPicks = { champList ->
-                                viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
-                            },
-                            onRecognizedTheirTeamPicks = { champList ->
-                                viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
-                            },
-                            onRecognizedMapsText = { mapList ->
-                                if (mapList.isNotEmpty()) {
-                                    viewModel?.setChosenMapByTextRecognition(mapList.first())
-                                }
-                            },
-                            toggleStreaming = { viewModel?.toggleStreaming() },
-                            onLanguageChanged = { viewModel?.setLanguage(it) }
-                        )
+                    if (!isLandscape) {
+                        key(videoStreamResetKey) {
+                            VideoStreamComposable(
+                                isCollapsed = isStreamCollapsed,
+                                onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                                onRecognizedOwnTeamPicks = { champList ->
+                                    viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                                },
+                                onRecognizedTheirTeamPicks = { champList ->
+                                    viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                                },
+                                onRecognizedMapsText = { mapList ->
+                                    if (mapList.isNotEmpty()) {
+                                        viewModel?.setChosenMapByTextRecognition(mapList.first())
+                                    }
+                                },
+                                toggleStreaming = { viewModel?.toggleStreaming() },
+                                onLanguageChanged = { viewModel?.setLanguage(it) },
+                                isLandscape = false
+                            )
+                        }
+                    } else if (choosenMap.isEmpty()) {
+                        key(videoStreamResetKey) {
+                            VideoStreamComposable(
+                                isCollapsed = true,
+                                onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                                onRecognizedOwnTeamPicks = { champList ->
+                                    viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                                },
+                                onRecognizedTheirTeamPicks = { champList ->
+                                    viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                                },
+                                onRecognizedMapsText = { mapList ->
+                                    if (mapList.isNotEmpty()) {
+                                        viewModel?.setChosenMapByTextRecognition(mapList.first())
+                                    }
+                                },
+                                toggleStreaming = { viewModel?.toggleStreaming() },
+                                onLanguageChanged = { viewModel?.setLanguage(it) },
+                                isLandscape = true
+                            )
+                        }
                     }
                 }
 
@@ -1168,7 +1195,7 @@ fun StitchesDraftingAssistantMainContent(
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Left Column (Map, Teams, Bans, Stats)
+                // Left Column (Map, VideoStream, Teams, Bans, Stats)
                 Column(
                     modifier = Modifier
                         .weight(0.42f)
@@ -1183,6 +1210,27 @@ fun StitchesDraftingAssistantMainContent(
                         }
                     )
 
+                    if (isStreamingEnabled) {
+                        VideoStreamComposable(
+                            isCollapsed = isStreamCollapsed,
+                            onToggleCollapse = onToggleCollapse,
+                            onRecognizedOwnTeamPicks = { champList ->
+                                viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                            },
+                            onRecognizedTheirTeamPicks = { champList ->
+                                viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                            },
+                            onRecognizedMapsText = { mapList ->
+                                if (mapList.isNotEmpty()) {
+                                    viewModel?.setChosenMapByTextRecognition(mapList.first())
+                                }
+                            },
+                            toggleStreaming = { viewModel?.toggleStreaming() },
+                            onLanguageChanged = { viewModel?.setLanguage(it) },
+                            isLandscape = true
+                        )
+                    }
+
                     StitchesTeamSelectionRow(
                         ownTeamPicks = ownPicks,
                         enemyTeamPicks = theirPicks,
@@ -1192,7 +1240,7 @@ fun StitchesDraftingAssistantMainContent(
                         onRemoveEnemyPick = { index ->
                             viewModel?.removePick(index, TeamSide.THEIR)
                         },
-                        isVertical = true
+                        isVertical = false
                     )
 
                     StitchesBansSummaryBar(

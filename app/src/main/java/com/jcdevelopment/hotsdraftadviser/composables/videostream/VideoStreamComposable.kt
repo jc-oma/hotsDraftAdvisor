@@ -3,6 +3,12 @@ package com.jcdevelopment.hotsdraftadviser.composables.videostream
 import android.graphics.Bitmap
 import android.util.Log
 import android.widget.ImageButton
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +21,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDropUp
@@ -78,7 +87,8 @@ fun VideoStreamComposable(
     onRecognizedOwnTeamPicks: (List<List<String>>) -> Unit = {},
     onRecognizedTheirTeamPicks: (List<List<String>>) -> Unit = {},
     onRecognizedMapsText: (List<String>) -> Unit = {},
-    onLanguageChanged: (String) -> Unit
+    onLanguageChanged: (String) -> Unit,
+    isLandscape: Boolean = false
 ) {
     LaunchedEffect(Unit) {
         viewModel.resetState()
@@ -142,7 +152,8 @@ fun VideoStreamComposable(
         contrast = contrast,
         isFirstStart = isFirstStart,
         onCompleteFirstStart = { viewModel.completeFirstVideoStreamStart() },
-        detectedLanguage = detectedLanguage
+        detectedLanguage = detectedLanguage,
+        isLandscape = isLandscape
     )
 }
 
@@ -177,7 +188,8 @@ fun VideoStreamComposable(
     contrast: Float,
     isFirstStart: Boolean = false,
     onCompleteFirstStart: () -> Unit = {},
-    detectedLanguage: GameSettingLanguageEnum
+    detectedLanguage: GameSettingLanguageEnum,
+    isLandscape: Boolean = false
 ) {
     var playerViewRefTmp by remember { mutableStateOf(playerViewRef) }
     var isSettingsExpanded by remember { mutableStateOf(false) }
@@ -305,140 +317,306 @@ fun VideoStreamComposable(
             verticalArrangement = Arrangement.Center
         ) {
 
-            if (!isCollapsed) {
-                Spacer(modifier = Modifier.height(48.dp))
-                Row(horizontalArrangement = Arrangement.Center) {
-                    Text("Currently in ${currentLanguage.displayName} Streaming Mode")
-                    Spacer(modifier = Modifier.width(8.dp))
-                }
-            }
-            // PlayerView einbetten
-            Box(
-                modifier = boxModifier
-                    .then(
-                        if (isDebug) {
-                            Modifier.clickable { isDebugOverlayVisible = !isDebugOverlayVisible }
-                        } else {
-                            Modifier
-                        }
-                    )
-            ) {
-                if (playerInstance != null) {
-                    Column {
-                        AndroidView(
-                            factory = { ctx ->
-                                PlayerView(ctx).apply {
-                                    player = playerInstance
-                                    useController = false
-                                }.also { view ->
-                                    Log.d(
-                                        "VideoStreamingScreen",
-                                        "AndroidView Factory: PlayerView created and ref set."
-                                    )
-                                    playerViewRefTmp = view // WICHTIG: Referenz hier setzen
-                                    // Kein direkter Start mehr hier, LaunchedEffect übernimmt das
-                                }
-                            },
-                            update = { view ->
+    if (isLandscape) {
+        // Compact Landscape layout for embedding inside the Left Column pink box
+        Box(
+            modifier = boxModifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color(0xFF0B0E14))
+                .border(1.5.dp, Color(0xFFFF007F).copy(alpha = 0.8f), RoundedCornerShape(12.dp))
+                .then(
+                    if (isDebug) {
+                        Modifier.clickable { isDebugOverlayVisible = !isDebugOverlayVisible }
+                    } else {
+                        Modifier
+                    }
+                )
+        ) {
+            if (playerInstance != null) {
+                Column {
+                    AndroidView(
+                        factory = { ctx ->
+                            PlayerView(ctx).apply {
+                                player = playerInstance
+                                useController = false
+                            }.also { view ->
                                 Log.d(
                                     "VideoStreamingScreen",
-                                    "AndroidView Update: view.player = playerInstance."
+                                    "AndroidView Factory: PlayerView created and ref set."
                                 )
-                                view.player = playerInstance
-                                // Kein direkter Start mehr hier, LaunchedEffect übernimmt das
-                            },
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                    if (!playerInstance.isPlaying) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(Color.Black.copy(alpha = 0.8f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                CircularProgressIndicator(
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = "Warte auf Stream...",
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
+                                playerViewRefTmp = view
                             }
-                        }
-                    }
-                } else {
-                    Text("Player wird initialisiert...")
-                }
-
-                if (isDebug && isDebugOverlayVisible) {
-                    DebugOcrOverlay(
-                        recognizedTextsLeft = recognizedTextsLeft,
-                        recognizedTextsRight = recognizedTextsRight,
-                        detectedLanguage = detectedLanguage,
-                        modifier = Modifier.align(Alignment.TopEnd)
+                        },
+                        update = { view ->
+                            view.player = playerInstance
+                        },
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
+                if (!playerInstance.isPlaying) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = 0.8f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Warte auf Stream...",
+                                color = Color.White,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                }
+            } else {
+                Text(
+                    text = "Player wird initialisiert...",
+                    color = Color.White,
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
+
+            if (isDebug && isDebugOverlayVisible) {
+                DebugOcrOverlay(
+                    recognizedTextsLeft = recognizedTextsLeft,
+                    recognizedTextsRight = recognizedTextsRight,
+                    detectedLanguage = detectedLanguage,
+                    modifier = Modifier.align(Alignment.TopEnd)
+                )
             }
 
             if (!isCollapsed) {
-                Spacer(modifier = Modifier.height(10.dp))
-
+                // Top-Left Badge: LIVE STREAM (Pink glowing dot)
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(8.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.Black.copy(alpha = 0.65f))
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Spacer(modifier = Modifier.weight(0.1f))
-                    Icon(
-                        imageVector = Icons.Default.ArrowDropUp,
-                        contentDescription = "Collapse stream",
-                        tint = Color.White,
-                        modifier = Modifier
-                            .clickable(onClick = onToggleCollapse)
-                            .weight(0.4f),
-                    )
-                    Spacer(modifier = Modifier.weight(0.05f))
-                    Button(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(52.dp),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFF00C8EC),
-                            contentColor = Color(0xFF002535)
+                    val infiniteTransition = rememberInfiniteTransition(label = "LivePulse")
+                    val pulseAlpha by infiniteTransition.animateFloat(
+                        initialValue = 0.3f,
+                        targetValue = 1.0f,
+                        animationSpec = infiniteRepeatable(
+                            animation = tween(durationMillis = 800, easing = LinearEasing),
+                            repeatMode = RepeatMode.Reverse
                         ),
-                        onClick = {
-                            toggleStreaming()
-                        }) {
-                        Text(
-                            text = "Manual Mode",
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp
-                            ),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                    Spacer(modifier = Modifier.weight(0.1f))
+                        label = "pulseAlpha"
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .graphicsLayer { alpha = pulseAlpha }
+                            .background(Color(0xFFFF007F), shape = CircleShape)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "LIVE STREAM",
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                // Bottom-Right: Settings and Collapse overlay controls
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(8.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.Black.copy(alpha = 0.65f))
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.Tune,
                         contentDescription = "Settings",
                         modifier = Modifier
-                            .weight(0.4f)
+                            .size(18.dp)
                             .clickable {
                                 isSettingsExpanded = !isSettingsExpanded
                             },
                         tint = Color(0xFF00C8EC)
                     )
-                    Spacer(modifier = Modifier.weight(0.1f))
+                    Icon(
+                        imageVector = Icons.Default.ArrowDropUp,
+                        contentDescription = "Collapse stream",
+                        tint = Color.White,
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clickable(onClick = onToggleCollapse)
+                    )
                 }
             }
+        }
+    } else {
+        // Standard Portrait layout
+        Column {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+
+                if (!isCollapsed) {
+                    Spacer(modifier = Modifier.height(48.dp))
+                    Row(horizontalArrangement = Arrangement.Center) {
+                        Text("Currently in ${currentLanguage.displayName} Streaming Mode")
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
+                }
+                // PlayerView einbetten
+                Box(
+                    modifier = boxModifier
+                        .then(
+                            if (isDebug) {
+                                Modifier.clickable { isDebugOverlayVisible = !isDebugOverlayVisible }
+                            } else {
+                                Modifier
+                            }
+                        )
+                ) {
+                    if (playerInstance != null) {
+                        Column {
+                            AndroidView(
+                                factory = { ctx ->
+                                    PlayerView(ctx).apply {
+                                        player = playerInstance
+                                        useController = false
+                                    }.also { view ->
+                                        Log.d(
+                                            "VideoStreamingScreen",
+                                            "AndroidView Factory: PlayerView created and ref set."
+                                        )
+                                        playerViewRefTmp = view // WICHTIG: Referenz hier setzen
+                                        // Kein direkter Start mehr hier, LaunchedEffect übernimmt das
+                                    }
+                                },
+                                update = { view ->
+                                    Log.d(
+                                        "VideoStreamingScreen",
+                                        "AndroidView Update: view.player = playerInstance."
+                                    )
+                                    view.player = playerInstance
+                                    // Kein direkter Start mehr hier, LaunchedEffect übernimmt das
+                                },
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        if (!playerInstance.isPlaying) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color.Black.copy(alpha = 0.8f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    CircularProgressIndicator(
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Text(
+                                        text = "Warte auf Stream...",
+                                        color = Color.White,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        Text("Player wird initialisiert...")
+                    }
+
+                    if (isDebug && isDebugOverlayVisible) {
+                        DebugOcrOverlay(
+                            recognizedTextsLeft = recognizedTextsLeft,
+                            recognizedTextsRight = recognizedTextsRight,
+                            detectedLanguage = detectedLanguage,
+                            modifier = Modifier.align(Alignment.TopEnd)
+                        )
+                    }
+                }
+
+                if (!isCollapsed) {
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Spacer(modifier = Modifier.weight(0.1f))
+                        Icon(
+                            imageVector = Icons.Default.ArrowDropUp,
+                            contentDescription = "Collapse stream",
+                            tint = Color.White,
+                            modifier = Modifier
+                                .clickable(onClick = onToggleCollapse)
+                                .weight(0.4f),
+                        )
+                        Spacer(modifier = Modifier.weight(0.05f))
+                        Button(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(52.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF00C8EC),
+                                contentColor = Color(0xFF002535)
+                            ),
+                            onClick = {
+                                toggleStreaming()
+                            }) {
+                            Text(
+                                text = "Manual Mode",
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 16.sp
+                                ),
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                        Spacer(modifier = Modifier.weight(0.1f))
+                        Icon(
+                            imageVector = Icons.Default.Tune,
+                            contentDescription = "Settings",
+                            modifier = Modifier
+                                .weight(0.4f)
+                                .clickable {
+                                    isSettingsExpanded = !isSettingsExpanded
+                                },
+                            tint = Color(0xFF00C8EC)
+                        )
+                        Spacer(modifier = Modifier.weight(0.1f))
+                    }
+                }
+
+                //TODO Debug Error if necessary
+                /*
+                errorMessage?.let {
+                    Text(
+                        text = it,
+                        color = Color.Red,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }*/
+            }
+        }
+    }
 
             //TODO Debug Error if necessary
             /*
