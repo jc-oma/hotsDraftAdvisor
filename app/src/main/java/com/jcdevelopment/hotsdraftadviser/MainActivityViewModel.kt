@@ -140,7 +140,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     private val _isStreamingEnabled = MutableStateFlow(true)
     private val _isLoading = MutableStateFlow(true)
     private val _loadingProgress = MutableStateFlow(0f)
-    private val _loadingStatusText = MutableStateFlow("Initialisiere Helden- & Map-Daten")
+    private val _loadingStatusText = MutableStateFlow(application.getString(R.string.nexus_init_heroes_maps))
 
     private val _allChampsData = MutableStateFlow<List<ChampData>>(emptyList())
 
@@ -871,7 +871,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
         viewModelScope.launch(Dispatchers.IO) {
             _isLoading.value = true
             _loadingProgress.value = 0.15f
-            _loadingStatusText.value = "Prüfe Datenversion..."
+            _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_check_data_version)
 
             try {
                 val currentAppVersion = try {
@@ -895,7 +895,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                 // SCHNELLER PFAD: Wenn App-Version unverändert ist, lade direkt aus der Datenbank
                 if (storedVersion == currentAppVersion && !dbChampJson.isNullOrEmpty()) {
                     _loadingProgress.value = 0.40f
-                    _loadingStatusText.value = "Lade aus DB-Cache (v$currentAppVersion)..."
+                    _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_load_db_cache, currentAppVersion)
                     try {
                         champData = jsonParser.decodeFromString<List<ChampData>>(dbChampJson)
                         Log.d("loadJson", "Erfolgreich aus DB-Cache geladen: ${champData.size} Helden")
@@ -907,7 +907,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                 // AKTUALISIERUNGS-PFAD: Bei erstem Start, App-Update oder fehlerhaftem Cache
                 if (champData.isEmpty()) {
                     _loadingProgress.value = 0.35f
-                    _loadingStatusText.value = "Lese & Aktualisiere Spieldaten (v$currentAppVersion)..."
+                    _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_read_update_game_data, currentAppVersion)
                     val jsonStream = try {
                         application.assets.open("output.json")
                     } catch (ioException: IOException) {
@@ -925,7 +925,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                         Log.d("loadJson", "Erfolgreich aus Assets geladen: ${champData.size} Helden")
 
                         _loadingProgress.value = 0.65f
-                        _loadingStatusText.value = "Serialisiere & Speichere Cache..."
+                        _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_serialize_save_cache)
                         val champDataInJson = jsonParser.encodeToString(champData)
 
                         champStringRepository.resetSettings()
@@ -944,7 +944,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                     _allChampsData.value = champData
 
                     _loadingProgress.value = 0.85f
-                    _loadingStatusText.value = "Verarbeite Helden & Karten..."
+                    _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_process_heroes_maps)
                     checkIfChampIsFavorite()
                     setUniqueMapsInMapScore()
                     setUniqueCahmpsInChampScores()
@@ -952,7 +952,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                     setTranslatedMaps()
 
                     _loadingProgress.value = 0.95f
-                    _loadingStatusText.value = "Finalisiere Daten..."
+                    _loadingStatusText.value = getApplication<Application>().getString(R.string.nexus_finalize_data)
                     _allChampsData.value = _allChampsData.value.map { champ ->
                         champ.copy(
                             difficulty = Utilitys.mapDifficultyForChamp(champ.ChampName)!!,

@@ -196,8 +196,14 @@
     <string name="clear_search">WYCZYŚĆ WYSZUKIWANIE</string>
     <string name="main_activity_menu_keep_screen_on">Ekran zawsze włączony</string>
     <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
-    <string name="nexus_json_loading">Ładowanie JSON...</string>
+    <string name="nexus_json_loading">Ładowanie JSON…</string>
     <string name="nexus_init_heroes_maps">Inicjalizowanie danych bohaterów i map</string>
     <string name="nexus_system_sync">SYNCHRONIZACJA SYSTEMU</string>
     <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
+    <string name="nexus_check_data_version">Sprawdzanie wersji danych…</string>
+    <string name="nexus_load_db_cache">Ładowanie z pamięci podręcznej DB (v%d)…</string>
+    <string name="nexus_read_update_game_data">Odczytywanie i aktualizowanie danych gry (v%d)…</string>
+    <string name="nexus_serialize_save_cache">Serializowanie i zapisywanie pamięci podręcznej…</string>
+    <string name="nexus_process_heroes_maps">Przetwarzanie bohaterów i map…</string>
+    <string name="nexus_finalize_data">Finalizowanie danych…</string>
 </resources>

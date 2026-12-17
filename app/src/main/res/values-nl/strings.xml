@@ -196,8 +196,14 @@
     <string name="clear_search">ZOEKOPDRACHT WISSEN</string>
     <string name="main_activity_menu_keep_screen_on">Scherm altijd aan</string>
     <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
-    <string name="nexus_json_loading">JSON laden...</string>
+    <string name="nexus_json_loading">JSON laden…</string>
     <string name="nexus_init_heroes_maps">Hero &amp; Map data initialiseren</string>
     <string name="nexus_system_sync">SYSTEM-SYNC</string>
     <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
+    <string name="nexus_check_data_version">Gegevensversie controleren…</string>
+    <string name="nexus_load_db_cache">Laden vanuit DB-cache (v%d)…</string>
+    <string name="nexus_read_update_game_data">Spelgegevens lezen &amp; bijwerken (v%d)…</string>
+    <string name="nexus_serialize_save_cache">Cache serialiseren en opslaan…</string>
+    <string name="nexus_process_heroes_maps">Held &amp; Kaart gegevens verwerken…</string>
+    <string name="nexus_finalize_data">Gegevens finaliseren…</string>
 </resources>

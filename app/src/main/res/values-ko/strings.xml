@@ -197,8 +197,14 @@
     <string name="clear_search">검색 초기화</string>
     <string name="main_activity_menu_keep_screen_on">항상 화면 켜기</string>
     <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
-    <string name="nexus_json_loading">JSON 로딩 중...</string>
+    <string name="nexus_json_loading">JSON 로딩 중…</string>
     <string name="nexus_init_heroes_maps">영웅 및 전장 데이터 초기화 중</string>
     <string name="nexus_system_sync">시스템 동기화</string>
     <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
+    <string name="nexus_check_data_version">데이터 버전 확인 중…</string>
+    <string name="nexus_load_db_cache">DB 캐시에서 로딩 중 (v%d)…</string>
+    <string name="nexus_read_update_game_data">게임 데이터 읽기 및 업데이트 중 (v%d)…</string>
+    <string name="nexus_serialize_save_cache">캐시 직렬화 및 저장 중…</string>
+    <string name="nexus_process_heroes_maps">영웅 및 전장 처리 중…</string>
+    <string name="nexus_finalize_data">데이터 최종 정리 중…</string>
 </resources>

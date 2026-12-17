@@ -196,8 +196,14 @@
     <string name="clear_search">CANCELLA RICERCA</string>
     <string name="main_activity_menu_keep_screen_on">Schermo sempre acceso</string>
     <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
-    <string name="nexus_json_loading">Caricamento JSON...</string>
+    <string name="nexus_json_loading">Caricamento JSON…</string>
     <string name="nexus_init_heroes_maps">Inizializzazione dati eroi e mappe</string>
     <string name="nexus_system_sync">SINCRONIZZAZIONE SISTEMA</string>
     <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
+    <string name="nexus_check_data_version">Controllo versione dati…</string>
+    <string name="nexus_load_db_cache">Caricamento dalla cache DB (v%d)…</string>
+    <string name="nexus_read_update_game_data">Lettura e aggiornamento dati di gioco (v%d)…</string>
+    <string name="nexus_serialize_save_cache">Serializzazione e salvataggio cache…</string>
+    <string name="nexus_process_heroes_maps">Elaborazione eroi e mappe…</string>
+    <string name="nexus_finalize_data">Finalizzazione dati…</string>
 </resources>
