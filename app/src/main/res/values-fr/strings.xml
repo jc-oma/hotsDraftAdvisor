@@ -194,4 +194,10 @@
     <string name="no_results_found">Aucun résultat trouvé</string>
     <string name="no_results_found_desc">Nous n\'avons trouvé aucune carte correspondant à votre recherche. Vérifiez l\'orthographe ou utilisez un autre mot-clé.</string>
     <string name="clear_search">EFFACER LA RECHERCHE</string>
+    <string name="main_activity_menu_keep_screen_on">Écran toujours allumé</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">Chargement du JSON...</string>
+    <string name="nexus_init_heroes_maps">Initialisation des données de héros et de cartes</string>
+    <string name="nexus_system_sync">SYNCHRO SYSTÈME</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

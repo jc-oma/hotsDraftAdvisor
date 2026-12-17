@@ -194,4 +194,10 @@
     <string name="no_results_found">Brak wyników</string>
     <string name="no_results_found_desc">Nie znaleźliśmy map pasujących do Twojego wyszukiwania. Sprawdź pisownię lub użyj innego słowa kluczowego.</string>
     <string name="clear_search">WYCZYŚĆ WYSZUKIWANIE</string>
+    <string name="main_activity_menu_keep_screen_on">Ekran zawsze włączony</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">Ładowanie JSON...</string>
+    <string name="nexus_init_heroes_maps">Inicjalizowanie danych bohaterów i map</string>
+    <string name="nexus_system_sync">SYNCHRONIZACJA SYSTEMU</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

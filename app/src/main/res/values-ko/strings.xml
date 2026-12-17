@@ -195,4 +195,10 @@
     <string name="no_results_found">검색 결과가 없습니다</string>
     <string name="no_results_found_desc">검색어와 일치하는 전장을 찾을 수 없습니다. 철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
     <string name="clear_search">검색 초기화</string>
+    <string name="main_activity_menu_keep_screen_on">항상 화면 켜기</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">JSON 로딩 중...</string>
+    <string name="nexus_init_heroes_maps">영웅 및 전장 데이터 초기화 중</string>
+    <string name="nexus_system_sync">시스템 동기화</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

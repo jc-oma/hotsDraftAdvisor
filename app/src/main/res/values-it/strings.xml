@@ -194,4 +194,10 @@
     <string name="no_results_found">Nessun risultato trovato</string>
     <string name="no_results_found_desc">Non siamo riusciti a trovare mappe corrispondenti alla tua ricerca. Controlla l\'ortografia o prova una parola chiave diversa.</string>
     <string name="clear_search">CANCELLA RICERCA</string>
+    <string name="main_activity_menu_keep_screen_on">Schermo sempre acceso</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">Caricamento JSON...</string>
+    <string name="nexus_init_heroes_maps">Inizializzazione dati eroi e mappe</string>
+    <string name="nexus_system_sync">SINCRONIZZAZIONE SISTEMA</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

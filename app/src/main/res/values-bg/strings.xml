@@ -195,4 +195,10 @@
     <string name="no_results_found">Няма намерени резултати</string>
     <string name="no_results_found_desc">Не можахме да намерим карти, отговарящи на вашето търсене. Проверете правописа или използвайте друга ключова дума.</string>
     <string name="clear_search">ИЗЧИСТВАНЕ НА ТЪРСЕНЕТО</string>
+    <string name="main_activity_menu_keep_screen_on">Винаги на екран</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">Зареждане на JSON...</string>
+    <string name="nexus_init_heroes_maps">Инициализиране на данни за герои и карти</string>
+    <string name="nexus_system_sync">СИСТЕМЕН СИНХРОН</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

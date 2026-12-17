@@ -236,7 +236,8 @@ fun NexusLoadingScreen(
     viewModel: MainActivityViewModel? = null
 ) {
     val loadingProgress by (viewModel?.loadingProgress?.collectAsState() ?: remember { mutableFloatStateOf(0.66f) })
-    val loadingStatusText by (viewModel?.loadingStatusText?.collectAsState() ?: remember { mutableStateOf("Initialisiere Helden- & Map-Daten") })
+    val defaultStatusText = stringResource(id = R.string.nexus_init_heroes_maps)
+    val loadingStatusText by (viewModel?.loadingStatusText?.collectAsState() ?: remember { mutableStateOf(defaultStatusText) })
 
     val animatedProgress by animateFloatAsState(
         targetValue = loadingProgress,
@@ -331,7 +332,7 @@ fun NexusLoadingScreen(
                         .background(Color(0xFF69DAFF))
                 )
                 Text(
-                    text = "NEXUS ASSISTANT",
+                    text = stringResource(id = R.string.nexus_assistant),
                     color = Color(0xFFA9ABB3),
                     style = MaterialTheme.typography.labelSmall,
                     letterSpacing = 4.sp
@@ -465,7 +466,7 @@ fun NexusLoadingScreen(
 
                 // Title & Subtitle
                 Text(
-                    text = "JSON wird geladen...",
+                    text = stringResource(id = R.string.nexus_json_loading),
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color(0xFFECEDF6),
                     fontWeight = FontWeight.Bold
@@ -517,7 +518,7 @@ fun NexusLoadingScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "SYSTEM-SYNC",
+                            text = stringResource(id = R.string.nexus_system_sync),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFF73757D),
                             letterSpacing = 2.sp
@@ -546,7 +547,7 @@ fun NexusLoadingScreen(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = "TACTICAL DRAFT ENGINE",
+                    text = stringResource(id = R.string.nexus_tactical_draft_engine),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color(0xFFA9ABB3).copy(alpha = 0.6f),
                     letterSpacing = 3.sp
@@ -569,6 +570,7 @@ fun StitchesDraftingAssistantScreen(
     val isDisclaymerShown by (viewModel?.isDisclaymerShown?.collectAsState() ?: remember { mutableStateOf(false) })
     val isTutorialShown by (viewModel?.isTutorialShown?.collectAsState() ?: remember { mutableStateOf(false) })
     val isLoading by (viewModel?.isLoading?.collectAsState() ?: remember { mutableStateOf(false) })
+    val isKeepScreenOn by (viewModel?.isKeepScreenOn?.collectAsState() ?: remember { mutableStateOf(true) })
 
     var isStreamCollapsed by remember { mutableStateOf(false) }
     var videoStreamResetKey by remember { mutableIntStateOf(0) }
@@ -619,7 +621,9 @@ fun StitchesDraftingAssistantScreen(
                             isStarRatingMode = isStarRatingMode,
                             onToggleStarRating = { viewModel?.toggleStarRateMode() },
                             onTutorial = { viewModel?.toggleTutorial() },
-                            onDisclaimer = { viewModel?.toggleDisclaymer() }
+                            onDisclaimer = { viewModel?.toggleDisclaymer() },
+                            isKeepScreenOn = isKeepScreenOn,
+                            onToggleKeepScreenOn = { viewModel?.toggleKeepScreenOn() }
                         )
                     }
 
@@ -1031,6 +1035,8 @@ fun StitchesMapSelectionScreen(
     onDisclaimer: () -> Unit = {},
     onRefreshClick: () -> Unit = {}
 ) {
+    val isKeepScreenOn by (viewModel?.isKeepScreenOn?.collectAsState() ?: remember { mutableStateOf(true) })
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -1054,7 +1060,9 @@ fun StitchesMapSelectionScreen(
             isStarRatingMode = isStarRatingMode,
             onToggleStarRating = onToggleStarRating,
             onTutorial = onTutorial,
-            onDisclaimer = onDisclaimer
+            onDisclaimer = onDisclaimer,
+            isKeepScreenOn = isKeepScreenOn,
+            onToggleKeepScreenOn = { viewModel?.toggleKeepScreenOn() }
         )
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -1417,6 +1425,7 @@ fun StitchesDraftingAssistantMainContent(
     val searchQueryOwnTChamps by (viewModel?.filterOwnChampString?.collectAsState() ?: remember { mutableStateOf("") })
     val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val favFilter by (viewModel?.favFilter?.collectAsState(false) ?: remember { mutableStateOf(false) })
+    val isKeepScreenOn by (viewModel?.isKeepScreenOn?.collectAsState() ?: remember { mutableStateOf(true) })
 
     val topPick = choosableChamps.firstOrNull()
     val alternativePicks = choosableChamps.drop(1)
@@ -1463,7 +1472,9 @@ fun StitchesDraftingAssistantMainContent(
                 isStarRatingMode = isStarRatingMode,
                 onToggleStarRating = onToggleStarRating,
                 onTutorial = onTutorial,
-                onDisclaimer = onDisclaimer
+                onDisclaimer = onDisclaimer,
+                isKeepScreenOn = isKeepScreenOn,
+                onToggleKeepScreenOn = { viewModel?.toggleKeepScreenOn() }
             )
         }
 
@@ -1853,7 +1864,9 @@ fun StitchesTopHeaderBar(
     isStarRatingMode: Boolean = false,
     onToggleStarRating: () -> Unit = {},
     onTutorial: () -> Unit = {},
-    onDisclaimer: () -> Unit = {}
+    onDisclaimer: () -> Unit = {},
+    isKeepScreenOn: Boolean = true,
+    onToggleKeepScreenOn: () -> Unit = {}
 ) {
     var expandedSettings by remember { mutableStateOf(false) }
 
@@ -2055,6 +2068,44 @@ fun StitchesTopHeaderBar(
                     )
                     HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
                     */
+
+                    DropdownMenuItem(
+                        text = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.main_activity_menu_keep_screen_on),
+                                    color = Color.White,
+                                    fontSize = 15.sp,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Switch(
+                                    checked = isKeepScreenOn,
+                                    onCheckedChange = {
+                                        onToggleKeepScreenOn()
+                                        expandedSettings = false
+                                    },
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = PrimaryCyan,
+                                        checkedTrackColor = PrimaryCyan.copy(alpha = 0.4f),
+                                        uncheckedThumbColor = Color.Gray,
+                                        uncheckedTrackColor = Color(0xFF1E2633),
+                                        checkedBorderColor = PrimaryCyan,
+                                        uncheckedBorderColor = Color(0xFF1E2633)
+                                    )
+                                )
+                            }
+                        },
+                        onClick = {
+                            onToggleKeepScreenOn()
+                            expandedSettings = false
+                        }
+                    )
+                    HorizontalDivider(color = Color(0xFF1E2633), thickness = 1.dp)
 
                     DropdownMenuItem(
                         text = {

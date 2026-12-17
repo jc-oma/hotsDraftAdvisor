@@ -3,6 +3,7 @@ package com.jcdevelopment.hotsdraftadviser.dataStore
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -20,6 +21,7 @@ class SettingsRepository @Inject constructor(
 ) {
     companion object {
         val LANGUAGE_KEY = stringPreferencesKey("selected_language")
+        val KEEP_SCREEN_ON_KEY = booleanPreferencesKey("keep_screen_on")
     }
 
     val languageFlow: Flow<GameSettingLanguageEnum> = context.dataStore.data.map { pref ->
@@ -27,9 +29,19 @@ class SettingsRepository @Inject constructor(
         GameSettingLanguageEnum.fromIsoCode(code)
     }
 
+    val isKeepScreenOnFlow: Flow<Boolean> = context.dataStore.data.map { pref ->
+        pref[KEEP_SCREEN_ON_KEY] ?: true
+    }
+
     suspend fun saveLanguage(languageCode: String) {
         context.dataStore.edit { settings ->
             settings[LANGUAGE_KEY] = languageCode
+        }
+    }
+
+    suspend fun saveKeepScreenOn(keepScreenOn: Boolean) {
+        context.dataStore.edit { settings ->
+            settings[KEEP_SCREEN_ON_KEY] = keepScreenOn
         }
     }
 }

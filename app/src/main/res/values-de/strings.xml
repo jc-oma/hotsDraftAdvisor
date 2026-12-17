@@ -193,4 +193,10 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
     <string name="no_results_found">Keine Ergebnisse gefunden</string>
     <string name="no_results_found_desc">Wir konnten keine Karten finden, die deiner Suche entsprechen. Überprüfe die Schreibweise oder verwende einen anderen Begriff.</string>
     <string name="clear_search">SUCHE ZURÜCKSETZEN</string>
+    <string name="main_activity_menu_keep_screen_on">Bildschirm immer an</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">JSON wird geladen...</string>
+    <string name="nexus_init_heroes_maps">Initialisiere Helden- &amp; Map-Daten</string>
+    <string name="nexus_system_sync">SYSTEM-SYNC</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>

@@ -74,6 +74,19 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
             initialValue = GameSettingLanguageEnum.ENGLISH
         )
 
+    val isKeepScreenOn: StateFlow<Boolean> = settingsRepository.isKeepScreenOnFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = true
+        )
+
+    fun toggleKeepScreenOn() {
+        viewModelScope.launch {
+            settingsRepository.saveKeepScreenOn(!isKeepScreenOn.value)
+        }
+    }
+
     init {
         viewModelScope.launch {
             currentLanguage.collect { language ->

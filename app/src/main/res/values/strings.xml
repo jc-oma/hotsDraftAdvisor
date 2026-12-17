@@ -171,7 +171,7 @@
 
     <string name="draft_me_indicator">ME</string>
     <string name="stitches_select_battleground">SELECT BATTLEGROUND</string>
-    <string name="stitches_search_map">Search for a map...</string>
+    <string name="stitches_search_map">Search for a map…</string>
     <string name="stitches_change">CHANGE</string>
     <string name="stitches_current_map">CURRENT MAP (TAP TO CHANGE)</string>
     <string name="stitches_your_team">YOUR TEAM</string>
@@ -193,10 +193,16 @@
     <string name="stitches_wr_average">Average</string>
     <string name="stitches_wr_below_avg">Below Avg</string>
     <string name="stitches_wr_low">Low</string>
-    <string name="stitches_search_champ">Search for a champion...</string>
+    <string name="stitches_search_champ">Search for a champion…</string>
     <string name="stitches_bans" translatable="false">BANS</string>
     <string name="stitches_banned" translatable="false">BANNED</string>
     <string name="no_results_found">No Results Found</string>
     <string name="no_results_found_desc">We couldn\'t find any maps matching your search. Try checking your spelling or using a different keyword.</string>
     <string name="clear_search">CLEAR SEARCH</string>
+    <string name="main_activity_menu_keep_screen_on">Always on Screen</string>
+    <string name="nexus_assistant" translatable="false">NEXUS ASSISTANT</string>
+    <string name="nexus_json_loading">Loading JSON...</string>
+    <string name="nexus_init_heroes_maps">Initializing Hero &amp; Map Data</string>
+    <string name="nexus_system_sync">SYSTEM-SYNC</string>
+    <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
 </resources>
