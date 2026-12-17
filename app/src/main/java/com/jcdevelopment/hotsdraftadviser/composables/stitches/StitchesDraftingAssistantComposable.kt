@@ -586,9 +586,129 @@ fun StitchesDraftingAssistantScreen(
         if (isLoading) {
             NexusLoadingScreen(viewModel = viewModel)
         } else {
-            Column(modifier = Modifier.fillMaxSize()) {
-                if (isStreamingEnabled) {
-                    if (!isLandscape) {
+            if (isLandscape) {
+                // Persistent Landscape Layout: VideoStreamComposable is created once in Left Column and stays active
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(
+                            top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 4.dp,
+                            start = 16.dp,
+                            end = 16.dp,
+                            bottom = 16.dp
+                        )
+                ) {
+                    MainWindowAdInterstitial { showAd ->
+                        StitchesTopHeaderBar(
+                            onBackClick = onBackClick,
+                            onRefreshClick = {
+                                handleFullReset()
+                                val freeResetCount = 5
+                                val adPeriod = 300
+                                val resetCounter = viewModel?.resetCounter?.value ?: 0
+                                if (resetCounter > freeResetCount && resetCounter % adPeriod == 0) {
+                                    showAd()
+                                }
+                            },
+                            isStreamingEnabled = isStreamingEnabled,
+                            isStreamCollapsed = isStreamCollapsed,
+                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                            onToggleStreaming = { viewModel?.toggleStreaming() },
+                            isListMode = isListMode,
+                            onToggleListMode = { viewModel?.toggleListMode() },
+                            isStarRatingMode = isStarRatingMode,
+                            onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                            onTutorial = { viewModel?.toggleTutorial() },
+                            onDisclaimer = { viewModel?.toggleDisclaymer() }
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    if (choosenMap.isEmpty() && !isStreamingEnabled) {
+                        // When map is empty AND streaming mode is disabled: map selection takes FULL WIDTH
+                        StitchesMapSelectionGridContent(viewModel = viewModel, isFullWidth = true)
+                    } else {
+                        // Two-column layout when streaming is enabled OR when map is chosen
+                        Row(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            // Left Column (Map Card, Video Stream, Teams/Bans/Stats)
+                            Column(
+                                modifier = Modifier
+                                    .weight(0.42f)
+                                    .fillMaxHeight()
+                                    .verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                if (choosenMap.isNotEmpty()) {
+                                    StitchesMapCard(
+                                        mapName = choosenMap,
+                                        onMapClick = {
+                                            viewModel?.clearChoosenMap()
+                                        }
+                                    )
+                                }
+
+                                if (isStreamingEnabled) {
+                                    key(videoStreamResetKey) {
+                                        VideoStreamComposable(
+                                            isCollapsed = isStreamCollapsed,
+                                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                                            onRecognizedOwnTeamPicks = { champList ->
+                                                viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
+                                            },
+                                            onRecognizedTheirTeamPicks = { champList ->
+                                                viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
+                                            },
+                                            onRecognizedMapsText = { mapList ->
+                                                if (mapList.isNotEmpty()) {
+                                                    viewModel?.setChosenMapByTextRecognition(mapList.first())
+                                                }
+                                            },
+                                            toggleStreaming = { viewModel?.toggleStreaming() },
+                                            onLanguageChanged = { viewModel?.setLanguage(it) },
+                                            isLandscape = true
+                                        )
+                                    }
+                                }
+
+                                if (choosenMap.isNotEmpty()) {
+                                    StitchesDraftingAssistantLeftTeamStatsContent(viewModel = viewModel)
+                                }
+                            }
+
+                            // Right Column (Map Grid when empty, Champ recommendations when map chosen)
+                            Box(
+                                modifier = Modifier
+                                    .weight(0.58f)
+                                    .fillMaxHeight()
+                            ) {
+                                AnimatedContent(
+                                    targetState = choosenMap.isEmpty(),
+                                    transitionSpec = {
+                                        fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
+                                                fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
+                                    },
+                                    label = "RightContentTransition"
+                                ) { isMapEmpty ->
+                                    if (isMapEmpty) {
+                                        StitchesMapSelectionGridContent(viewModel = viewModel, isFullWidth = false)
+                                    } else {
+                                        StitchesDraftingAssistantMainRightContent(viewModel = viewModel)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Portrait Layout
+                Column(modifier = Modifier.fillMaxSize()) {
+                    if (isStreamingEnabled) {
                         key(videoStreamResetKey) {
                             VideoStreamComposable(
                                 isCollapsed = isStreamCollapsed,
@@ -609,70 +729,49 @@ fun StitchesDraftingAssistantScreen(
                                 isLandscape = false
                             )
                         }
-                    } else if (choosenMap.isEmpty()) {
-                        key(videoStreamResetKey) {
-                            VideoStreamComposable(
-                                isCollapsed = true,
+                    }
+
+                    AnimatedContent(
+                        targetState = choosenMap.isEmpty(),
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
+                                    fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
+                        },
+                        label = "MapTransition"
+                    ) { isMapEmpty ->
+                        if (isMapEmpty) {
+                            StitchesMapSelectionScreen(
+                                viewModel = viewModel,
+                                isStreamingEnabled = isStreamingEnabled,
+                                isStreamCollapsed = isStreamCollapsed,
                                 onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                                onRecognizedOwnTeamPicks = { champList ->
-                                    viewModel?.pickByTextRecognition(champList, TeamSide.OWN)
-                                },
-                                onRecognizedTheirTeamPicks = { champList ->
-                                    viewModel?.pickByTextRecognition(champList, TeamSide.THEIR)
-                                },
-                                onRecognizedMapsText = { mapList ->
-                                    if (mapList.isNotEmpty()) {
-                                        viewModel?.setChosenMapByTextRecognition(mapList.first())
-                                    }
-                                },
-                                toggleStreaming = { viewModel?.toggleStreaming() },
-                                onLanguageChanged = { viewModel?.setLanguage(it) },
-                                isLandscape = true
+                                onToggleStreaming = { viewModel?.toggleStreaming() },
+                                isListMode = isListMode,
+                                onToggleListMode = { viewModel?.toggleListMode() },
+                                isStarRatingMode = isStarRatingMode,
+                                onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                                onTutorial = { viewModel?.toggleTutorial() },
+                                onDisclaimer = { viewModel?.toggleDisclaymer() },
+                                onRefreshClick = handleFullReset
+                            )
+                        } else {
+                            StitchesDraftingAssistantMainContent(
+                                viewModel = viewModel,
+                                choosenMap = choosenMap,
+                                onBackClick = onBackClick,
+                                onResetClick = handleFullReset,
+                                isStreamingEnabled = isStreamingEnabled,
+                                isStreamCollapsed = isStreamCollapsed,
+                                onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
+                                onToggleStreaming = { viewModel?.toggleStreaming() },
+                                isListMode = isListMode,
+                                onToggleListMode = { viewModel?.toggleListMode() },
+                                isStarRatingMode = isStarRatingMode,
+                                onToggleStarRating = { viewModel?.toggleStarRateMode() },
+                                onTutorial = { viewModel?.toggleTutorial() },
+                                onDisclaimer = { viewModel?.toggleDisclaymer() }
                             )
                         }
-                    }
-                }
-
-                AnimatedContent(
-                    targetState = choosenMap.isEmpty(),
-                    transitionSpec = {
-                        fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) togetherWith
-                                fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 1.05f, animationSpec = tween(300))
-                    },
-                    label = "MapTransition"
-                ) { isMapEmpty ->
-                    if (isMapEmpty) {
-                        StitchesMapSelectionScreen(
-                            viewModel = viewModel,
-                            isStreamingEnabled = isStreamingEnabled,
-                            isStreamCollapsed = isStreamCollapsed,
-                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                            onToggleStreaming = { viewModel?.toggleStreaming() },
-                            isListMode = isListMode,
-                            onToggleListMode = { viewModel?.toggleListMode() },
-                            isStarRatingMode = isStarRatingMode,
-                            onToggleStarRating = { viewModel?.toggleStarRateMode() },
-                            onTutorial = { viewModel?.toggleTutorial() },
-                            onDisclaimer = { viewModel?.toggleDisclaymer() },
-                            onRefreshClick = handleFullReset
-                        )
-                    } else {
-                        StitchesDraftingAssistantMainContent(
-                            viewModel = viewModel,
-                            choosenMap = choosenMap,
-                            onBackClick = onBackClick,
-                            onResetClick = handleFullReset,
-                            isStreamingEnabled = isStreamingEnabled,
-                            isStreamCollapsed = isStreamCollapsed,
-                            onToggleCollapse = { isStreamCollapsed = !isStreamCollapsed },
-                            onToggleStreaming = { viewModel?.toggleStreaming() },
-                            isListMode = isListMode,
-                            onToggleListMode = { viewModel?.toggleListMode() },
-                            isStarRatingMode = isStarRatingMode,
-                            onToggleStarRating = { viewModel?.toggleStarRateMode() },
-                            onTutorial = { viewModel?.toggleTutorial() },
-                            onDisclaimer = { viewModel?.toggleDisclaymer() }
-                        )
                     }
                 }
             }
@@ -684,16 +783,236 @@ fun StitchesDraftingAssistantScreen(
                 DisclaimerComposable(onClose = { viewModel?.toggleDisclaymer() })
             }
         }
-/*
-        if (isTutorialShown) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                Box(modifier = Modifier.height(48.dp))
-                TutorialCarouselComposable(
-                    modifier = Modifier.fillMaxSize(),
-                    onClose = { viewModel?.toggleTutorial() }
+    }
+}
+
+@Composable
+fun StitchesDraftingAssistantLeftTeamStatsContent(
+    viewModel: MainActivityViewModel?
+) {
+    val ownPicks by (viewModel?.pickedOwnTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val ownBans by (viewModel?.ownBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val theirsBans by (viewModel?.theirsBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+
+    val (synergyScore, counterScore, advantageScore) = rememberDraftStats(ownPicks, theirPicks)
+    val advantageColor = when {
+        advantageScore.startsWith("+") -> Color(0xFF4CAF50)
+        advantageScore.startsWith("-") -> Color(0xFFE57373)
+        else -> Color(0xFFA333FF)
+    }
+
+    StitchesTeamSelectionRow(
+        ownTeamPicks = ownPicks,
+        enemyTeamPicks = theirPicks,
+        onRemoveOwnPick = { index ->
+            viewModel?.removePick(index, TeamSide.OWN)
+        },
+        onRemoveEnemyPick = { index ->
+            viewModel?.removePick(index, TeamSide.THEIR)
+        },
+        isVertical = false
+    )
+
+    StitchesBansSummaryBar(
+        ownBans = ownBans,
+        enemyBans = theirsBans,
+        onRemoveOwnBan = { index ->
+            viewModel?.removeBan(index, TeamSide.BANNEDOWN)
+        },
+        onRemoveEnemyBan = { index ->
+            viewModel?.removeBan(index, TeamSide.BANNEDTHEIR)
+        }
+    )
+
+    StitchesStatsSummaryBar(
+        synergyText = synergyScore,
+        counterText = counterScore,
+        advantageText = advantageScore,
+        advantageColor = advantageColor
+    )
+}
+
+@Composable
+fun StitchesDraftingAssistantMainRightContent(
+    viewModel: MainActivityViewModel?
+) {
+    val ownPicks by (viewModel?.pickedOwnTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val choosableChamps by (viewModel?.distinctChosableChampList?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val sortState by (viewModel?.sortState?.collectAsState(SortState.OWNPOINTS) ?: remember { mutableStateOf(SortState.OWNPOINTS) })
+
+    val searchQueryOwnTChamps by (viewModel?.filterOwnChampString?.collectAsState() ?: remember { mutableStateOf("") })
+    val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val favFilter by (viewModel?.favFilter?.collectAsState(false) ?: remember { mutableStateOf(false) })
+
+    val topPick = choosableChamps.firstOrNull()
+    val alternativePicks = choosableChamps.drop(1)
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            StitchesSearchAndFilterRowForChampsSmall(
+                searchQueryOwnTChamps = searchQueryOwnTChamps,
+                roleFilter = roleFilter,
+                favFilter = favFilter,
+                setRoleFilter = { role -> viewModel?.setRoleFilter(role) },
+                updateChampSearchQuery = { query -> viewModel?.updateChampSearchQuery(query) },
+                toggleFavFilter = { viewModel?.toggleFavFilter() }
+            )
+
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(bottom = 76.dp)
+            ) {
+                item {
+                    if (topPick != null) {
+                        StitchesTopRecommendationCard(
+                            champ = topPick,
+                            sortState = sortState,
+                            ownPicks = ownPicks,
+                            theirPicks = theirPicks,
+                            onLockInOwn = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                    }
+                                }
+                            },
+                            onLockInEnemy = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == topPick.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                    }
+                                }
+                            },
+                            onToggleFavorite = {
+                                viewModel?.toggleFavoriteStatus(topPick.ChampName)
+                            }
+                        )
+                    }
+                }
+
+                if (alternativePicks.isNotEmpty()) {
+                    item {
+                        Text(
+                            text = stringResource(id = R.string.stitches_alternative_options),
+                            color = Color.Gray,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(vertical = 4.dp)
+                        )
+                    }
+                    items(alternativePicks) { champ ->
+                        StitchesAlternativeOptionItem(
+                            champ = champ,
+                            sortState = sortState,
+                            onSelectOwn = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDOWN)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.OWN)
+                                    }
+                                }
+                            },
+                            onSelectEnemy = {
+                                val idx = choosableChamps.indexOfFirst { it.ChampName == champ.ChampName }
+                                if (idx != -1) {
+                                    if (sortState == SortState.THEIRPOINTS) {
+                                        viewModel?.setBansPerTeam(idx, TeamSide.BANNEDTHEIR)
+                                    } else {
+                                        viewModel?.pickChampForTeam(idx, TeamSide.THEIR)
+                                    }
+                                }
+                            },
+                            onToggleFavorite = {
+                                viewModel?.toggleFavoriteStatus(champ.ChampName)
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // Floating Segmented Button at the very bottom
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .padding(bottom = 4.dp)
+        ) {
+            StitchesAiTacticalPicksSection(
+                sortState = sortState,
+                setSortState = { viewModel?.setSortState(it) }
+            )
+        }
+    }
+}
+
+@Composable
+fun StitchesMapSelectionGridContent(
+    viewModel: MainActivityViewModel? = null,
+    isFullWidth: Boolean = false
+) {
+    val maps by (viewModel?.filteredMaps?.collectAsState(emptyList()) ?: remember { mutableStateOf(emptyList()) })
+    val searchQuery by (viewModel?.filterMapsString?.collectAsState() ?: remember { mutableStateOf("") })
+
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { viewModel?.updateMapsSearchQuery(it) },
+            placeholder = { Text(stringResource(id = R.string.stitches_search_map), color = Color.Gray) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(10.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = PrimaryCyan,
+                unfocusedBorderColor = Color(0xFF1E2633),
+                focusedContainerColor = Color(0xFF141A23),
+                unfocusedContainerColor = Color(0xFF141A23),
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White
+            ),
+            singleLine = true
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        val gridColumns = if (isFullWidth) GridCells.Fixed(4) else GridCells.Fixed(2)
+
+        LazyVerticalGrid(
+            columns = gridColumns,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            items(maps) { mapName ->
+                StitchesMapTile(
+                    mapName = mapName,
+                    onClick = {
+                        viewModel?.setChosenMapByName(mapName)
+                    }
                 )
             }
-        }*/
+        }
     }
 }
 
@@ -712,9 +1031,6 @@ fun StitchesMapSelectionScreen(
     onDisclaimer: () -> Unit = {},
     onRefreshClick: () -> Unit = {}
 ) {
-    val maps by (viewModel?.filteredMaps?.collectAsState(emptyList()) ?: remember { mutableStateOf(emptyList()) })
-    val searchQuery by (viewModel?.filterMapsString?.collectAsState() ?: remember { mutableStateOf("") })
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -743,42 +1059,7 @@ fun StitchesMapSelectionScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { viewModel?.updateMapsSearchQuery(it) },
-            placeholder = { Text(stringResource(id = R.string.stitches_search_map), color = Color.Gray) },
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(10.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = PrimaryCyan,
-                unfocusedBorderColor = Color(0xFF1E2633),
-                focusedContainerColor = Color(0xFF141A23),
-                unfocusedContainerColor = Color(0xFF141A23),
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White
-            ),
-            singleLine = true
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            items(maps) { mapName ->
-                StitchesMapTile(
-                    mapName = mapName,
-                    onClick = {
-                        viewModel?.setChosenMapByName(mapName)
-                    }
-                )
-            }
-        }
+        StitchesMapSelectionGridContent(viewModel = viewModel)
     }
 }
 
