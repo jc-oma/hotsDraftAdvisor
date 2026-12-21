@@ -1147,7 +1147,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
 
             val isFalsePick = falsePick.any { it.equals(matchedName, ignoreCase = true) }
             val index = if (isFalsePick) -1 else {
-                _distinctchoosableChampList.value.indexOfFirst {
+                _allChampsData.value.indexOfFirst {
                     it.localName.equals(matchedName, ignoreCase = true) ||
                     it.gameSettingName.equals(matchedName, ignoreCase = true)
                 }
@@ -1160,7 +1160,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                     theirpicks[recognizedPickPos] = null
                 }
             } else {
-                val data = _distinctchoosableChampList.value[index]
+                val data = _allChampsData.value[index]
                 if (teamSide == TeamSide.OWN) {
                     ownpicks[recognizedPickPos] = data.copy(pickPos = recognizedPickPos)
                 } else {
