@@ -565,6 +565,7 @@ fun StitchesDraftingAssistantScreen(
 ) {
     val choosenMap by (viewModel?.choosenMap?.collectAsState() ?: remember { mutableStateOf("") })
     val isStreamingEnabled by (viewModel?.isStreamingEnabled?.collectAsState() ?: remember { mutableStateOf(false) })
+    val userSlotIndex by (viewModel?.userSlotIndex?.collectAsState() ?: remember { mutableStateOf(null) })
     val isListMode by (viewModel?.isListMode?.collectAsState() ?: remember { mutableStateOf(false) })
     val isStarRatingMode by (viewModel?.isStarRatingMode?.collectAsState() ?: remember { mutableStateOf(false) })
     val isDisclaymerShown by (viewModel?.isDisclaymerShown?.collectAsState() ?: remember { mutableStateOf(false) })
@@ -798,6 +799,8 @@ fun StitchesDraftingAssistantLeftTeamStatsContent(
     val theirPicks by (viewModel?.pickedTheirTeamChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val ownBans by (viewModel?.ownBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val theirsBans by (viewModel?.theirsBannedChamps?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
+    val isStreamingEnabled by (viewModel?.isStreamingEnabled?.collectAsState() ?: remember { mutableStateOf(false) })
+    val userSlotIndex by (viewModel?.userSlotIndex?.collectAsState() ?: remember { mutableStateOf(null) })
 
     val (synergyScore, counterScore, advantageScore) = rememberDraftStats(ownPicks, theirPicks)
     val advantageColor = when {
@@ -815,7 +818,12 @@ fun StitchesDraftingAssistantLeftTeamStatsContent(
         onRemoveEnemyPick = { index ->
             viewModel?.removePick(index, TeamSide.THEIR)
         },
-        isVertical = false
+        isVertical = false,
+        isStreamingEnabled = isStreamingEnabled,
+        userSlotIndex = userSlotIndex,
+        onSelectUserSlot = { slotIdx ->
+            viewModel?.toggleUserSlotIndex(slotIdx)
+        }
     )
 
     StitchesBansSummaryBar(
@@ -849,6 +857,7 @@ fun StitchesDraftingAssistantMainRightContent(
     val searchQueryOwnTChamps by (viewModel?.filterOwnChampString?.collectAsState() ?: remember { mutableStateOf("") })
     val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val favFilter by (viewModel?.favFilter?.collectAsState(false) ?: remember { mutableStateOf(false) })
+    val userSlotIndex by (viewModel?.userSlotIndex?.collectAsState() ?: remember { mutableStateOf(null) })
 
     val topPick = choosableChamps.firstOrNull()
     val alternativePicks = choosableChamps.drop(1)
@@ -905,7 +914,8 @@ fun StitchesDraftingAssistantMainRightContent(
                             },
                             onToggleFavorite = {
                                 viewModel?.toggleFavoriteStatus(topPick.ChampName)
-                            }
+                            },
+                            userSlotIndex = userSlotIndex
                         )
                     }
                 }
@@ -1426,6 +1436,7 @@ fun StitchesDraftingAssistantMainContent(
     val roleFilter by (viewModel?.roleFilter?.collectAsState() ?: remember { mutableStateOf(emptyList()) })
     val favFilter by (viewModel?.favFilter?.collectAsState(false) ?: remember { mutableStateOf(false) })
     val isKeepScreenOn by (viewModel?.isKeepScreenOn?.collectAsState() ?: remember { mutableStateOf(true) })
+    val userSlotIndex by (viewModel?.userSlotIndex?.collectAsState() ?: remember { mutableStateOf(null) })
 
     val topPick = choosableChamps.firstOrNull()
     val alternativePicks = choosableChamps.drop(1)
@@ -1532,7 +1543,12 @@ fun StitchesDraftingAssistantMainContent(
                         onRemoveEnemyPick = { index ->
                             viewModel?.removePick(index, TeamSide.THEIR)
                         },
-                        isVertical = false
+                        isVertical = false,
+                        isStreamingEnabled = isStreamingEnabled,
+                        userSlotIndex = userSlotIndex,
+                        onSelectUserSlot = { slotIdx ->
+                            viewModel?.toggleUserSlotIndex(slotIdx)
+                        }
                     )
 
                     StitchesBansSummaryBar(
@@ -1609,7 +1625,8 @@ fun StitchesDraftingAssistantMainContent(
                                         },
                                         onToggleFavorite = {
                                             viewModel?.toggleFavoriteStatus(topPick.ChampName)
-                                        }
+                                        },
+                                        userSlotIndex = userSlotIndex
                                     )
                                 }
                             }
@@ -1691,7 +1708,12 @@ fun StitchesDraftingAssistantMainContent(
                 onRemoveEnemyPick = { index ->
                     viewModel?.removePick(index, TeamSide.THEIR)
                 },
-                isVertical = false
+                isVertical = false,
+                isStreamingEnabled = isStreamingEnabled,
+                userSlotIndex = userSlotIndex,
+                onSelectUserSlot = { slotIdx ->
+                    viewModel?.toggleUserSlotIndex(slotIdx)
+                }
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -1772,7 +1794,8 @@ fun StitchesDraftingAssistantMainContent(
                                     },
                                     onToggleFavorite = {
                                         viewModel?.toggleFavoriteStatus(topPick.ChampName)
-                                    }
+                                    },
+                                    userSlotIndex = userSlotIndex
                                 )
                             }
                         }
@@ -2215,14 +2238,21 @@ fun StitchesTeamSelectionRow(
     enemyTeamPicks: List<ChampData>,
     onRemoveOwnPick: (Int) -> Unit,
     onRemoveEnemyPick: (Int) -> Unit,
-    isVertical: Boolean = false
+    isVertical: Boolean = false,
+    isStreamingEnabled: Boolean = false,
+    userSlotIndex: Int? = null,
+    onSelectUserSlot: (Int) -> Unit = {}
 ) {
     val yourTeamCard = @Composable {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Color(0xFF141A23), shape = RoundedCornerShape(12.dp))
-                .border(1.dp, PrimaryCyan.copy(alpha = 0.4f), shape = RoundedCornerShape(12.dp))
+                .border(
+                    1.dp,
+                    if (userSlotIndex != null) Color(0xFFFFD700).copy(alpha = 0.6f) else PrimaryCyan.copy(alpha = 0.4f),
+                    shape = RoundedCornerShape(12.dp)
+                )
                 .padding(8.dp)
         ) {
             Column {
@@ -2250,15 +2280,22 @@ fun StitchesTeamSelectionRow(
                 ) {
                     for (i in 0 until 5) {
                         val pick = getChampForSlot(ownTeamPicks, i)
+                        val isUserSlot = (userSlotIndex == i)
                         Box(modifier = Modifier.weight(1f)) {
                             StitchesTeamSlotItem(
                                 champ = pick,
                                 isOwn = true,
+                                isUserSlot = isUserSlot,
+                                clickableEnabled = if (isStreamingEnabled) true else (pick != null),
                                 onClick = {
-                                    if (pick != null) {
-                                        val idx = ownTeamPicks.indexOf(pick)
-                                        if (idx != -1) {
-                                            onRemoveOwnPick(idx)
+                                    if (isStreamingEnabled) {
+                                        onSelectUserSlot(i)
+                                    } else {
+                                        if (pick != null) {
+                                            val idx = ownTeamPicks.indexOf(pick)
+                                            if (idx != -1) {
+                                                onRemoveOwnPick(idx)
+                                            }
                                         }
                                     }
                                 }
@@ -2347,17 +2384,29 @@ fun StitchesTeamSlotItem(
     champ: ChampData?,
     isOwn: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isUserSlot: Boolean = false,
+    clickableEnabled: Boolean = true
 ) {
-    val borderColor = if (isOwn) PrimaryCyan else Color(0xFFA333FF)
+    val goldAccent = Color(0xFFFFD700)
+    val borderColor = when {
+        isUserSlot -> goldAccent
+        isOwn -> PrimaryCyan
+        else -> Color(0xFFA333FF)
+    }
+    val borderWidth = if (isUserSlot) 2.5.dp else 1.dp
+
     Box(
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .background(Color(0xFF1E2633), shape = RoundedCornerShape(6.dp))
-            .border(1.dp, if (champ != null) borderColor else Color.DarkGray, shape = RoundedCornerShape(6.dp))
+            .background(
+                if (isUserSlot) Color(0xFF262110) else Color(0xFF1E2633),
+                shape = RoundedCornerShape(6.dp)
+            )
+            .border(borderWidth, if (isUserSlot || champ != null) borderColor else Color.DarkGray, shape = RoundedCornerShape(6.dp))
             .clip(RoundedCornerShape(6.dp))
-            .clickable(enabled = champ != null, onClick = onClick),
+            .clickable(enabled = clickableEnabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (champ != null) {
@@ -2378,7 +2427,29 @@ fun StitchesTeamSlotItem(
                 Text(text = getShortChampName(champ.localName), color = Color.White, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         } else {
-            Text(text = "+", color = Color.Gray, fontSize = 14.sp)
+            Text(text = "+", color = if (isUserSlot) goldAccent else Color.Gray, fontSize = 14.sp)
+        }
+
+        if (isUserSlot) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(goldAccent.copy(alpha = 0.12f))
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(2.dp)
+                    .background(goldAccent, shape = RoundedCornerShape(4.dp))
+                    .padding(horizontal = 4.dp, vertical = 1.dp)
+            ) {
+                Text(
+                    text = stringResource(id = R.string.stitches_you),
+                    color = Color.Black,
+                    fontSize = 8.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
     }
 }
@@ -2613,16 +2684,28 @@ fun StitchesTopRecommendationCard(
     theirPicks: List<ChampData>,
     onLockInOwn: () -> Unit,
     onLockInEnemy: () -> Unit,
-    onToggleFavorite: () -> Unit
+    onToggleFavorite: () -> Unit,
+    userSlotIndex: Int? = null
 ) {
     val imgRes = Utilitys.mapChampNameToPortraitDrawable(champ.ChampName)
 
     val isBanMode = sortState == SortState.THEIRPOINTS
     val baseScore = if (isBanMode) champ.scoreTheir else champ.scoreOwn
 
+    val ownPicksForSynergy = if (!isBanMode && userSlotIndex != null) {
+        val userChamp = getChampForSlot(ownPicks, userSlotIndex)
+        if (userChamp != null) {
+            ownPicks.filterNot { it.ChampName.equals(userChamp.ChampName, ignoreCase = true) }
+        } else {
+            ownPicks
+        }
+    } else {
+        ownPicks
+    }
+
     val synergyMatches = if (!isBanMode) {
         champ.GoodTeamWith.filter { gw ->
-            gw.ScoreValue > 50 && ownPicks.any { it.ChampName.equals(gw.ChampName, ignoreCase = true) }
+            gw.ScoreValue > 50 && ownPicksForSynergy.any { it.ChampName.equals(gw.ChampName, ignoreCase = true) }
         }
     } else {
         emptyList()

@@ -147,6 +147,19 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     private val _filterMapsString = MutableStateFlow<String>("")
     private val _filterChampString = MutableStateFlow<String>("")
 
+    private val _userSlotIndex = MutableStateFlow<Int?>(null)
+    val userSlotIndex: StateFlow<Int?> = _userSlotIndex.asStateFlow()
+
+    fun toggleUserSlotIndex(index: Int?) {
+        viewModelScope.launch {
+            if (index == null) {
+                _userSlotIndex.value = null
+            } else {
+                _userSlotIndex.value = if (_userSlotIndex.value == index) null else index
+            }
+        }
+    }
+
     private val _mapList = MutableStateFlow<List<String>>(emptyList())
     private val _choosenMap = MutableStateFlow<String>("")
     private val _sortState = MutableStateFlow<SortState>(SortState.OWNPOINTS)
@@ -655,12 +668,31 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
 
     private fun calculateChampsPerPicks(): StateFlow<List<ChampData>> {
         val calculatedChampsPerPick = combine(
-            _allChampsData
-        ) { allChamps ->
-            val ownPickNames = pickedOwnTeamChamps.first().map { it.ChampName }
+            _allChampsData,
+            _userSlotIndex
+        ) { allChamps, userSlotIdx ->
+            val ownPicks = pickedOwnTeamChamps.first()
+            val ownPickNames = ownPicks.map { it.ChampName }
+
+            val userPickedChamp = if (userSlotIdx != null) {
+                val targetPickPos = userSlotIdx + 1
+                val hasPositionedPicks = ownPicks.any { it.pickPos in 1..5 }
+                if (hasPositionedPicks) {
+                    ownPicks.firstOrNull { it.pickPos == targetPickPos }
+                } else {
+                    ownPicks.getOrNull(userSlotIdx)
+                }
+            } else null
+
+            val ownPickNamesForPickSynergy = if (userPickedChamp != null) {
+                ownPickNames.filterNot { it.equals(userPickedChamp.ChampName, ignoreCase = true) }
+            } else {
+                ownPickNames
+            }
+
             val theirPickNames = pickedTheirTeamChamps.first().map { it.ChampName }
 
-            allChamps.first().map { champ ->
+            allChamps.map { champ ->
 
                 var currentScoreOwn = 0
                 var currentScoreTheir = 0
@@ -699,7 +731,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                 }
 
                 champ.GoodTeamWith.forEach { goodTeamEntry ->
-                    if (ownPickNames.contains(goodTeamEntry.ChampName)) {
+                    if (ownPickNamesForPickSynergy.contains(goodTeamEntry.ChampName)) {
                         currentScoreOwn += goodTeamEntry.ScoreValue
                         goodTeamWithScoreOwn += goodTeamEntry.ScoreValue
                     }
@@ -1063,6 +1095,9 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     fun toggleStreaming() {
         val currentValue = isStreamingEnabled.value
         val newValue = !currentValue
+        if (!newValue) {
+            _userSlotIndex.value = null
+        }
         viewModelScope.launch {
             streamingSettingsRepository.updateStreamingEnabled(newValue)
             Log.d("VideoStreamViewModel", "Toggled isStreamingEnabled to: $newValue (saved to DB)")

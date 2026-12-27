@@ -206,4 +206,5 @@
     <string name="nexus_serialize_save_cache">Cache serialiseren en opslaan…</string>
     <string name="nexus_process_heroes_maps">Held &amp; Kaart gegevens verwerken…</string>
     <string name="nexus_finalize_data">Gegevens finaliseren…</string>
+    <string name="stitches_you">JIJ</string>
 </resources>

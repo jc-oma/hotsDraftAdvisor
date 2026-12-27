@@ -207,4 +207,5 @@
     <string name="nexus_serialize_save_cache">Сериализиране и запазване на кеша…</string>
     <string name="nexus_process_heroes_maps">Обработка на герои и карти…</string>
     <string name="nexus_finalize_data">Финализиране на данните…</string>
+    <string name="stitches_you">ТИ</string>
 </resources>

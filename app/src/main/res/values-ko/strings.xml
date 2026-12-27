@@ -207,4 +207,5 @@
     <string name="nexus_serialize_save_cache">캐시 직렬화 및 저장 중…</string>
     <string name="nexus_process_heroes_maps">영웅 및 전장 처리 중…</string>
     <string name="nexus_finalize_data">데이터 최종 정리 중…</string>
+    <string name="stitches_you">나</string>
 </resources>

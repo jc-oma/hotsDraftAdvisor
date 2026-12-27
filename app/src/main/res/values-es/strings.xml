@@ -201,4 +201,5 @@
     <string name="nexus_init_heroes_maps">Inicializando datos de héroes y mapas</string>
     <string name="nexus_system_sync">SINCRONIZACIÓN DEL SISTEMA</string>
     <string name="nexus_tactical_draft_engine" translatable="false">TACTICAL DRAFT ENGINE</string>
+    <string name="stitches_you">TÚ</string>
 </resources>

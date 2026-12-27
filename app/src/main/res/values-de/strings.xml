@@ -205,4 +205,5 @@ HotsDraftAdviser is not associated with or endorsed by Blizzard Entertainment.</
     <string name="nexus_serialize_save_cache">Serialisiere &amp; Speichere Cache…</string>
     <string name="nexus_process_heroes_maps">Verarbeite Helden &amp; Karten…</string>
     <string name="nexus_finalize_data">Finalisiere Daten…</string>
+    <string name="stitches_you">DU</string>
 </resources>

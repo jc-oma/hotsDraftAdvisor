@@ -206,4 +206,5 @@
     <string name="nexus_serialize_save_cache">A serializar e guardar cache…</string>
     <string name="nexus_process_heroes_maps">A processar heróis e mapas…</string>
     <string name="nexus_finalize_data">A finalizar dados…</string>
+    <string name="stitches_you">VOCÊ</string>
 </resources>

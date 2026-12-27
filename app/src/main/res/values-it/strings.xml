@@ -206,4 +206,5 @@
     <string name="nexus_serialize_save_cache">Serializzazione e salvataggio cache…</string>
     <string name="nexus_process_heroes_maps">Elaborazione eroi e mappe…</string>
     <string name="nexus_finalize_data">Finalizzazione dati…</string>
+    <string name="stitches_you">TU</string>
 </resources>

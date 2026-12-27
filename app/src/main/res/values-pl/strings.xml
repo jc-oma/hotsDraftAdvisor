@@ -206,4 +206,5 @@
     <string name="nexus_serialize_save_cache">Serializowanie i zapisywanie pamięci podręcznej…</string>
     <string name="nexus_process_heroes_maps">Przetwarzanie bohaterów i map…</string>
     <string name="nexus_finalize_data">Finalizowanie danych…</string>
+    <string name="stitches_you">TY</string>
 </resources>
