@@ -106,8 +106,8 @@ object Utilitys {
         }
     }
 
-    fun mapMapNameToDrawable(champName: String): Int {
-        when (champName) {
+    fun mapMapNameToDrawable(mapName: String): Int {
+        when (mapName) {
             "Alterac Pass" -> return R.drawable.map_alteracpass_card
             "Battlefield of Eternity" -> return R.drawable.map_battlefield_of_eternity_card
             "Black Hearts Bay" -> return R.drawable.map_black_hearts_bay_card
