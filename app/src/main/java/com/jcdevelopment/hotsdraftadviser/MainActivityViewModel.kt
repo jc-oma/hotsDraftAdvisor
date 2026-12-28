@@ -501,6 +501,24 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
         ) { champs, allFavChamps, mapSearchString, doSortByOwn, filter ->
 
             val lowerCaseSearchString = mapSearchString.lowercase()
+            val isStreaming = isStreamingEnabled.value
+            val userSlotIdx = _userSlotIndex.value
+            val ownPicks = pickedOwnTeamChamps.value
+
+            val userPickedChampName = if (isStreaming && userSlotIdx != null) {
+                val targetPickPos = userSlotIdx + 1
+                val hasPositionedPicks = ownPicks.any { it.pickPos in 1..5 }
+                if (hasPositionedPicks) {
+                    ownPicks.firstOrNull { it.pickPos == targetPickPos }?.ChampName
+                } else {
+                    ownPicks.getOrNull(userSlotIdx)?.ChampName
+                }
+            } else null
+
+            fun shouldExclude(champ: ChampData): Boolean {
+                val isUserSlotChamp = isStreaming && userPickedChampName != null && champ.ChampName.equals(userPickedChampName, ignoreCase = true)
+                return champ.isPicked && !isUserSlotChamp
+            }
 
             val baseCalculatedChamps = champs.map { champ ->
                 val updatedChamp = champ.copy()
@@ -530,7 +548,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
                         ) || champ.localName.contains(
                             filter,
                             ignoreCase = true
-                        )) && !champ.isPicked
+                        )) && !shouldExclude(champ)
                     }
                 } else {
                     baseCalculatedChamps
@@ -539,7 +557,7 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
 
             val calculatedChamps = if (isFilterPicks) {
                 filteredByNameChamps.filter { champ ->
-                    !champ.isPicked
+                    !shouldExclude(champ)
                 }
             } else {
                 filteredByNameChamps
@@ -669,12 +687,13 @@ class MainActivityViewModel(application: Application) : AndroidViewModel(applica
     private fun calculateChampsPerPicks(): StateFlow<List<ChampData>> {
         val calculatedChampsPerPick = combine(
             _allChampsData,
-            _userSlotIndex
-        ) { allChamps, userSlotIdx ->
+            _userSlotIndex,
+            streamingSettingsRepository.isStreamingEnabled
+        ) { allChamps, userSlotIdx, isStreaming ->
             val ownPicks = pickedOwnTeamChamps.first()
             val ownPickNames = ownPicks.map { it.ChampName }
 
-            val userPickedChamp = if (userSlotIdx != null) {
+            val userPickedChamp = if (isStreaming && userSlotIdx != null) {
                 val targetPickPos = userSlotIdx + 1
                 val hasPositionedPicks = ownPicks.any { it.pickPos in 1..5 }
                 if (hasPositionedPicks) {
